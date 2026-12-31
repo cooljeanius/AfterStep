@@ -1,0 +1,261 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head><meta http-equiv="content-type" content="text/html; charset=ISO-8859-1">
+<title>ASImage Import</title>
+<style type="text/css">
+	<!--
+
+	body {
+        	margin-top: 5px;
+		background-repeat: repeat;
+	}
+
+	.copy {
+		margin-top: 10px;
+        	margin-left: 4%;
+        	margin-right: 4%;
+	}
+
+	.copy a:link, .copy a:visited {
+        	color:#0FF;
+        	text-decoration:none
+	}
+
+	.copy a:active, .copy a:hover {
+        	color:#FC3;
+        	text-decoration:underline
+	}
+
+	.copy2 {
+		margin-top: 10px;
+        	margin-left: 0;
+        	margin-right: 0;
+	}
+
+	.copy2 a:link, .copy a:visited {
+        	color:#0FF;
+        	text-decoration:none
+	}
+
+	.copy2 a:active, .copy a:hover {
+        	color:#FC3;
+        	text-decoration:underline
+	}
+
+	p.codeBlock {
+		background: #444444;
+		padding: 1em;
+		margin-left: 4em;
+		font-family:Tahoma, Arial, Verdana, Helvetica;
+		font-size:14px;
+	}
+	.container {
+		padding: -1em;
+		margin-left: 0em;
+		margin-right: 1em;
+		width: 100%;
+		background: #ccc;
+		border: 1px solid #000;
+		font-size:13px;
+	}
+	p.dense {
+		text-align: justify;
+		margin-top: 0em;
+		padding: 0em;
+		line-height: 110%;
+	}			       
+	p.sect_header
+	{
+    		background-color: #dddddd;
+    		color: #000000;
+    		text-align: right;
+    		font-size: 11pt;
+	}
+	p.refsect_header
+	{
+    		text-align: left;
+    		font-size: 14px;
+		line-height: 90%;
+	}
+	dl.dense {
+		padding: 0;
+		margin: 0;
+		font-size:14px;
+	}
+	ul.dense {
+	}
+	li.dense {
+		line-height: 110%;
+	}
+	dt.dense {
+		line-height: 110%;
+		text-align: bottom;
+	}
+	dd.dense {
+		font-size:14px;
+	}
+	-->
+</style>
+
+</head>
+<body>
+<A name="page_top"></A>
+<A href="../preface.html">Preface</A>&nbsp;&nbsp;<A href="../visualselect.html">Introduction</A>&nbsp;&nbsp;<A href="../index.html">Main index</A>&nbsp;&nbsp;<A href="index.html">API Topic index</A>&nbsp;&nbsp;<A href="Glossary.html">API Glossary</A><p>
+<h1>ASImage Import</h1><font size=4>functionality for reading images from files</font><hr>
+
+<A NAME="libAfterImage/import.h"><UL><p class="sect_header"><B>libAfterImage/import.h</B></p></A><LI><p class="refsect_header"><B>NAME</B></p>
+<A NAME="import"></A><B>import</B><P class="dense">- Image file format autodetection, reading and decoding 
+routines.
+</P></LI><LI><p class="refsect_header"><B>SEE ALSO</B></p><PRE>Functions :
+        file2ASImage(), get_asimage(), file2pixmap()
+
+Other <A href="afterimage.html#libAfterImage">libAfterImage</A> modules :
+         <A href="ascmap.html#ascmap">ascmap</A>.h <A href="asfont.html#asfont">asfont</A>.h <A href="asimage.html#asimage">asimage</A>.h <A href="asvisual.html#asvisual">asvisual</A>.h <A href="blender.html#blender">blender</A>.h <A href="export.html#export">export</A>.h
+         <A href="import.html#import">import</A>.h <A href="transform.html#transform">transform</A>.h <A href="ximage.html#ximage">ximage</A>.h
+</PRE></LI><LI><p class="refsect_header"><B>AUTHOR</B></p><PRE>Sasha Vasko &lt;sasha at aftercode dot net&gt;
+</PRE></LI></UL>
+<A NAME="libAfterImage/gamma"><UL><p class="sect_header"><B>libAfterImage/gamma</B></p></A><LI><p class="refsect_header"><B>NAME</B></p>
+<A NAME="SCREEN_GAMMA"></A><B>SCREEN_GAMMA</B><P class="dense">- Defines default <A href="blender.html#value_scanlines()">value</A> for <A href="blender.html#screen_scanlines()">screen</A> gamma correction.
+</P></LI><LI><p class="refsect_header"><B>SOURCE</B></p><P class="dense"><div class="container"><PRE>
+#define SCREEN_GAMMA 2.2
+#define DEFAULT_PNG_IMAGE_GAMMA     0.45455
+</PRE></div><br></p></LI></UL>
+<A NAME="libAfterImage/ASImageFileTypes"><UL><p class="sect_header"><B>libAfterImage/ASImageFileTypes</B></p></A><LI><p class="refsect_header"><B>NAME</B></p>
+<A NAME="ASImageFileTypes"></A><B>ASImageFileTypes</B><P class="dense">- List of known image file formats.
+</P></LI><LI><p class="refsect_header"><B>SOURCE</B></p><P class="dense"><div class="container"><PRE>
+typedef enum
+{
+    ASIT_Xpm = 0,
+    ASIT_ZCompressedXpm,
+    ASIT_GZCompressedXpm,
+    ASIT_Png,
+    ASIT_Jpeg,
+    ASIT_Xcf,
+    ASIT_Ppm,
+    ASIT_Pnm,
+    ASIT_Bmp,
+    ASIT_Ico,
+    ASIT_Cur,
+    ASIT_Gif,
+    ASIT_Tiff,
+    ASIT_XMLScript,
+    ASIT_SVG,
+    /* reserved for future implementation : */
+    ASIT_Xbm,
+    ASIT_Targa,
+    ASIT_Supported = ASIT_Targa,
+    ASIT_Pcx,
+    ASIT_HTML,
+    ASIT_XML,
+    ASIT_Unknown
+}<A href="import.html#ASImageFileTypes">ASImageFileTypes</A>;
+</PRE></div><br></p></LI></UL>
+<A NAME="libAfterImage/ASImageListEntry"><UL><p class="sect_header"><B>libAfterImage/ASImageListEntry</B></p></A><LI><p class="refsect_header"><B>NAME</B></p>
+<A NAME="ASImageListEntry"></A><B>ASImageListEntry</B><P class="dense">- entry in linked <A href="blender.html#list_scanline_merging()">list</A> of images loaded from single 
+directory.
+</P></LI><LI><p class="refsect_header"><B>SOURCE</B></p><P class="dense"><div class="container"><PRE>
+typedef struct ASImageListEntryBuffer
+{
+#define ASILEB_Dirty        (0x01&lt;&lt;0)          
+#define ASILEB_Binary       (0x01&lt;&lt;1)          
+
+    ASFlagType flags ; 
+
+    size_t size ; 
+    char  *data ; 
+    
+}ASImageListEntryBuffer;
+
+typedef struct <A href="import.html#ASImageListEntry">ASImageListEntry</A>
+{
+#define MAGIC_ASIMAGE_LIST_ENTRY            0xA3A311E4
+#define IS_ASIMAGE_LIST_ENTRY(e)  (((e)!=NULL)&amp;&amp;((e)-&gt;magic==MAGIC_ASIMAGE_LIST_ENTRY)&amp;&amp;((e)-&gt;ref_count&gt;0)) 
+
+    unsigned long magic ; 
+    struct <A href="import.html#ASImageListEntry">ASImageListEntry</A> *prev, *next ;
+    char   *name ;
+    char   *fullfilename ;
+
+    <A href="import.html#ASImageFileTypes">ASImageFileTypes</A>    type;
+    <A href="asimage.html#ASImage">ASImage</A>            *preview;
+
+#ifndef _WIN32
+    mode_t d_mode;
+#endif
+    time_t d_mtime;
+    off_t  d_size;      /* total size, in bytes */
+
+    ASImageListEntryBuffer *buffer ; 
+
+    int ref_count;
+}<A href="import.html#ASImageListEntry">ASImageListEntry</A>;
+</PRE></div><br></p></LI></UL>
+<A NAME="libAfterImage/import/file2ASImage()"><UL><p class="sect_header"><B>libAfterImage/import/file2ASImage()</B></p></A><LI><p class="refsect_header"><B>NAME</B></p>
+<A NAME="file2ASImage()"></A><B>file2ASImage()</B><P class="dense">- load <A href="asimage.html#ASImage">ASImage</A> from file.
+</P></LI><LI><p class="refsect_header"><B>SYNOPSIS</B></p><PRE><A href="asimage.html#ASImage">ASImage</A> *file2ASImage( const char *file, ASFlagType what,
+                       double gamma,
+                       unsigned int compression, ... );
+</PRE></LI><LI><p class="refsect_header"><B>INPUTS</B></p><DL class="dense"><DT class="dense"><B>file</B></DT><DD class="dense">- file name with or without directory name
+</DD><DT class="dense"><B>what</B></DT><DD class="dense">- reserved for future use
+</DD><DT class="dense"><B>gamma</B></DT><DD class="dense">- gamma <A href="blender.html#value_scanlines()">value</A> to be used to correct image
+</DD><DT class="dense"><B>compression</B></DT><DD class="dense">- compression level of the resulting <A href="asimage.html#ASImage">ASImage</A>
+</DD><DT class="dense"><B>...</B></DT><DD class="dense">- NULL terminated <A href="blender.html#list_scanline_merging()">list</A> of strings, representing
+               arbitrary number of directories to be searched each.
+</DD></DL></LI><LI><p class="refsect_header"><B>RETURN VALUE</B></p><PRE>Pointer to <A href="asimage.html#ASImage">ASImage</A> structure holding image data on success.
+NULL on failure
+</PRE></LI><LI><p class="refsect_header"><B>DESCRIPTION</B></p><PRE><A href="import.html#file2ASImage()">file2ASImage</A> will attempt to interpret filename in the following way:
+1)It will try to find file using unmodified filename in all the
+provided search paths.
+2)It will attempt to append .gz and then .Z to the filename and
+find such file in all the provided search paths.
+3)If filename ends with extension consisting of digits only - it will
+attempt to find file with this extension stripped off. On success
+this extension will be used to load subimage from the file with that
+number. Subimages are supported only for XCF, GIF, BMP, ICO and CUR
+files.
+After the file is found file2ASImage() attempts to detect file format,
+and <A href="asimagexml.html#if">if</A> it is known it will load it into new <A href="asimage.html#ASImage">ASImage</A> structure.
+</PRE></LI><LI><p class="refsect_header"><B>EXAMPLE</B></p><PRE>asview.c: <A href="asview.html#ASView">ASView</A>.2
+</PRE></LI></UL>
+<A NAME="libAfterImage/import/get_asimage()"><UL><p class="sect_header"><B>libAfterImage/import/get_asimage()</B></p></A><LI><p class="refsect_header"><B>NAME</B></p>
+<A NAME="get_asimage()"></A><B>get_asimage()</B><P class="dense">- increment reference counter <A href="asimagexml.html#if">if</A> file is already loaded,
+or load image from file.
+</P></LI><LI><p class="refsect_header"><B>SYNOPSIS</B></p><PRE><A href="asimage.html#ASImage">ASImage</A> *get_asimage( <A href="asimage.html#ASImageManager">ASImageManager</A>* imageman, const char *file,
+                      ASFlagType what, unsigned int compression );
+</PRE></LI><LI><p class="refsect_header"><B>INPUTS</B></p><DL class="dense"><DT class="dense"><B>imageman</B></DT><DD class="dense">- pointer to valid <A href="asvisual.html#ASVisual">ASVisual</A> structure.
+</DD><DT class="dense"><B>file</B></DT><DD class="dense">- root window ID for the destination <A href="blender.html#screen_scanlines()">screen</A>.
+</DD><DT class="dense"><B>what</B></DT><DD class="dense">- full image file's name with path.
+</DD><DT class="dense"><B>compression</B></DT><DD class="dense">-
+</DD></DL></LI><LI><p class="refsect_header"><B>RETURN VALUE</B></p><PRE>Pointer to <A href="asimage.html#ASImage">ASImage</A> structure holding image data on success.
+NULL on failure
+</PRE></LI><LI><p class="refsect_header"><B>DESCRIPTION</B></p><PRE>get_asimage will attempt check with the <A href="asimage.html#ASImageManager">ASImageManager</A>'s <A href="blender.html#list_scanline_merging()">list</A> of load
+images, and <A href="asimagexml.html#if">if</A> image with requested filename already exists - it will
+increment its reference count and return its pointer.
+Otherwise it will call file2ASImage() to load image from file. It will
+use PATH and gamma values from the <A href="asimage.html#ASImageManager">ASImageManager</A> to pass to
+file2ASImage(). If image is successfully loaded - it will be added to
+the <A href="asimage.html#ASImageManager">ASImageManager</A>'s <A href="blender.html#list_scanline_merging()">list</A> and its pointer will be returned.
+</PRE></LI><LI><p class="refsect_header"><B>SEE ALSO</B></p><PRE>file2ASImage()
+</PRE></LI></UL>
+<A NAME="libAfterImage/import/file2pixmap()"><UL><p class="sect_header"><B>libAfterImage/import/file2pixmap()</B></p></A><LI><p class="refsect_header"><B>NAME</B></p>
+<A NAME="file2pixmap()"></A><B>file2pixmap()</B><P class="dense">- convinience function to load file into X Pixmap.
+</P></LI><LI><p class="refsect_header"><B>SYNOPSIS</B></p><PRE>Pixmap file2pixmap( struct <A href="asvisual.html#ASVisual">ASVisual</A> *asv, Window root,
+                    const char *realfilename,
+                    Pixmap *mask_out);
+</PRE></LI><LI><p class="refsect_header"><B>INPUTS</B></p><DL class="dense"><DT class="dense"><B>asv</B></DT><DD class="dense">- pointer to valid <A href="asvisual.html#ASVisual">ASVisual</A> structure.
+</DD><DT class="dense"><B>root</B></DT><DD class="dense">- root window ID for the destination <A href="blender.html#screen_scanlines()">screen</A>.
+</DD><DT class="dense"><B>realfilename</B></DT><DD class="dense">- full image file's name with path.
+</DD></DL></LI><LI><p class="refsect_header"><B>RETURN VALUE</B></p><PRE>Pixmap ID of the X Pixmap filled with loaded image. If mask_out is
+not NULL it will point to image mask Pixmap ID <A href="asimagexml.html#if">if</A> there is an alpha
+channel in image, None otherwise.
+On failure None will be returned.
+</PRE></LI><LI><p class="refsect_header"><B>DESCRIPTION</B></p><PRE>file2pixmap() will attempt to <A href="asfont.html#open_freetype_font()">open</A> specified file and autodetect its
+format. If format is known it will load it into <A href="asimage.html#ASImage">ASImage</A> first, and
+then convert it into X Pixmap. In case image has alpha channel -
+mask Pixmap will be produced <A href="asimagexml.html#if">if</A> mask_out is not NULL.
+</PRE></LI></UL>
+<p><A href="preface.html">Preface</A>&nbsp;&nbsp;<A href="visualselect.html">Introduction</A>&nbsp;&nbsp;<A href="index.html">Topic index</A>&nbsp;&nbsp;<A href="Glossary.html">Glossary</A>&nbsp;&nbsp;<A href="#page_top">Back to Top</A>
+<hr>
+<p><FONT face="Verdana, Arial, Helvetica, sans-serif" size="-2">AfterStep version 2.2.11</a></FONT>
+</body>
+</html>

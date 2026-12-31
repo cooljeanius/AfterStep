@@ -1,0 +1,606 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head><meta http-equiv="content-type" content="text/html; charset=ISO-8859-1">
+<title>Module:Pager</title>
+<style type="text/css">
+	<!--
+
+	body {
+        	margin-top: 5px;
+		background-repeat: repeat;
+	}
+
+	.copy {
+		margin-top: 10px;
+        	margin-left: 4%;
+        	margin-right: 4%;
+	}
+
+	.copy a:link, .copy a:visited {
+        	color:#0FF;
+        	text-decoration:none
+	}
+
+	.copy a:active, .copy a:hover {
+        	color:#FC3;
+        	text-decoration:underline
+	}
+
+	.copy2 {
+		margin-top: 10px;
+        	margin-left: 0;
+        	margin-right: 0;
+	}
+
+	.copy2 a:link, .copy a:visited {
+        	color:#0FF;
+        	text-decoration:none
+	}
+
+	.copy2 a:active, .copy a:hover {
+        	color:#FC3;
+        	text-decoration:underline
+	}
+
+	p.codeBlock {
+		background: #444444;
+		padding: 1em;
+		margin-left: 4em;
+		font-family:Tahoma, Arial, Verdana, Helvetica;
+		font-size:14px;
+	}
+	.container {
+		padding: -1em;
+		margin-left: 0em;
+		margin-right: 1em;
+		width: 100%;
+		background: #ccc;
+		border: 1px solid #000;
+		font-size:13px;
+	}
+	p.dense {
+		text-align: justify;
+		margin-top: 0em;
+		padding: 0em;
+		line-height: 110%;
+	}			       
+	p.sect_header
+	{
+    		background-color: #dddddd;
+    		color: #000000;
+    		text-align: right;
+    		font-size: 11pt;
+	}
+	p.refsect_header
+	{
+    		text-align: left;
+    		font-size: 14px;
+		line-height: 90%;
+	}
+	dl.dense {
+		padding: 0;
+		margin: 0;
+		font-size:14px;
+	}
+	ul.dense {
+	}
+	li.dense {
+		line-height: 110%;
+	}
+	dt.dense {
+		line-height: 110%;
+		text-align: bottom;
+	}
+	dd.dense {
+		font-size:14px;
+	}
+	-->
+</style>
+
+</head>
+<body>
+<A name="page_top"></A>
+<A href="preface.html">Preface</A>&nbsp;&nbsp;<A href="visualselect.html">Introduction</A>&nbsp;&nbsp;<A href="index.html">Topic index</A>&nbsp;&nbsp;<A href="Glossary.html">Glossary</A><p>
+<h1>Module:Pager</h1><font size=4>AfterStep module for virtual desktop navigation</font><hr>
+
+<A NAME="related"><UL>
+ Pager
+ </A>
+<A href="PagerDecorations.html">Decoration options</A>
+</UL>
+
+<A NAME="synopsis"><UL>
+<LI><h3>SYNOPSIS</h3></A>
+<B>Pager</B> [
+<A href="AfterStep.html#standard_options_list">standard options</A>] 
+    <B><I>first_desktop</I></B>
+    [<B><I>last_desktop</I></B>]
+</LI>
+
+	
+		<IMG src="images/Pager.jpg" align="right"></IMG>
+
+	
+
+</UL>
+
+<A NAME="base_config"><UL>
+<LI>
+<p class="refsect_header"><B>BASE CONFIGURATION OPTIONS</B></p></A>
+<P class="dense">The following two configuration options are in the <I>base</I> file:</P>
+
+<DL class="dense">
+  
+  <DT class="dense"><B>*<A href="Base.html#options.DeskTopSize">DeskTopSize</A> <I><A href="Pager.html#options.Columns">Columns</A> x Rows</I></B></DT>
+  <DD class="dense">
+	<P class="dense">Defines the number of view <I>Columns</I> by the number of view
+	<I>Rows</I> of the desk(s) in proportional units, i.e. 2x1 would show
+	2 views of one desk, one beside another.</P>
+
+  </DD>
+  
+  
+  <DT class="dense"><B>*<A href="Base.html#options.DeskTopScale">DeskTopScale</A> <I>number</I></B></DT>
+  <DD class="dense">
+	<P class="dense">If the geometry is not specified, then a desktop reduction factor is
+	used to calculate the pager's size. Things in the pager window
+	are shown at 1/<I>number</I> of the actual size.</P>
+
+  </DD>
+  
+</DL>
+</LI>
+</UL>
+
+<A NAME="mystyles"><UL>
+</A>
+<A NAME="MyStyles"><LI>
+<p class="refsect_header"><B>MyStyle DEFINITIONS</B></p></A>
+<P class="dense">Starting with version 1.7.60 Pager supports definition of most of
+it's visual parameters in look file as MyStyles. 
+Styles can also be defined in pager config file, but main contents of
+the look file will override them. Include them in your pager config
+to make sure that you get nice looking Pager even <A href="asimagexml.html#if">if</A> styles are not 
+defined in look file.
+The following standard <A href="MyStyle.html#options.MyStyle">MyStyle</A> names are used :</P>
+
+<DL class="dense">
+  
+  <DT class="dense"><B>*PagerUWindowStyle</B></DT>
+  <DD class="dense">
+	<P class="dense">(defaults to &quot;unfocused_window_style&quot;) - unfocused window 
+	representation's style. 
+	<A href="Functions.html#options.Background">Background</A> pixmap and <A href="asimagexml.html#gradient">gradient</A> can be used here.</P>
+   
+  </DD>
+  
+  
+  <DT class="dense"><B>*PagerFWindowStyle</B></DT>
+  <DD class="dense">
+	<P class="dense">(defaults to &quot;focused_window_style&quot;) - focused window representation's
+	style. <A href="Functions.html#options.Background">Background</A> pixmap and <A href="asimagexml.html#gradient">gradient</A> can be used here.</P>   
+
+  </DD>
+  
+  
+  <DT class="dense"><B>*PagerSWindowStyle</B></DT>
+  <DD class="dense">
+	<P class="dense">(defaults to &quot;sticky_window_style&quot;) - sticky window representation's
+	style. <A href="Functions.html#options.Background">Background</A> pixmap and <A href="asimagexml.html#gradient">gradient</A> can be used here.</P>   
+
+  </DD>
+  
+  
+  <DT class="dense"><B>*PagerActiveDesk</B></DT>
+  <DD class="dense">
+	<P class="dense">active (selected) desk's label style. This style - defines only look of
+	the desk's LABEL - to define how your actual desk window will look like
+	-  you should use <I>*PagerStyle</I> option - see below. <A href="Functions.html#options.Background">Background</A>
+	pixmap, <A href="asimagexml.html#gradient">gradient</A> and transparency can be used here.</P>   
+
+  </DD>
+  
+  
+  <DT class="dense"><B>*PagerInActiveDesk</B></DT>
+  <DD class="dense">
+	<P class="dense">Same as above, only for inactive desk's label. 
+	<A href="Functions.html#options.Background">Background</A> pixmap, <A href="asimagexml.html#gradient">gradient</A> and transparency can be used here.</P>   
+
+  </DD>
+  
+</DL>
+</LI>
+</UL>
+<p><A href="preface">Preface</A>&nbsp;&nbsp;<A href="viusalselect.html">Introduction</A>&nbsp;&nbsp;<A href="index.html">Topic index</A>&nbsp;&nbsp;<A href="Glossary.html">Glossary</A>&nbsp;&nbsp;<A href="#page_top">Back to Top</A><hr>
+
+<UL><LI><A NAME="options"></A><h3>CONFIGURATION OPTIONS :</h3>
+<DL>
+
+<A NAME="options.ActiveDeskBevel">
+	</A><DT class="dense"><B>ActiveDeskBevel</B></DT>
+	<DD class="dense">
+		<P class="dense">Defines how border around Pager desk representation of the current desk should be drawn.</P>
+		<P class="dense">See Also: 
+<A href="Bevel.html#synopsis">Bevel flags</A> for further details.</P>
+		<P class="dense"> <B>Example : </B> <div class="container">
+		    <PRE>*PagerActiveDeskBevel <A href="Align.html#options.Left">Left</A>,Top</PRE>
+		    <P class="dense"># draws thick bevelled lines at the top and left of the desk</P>
+		</div><br></p>
+	</DD>
+
+
+<A NAME="options.Align">
+	</A><DT class="dense"><B>Align</B></DT>
+	<DD class="dense">
+		<P class="dense">Defines how Pager's desk title should be aligned on desk titlebar.
+		See 
+<A href="Align.html#synopsis">Align options</A> for further details.</P>
+		<P class="dense"> <B>Example : </B> <div class="container">
+		<PRE>*PagerAlign  <A href="Align.html#options.Center">Center</A> </PRE>
+		<P class="dense"># places title in the center both vertically and horizontally</P>
+		</div><br></p>
+	</DD>
+
+
+<A NAME="options.BalloonBorderHilite">
+	</A><DT class="dense"><B>BalloonBorderHilite</B></DT>
+	<DD class="dense">
+		<P class="dense">Defines the <A href="asimagexml.html#bevel">bevel</A> to be drawn around balloons - replaces the
+		<A href="ASDatabaseEntry.html#options.BorderWidth">BorderWidth</A> setting.</P>
+		<P class="dense">See Also: 
+<A href="Bevel.html#synopsis">Bevel flags</A> for further details.</P>
+	</DD>
+
+
+<A NAME="options.BalloonCloseDelay">
+	</A><DT class="dense"><B><A href="Pager.html#options.BalloonCloseDelay">BalloonCloseDelay</A> <I>number</I></B></DT>
+	<DD class="dense">
+		<P class="dense">Specifies the period in milliseconds to delay the disappearance of the balloon when leaving  window with the mouse.</P>
+	</DD>
+
+
+<A NAME="options.BalloonDelay">
+	</A><DT class="dense"><B><A href="Pager.html#options.BalloonDelay">BalloonDelay</A> <I>number</I></B></DT>
+	<DD class="dense">
+		<P class="dense">Specifies the period in milliseconds to delay the appearance of theballoon.</P>
+	</DD>
+
+
+<A NAME="options.BalloonStyle">
+	</A><DT class="dense"><B><A href="Pager.html#options.BalloonStyle">BalloonStyle</A> <I>MyStyle</I></B></DT>
+	<DD class="dense">
+		<P class="dense"><A href="MyStyle.html#options.MyStyle">MyStyle</A> to be used to draw balloon. Note that balloons could be
+		shaped (BackPixmap 125 and 126).</P>
+	</DD>
+
+
+<A NAME="options.BalloonTextPaddingX">
+	</A><DT class="dense"><B><A href="Pager.html#options.BalloonTextPaddingX">BalloonTextPaddingX</A> size</B></DT>
+	<DD class="dense">
+		<P class="dense">width of the border around the <A href="asimagexml.html#text">text</A> in balloons.</P>
+	</DD>
+
+
+<A NAME="options.BalloonTextPaddingY">
+	</A><DT class="dense"><B><A href="Pager.html#options.BalloonTextPaddingY">BalloonTextPaddingY</A> size</B></DT>
+	<DD class="dense">
+		<P class="dense">height of the border around the <A href="asimagexml.html#text">text</A> in balloons.</P>
+	</DD>
+
+
+<A NAME="options.BalloonXOffset">
+	</A><DT class="dense"><B><A href="Pager.html#options.BalloonXOffset">BalloonXOffset</A> <I>offset</I></B></DT>
+	<DD class="dense">
+		<P class="dense">Specifies the horizontal offset (in pixels) to use when displaying balloons.
+</P>
+	</DD>
+
+
+<A NAME="options.BalloonYOffset">
+	</A><DT class="dense"><B><A href="Pager.html#options.BalloonYOffset">BalloonYOffset</A> <I>offset</I></B></DT>
+	<DD class="dense">
+		<P class="dense">The balloon window is positioned  to  be  horizontally  centered
+		against  the  application  window it is describing. The vertical
+		position may be <A href="asimagexml.html#set">set</A> as an offset. Negative  offsets  of  -N  are
+		placed  N  pixels above the pager window, positive offsets of +N
+		are placed N pixels below. Defaults to +2.</P>
+	</DD>
+
+
+<A NAME="options.Balloons">
+	</A><DT class="dense"><B>Balloons</B></DT>
+	<DD class="dense">
+		<P class="dense">Turns on the balloon feature. A &quot;balloon&quot; is displayed showing
+		the name of the window the pointer is resting on in the <B>Pager</B>.
+		Currently only the window's icon name is shown. Note that balloons are
+		not shown for the iconified pager. The balloon <A href="asimagexml.html#background">background</A> and <A href="asimagexml.html#text">text</A> are
+		configured with the <A href="MyStyle.html#options.MyStyle">MyStyle</A> &quot;*PagerBalloon&quot;.</P>
+		<P class="dense">See Also: <A href="MyStyle.html#options.MyStyle">MyStyle</A> definition for details.</P>
+	</DD>
+
+
+<A NAME="options.Columns">
+	</A><DT class="dense"><B>Columns</B></DT>
+	<DD class="dense">
+		<P class="dense">Tells afterstep how many columns of desks to use when
+		laying out the pager window. <A href="Functions.html#options.Set">Set</A> to 1 for vertical Pager and
+		define  PagerRows.</P>
+	</DD>
+
+
+<A NAME="options.Decoration">
+	</A><DT class="dense"><B><A href="Pager.html#options.Decoration">Decoration</A> <I>param1[,param2[,...]]</I></B></DT>
+	<DD class="dense">
+		<P class="dense">Allows you to decorate your pager to your liking.
+		The following parameters can be specified : <A href="PagerDecorations.html#options.NoDeskLabel">NoDeskLabel</A>, <A href="PagerDecorations.html#options.NoPageSeparator">NoPageSeparator</A>,
+		<A href="PagerDecorations.html#options.NoSelection">NoSelection</A>, <A href="PagerDecorations.html#options.SelectionColor">SelectionColor</A>, <A href="PagerDecorations.html#options.GridColor">GridColor</A>, <A href="PagerDecorations.html#options.DeskBorderWidth">DeskBorderWidth</A>, <A href="PagerDecorations.html#options.DeskBorderColor">DeskBorderColor</A>,
+		<A href="PagerDecorations.html#options.LabelBelowDesk">LabelBelowDesk</A>, <A href="PagerDecorations.html#options.HideInactiveLabels">HideInactiveLabels</A>, <A href="PagerDecorations.html#options.VerticalLabel">VerticalLabel</A>.</P>
+		<P class="dense">See Also: 
+<A href="PagerDecorations.html#synopsis">Pager Decoration options</A> for further details.</P>
+	</DD>
+
+
+<A NAME="options.DontDrawBg">
+	</A><DT class="dense"><B>DontDrawBg</B></DT>
+	<DD class="dense">
+		<P class="dense">If specified, will not display <A href="asimagexml.html#background">background</A> image, use  this  with
+		xearth or xfishtank.</P>
+		<P class="dense">Please note that this is deprecated, use <A href="Look.html#options.DontDrawBackground">DontDrawBackground</A> (Look option) instead.</P>
+	</DD>
+
+
+<A NAME="options.Geometry">
+	</A><DT class="dense"><B>Geometry</B></DT>
+	<DD class="dense">
+		<P class="dense">Completely or partially specifies the pager window location and
+		geometry,  in  standard  X11  notation.  In order to maintain an
+		undistorted aspect ratio, you might want to leave out either the
+		width or height dimension of the geometry specification.</P>
+	</DD>
+
+
+<A NAME="options.IconGeometry">
+	</A><DT class="dense"><B>IconGeometry</B></DT>
+	<DD class="dense">
+		<P class="dense">Specifies  a  size  (optional)  and  location (optional) for the
+		pager's icon window. Since there is no easy  way  for  Pager  to
+		determine  the height of the icon's label, you will have to make
+		an allowance for the icon  label height when using  negative
+		y-coordinates  in the icon location specification (used to specify
+		a location relative to the bottom instead  of  the  top  of  the
+		screen).</P>
+	</DD>
+
+
+<A NAME="options.InActiveDeskBevel">
+	</A><DT class="dense"><B>InActiveDeskBevel</B></DT>
+	<DD class="dense">
+		<P class="dense">Defines how border around Pager desk representation of the inactive desk(s) should be drawn.</P>
+		<P class="dense">See Also: 
+<A href="Bevel.html#synopsis">Bevel flags</A> for further details.</P>
+	</DD>
+
+
+<A NAME="options.Label">
+	</A><DT class="dense"><B>Label</B></DT>
+	<DD class="dense">
+		<P class="dense">Assigns the <A href="asimagexml.html#text">text</A> label to desk desk in the pager window.  Useful
+		for assigning symbolic names to desktops</P>
+	</DD>
+
+
+<A NAME="options.MyStyle">
+	</A><DT class="dense"><B>MyStyle</B></DT>
+	<DD class="dense">
+		<P class="dense">Styles for different Pager properties are called from the file &quot;pager&quot;, and the associated <A href="MyStyle.html#options.MyStyle">MyStyle</A> definitions are located in a selected Look file. Fonts, foreground and <A href="asimagexml.html#background">background</A> colors, gradients, pixmaps, and transparencies can be specified for Pager's components.</P>
+		<P class="dense">See Also: 
+<A href="MyStyle.html#synopsis">MyStyle definition</A> for further details.</P>
+	</DD>
+
+
+<A NAME="options.NoBalloons">
+	</A><DT class="dense"><B>NoBalloons</B></DT>
+	<DD class="dense">
+		<P class="dense">FIXME: add proper description here.</P>
+	</DD>
+
+
+<A NAME="options.Rows">
+	</A><DT class="dense"><B>Rows</B></DT>
+	<DD class="dense">
+		<P class="dense">Tells  afterstep  how  many rows of desks to use when laying out
+		the pager window. <A href="Functions.html#options.Set">Set</A> to  1  for  horizontal  Pager  and  define
+		PagerColumns.</P>
+	</DD>
+
+
+<A NAME="options.ShadeButton">
+	</A><DT class="dense"><B><A href="Pager.html#options.ShadeButton">ShadeButton</A>
+	<I> &quot;unpressed_image&quot;</I>
+	<I>[&quot;pressed_image&quot;]</I>
+	</B></DT>
+	<DD class="dense">
+		<P class="dense">You should be able to &quot;shade&quot; row or column of desks by pressing
+		special <A href="Functions.html#options.Shade">Shade</A> button on desk's title. Define images to be used for it
+		with this option. If no images are defined - then there will be no
+		button and feature will be disabled.</P>
+	</DD>
+
+
+<A NAME="options.SmallFont">
+	</A><DT class="dense"><B>SmallFont</B></DT>
+	<DD class="dense">
+		<P class="dense">Specifies  a font to use to label the window names in the pager.
+		It overrides font specified in  Focused/Unfocused/Sticky  window
+		style  in look file. It also displays <A href="asimagexml.html#text">text</A> on <A href="asimagexml.html#background">background</A> <A href="asimagexml.html#color">color</A> -
+		which can be usefull <A href="asimagexml.html#if">if</A> <A href="MyStyle.html#options.BackPixmap">BackPixmap</A> is specified in window style.
+		<A href="MyFrame.html#overview">Window</A> labels seem to be fairly useless for desktop scales of 32
+		or greater.</P>
+	</DD>
+
+
+<A NAME="options.StartIconic">
+	</A><DT class="dense"><B>StartIconic</B></DT>
+	<DD class="dense">
+		<P class="dense">Causes the pager to start iconified.</P>
+	</DD>
+
+
+<A NAME="options.StickyIcons">
+	</A><DT class="dense"><B>StickyIcons</B></DT>
+	<DD class="dense">
+		<P class="dense">Specifies that icons should stick to the screen's glass
+		and follow it from desk/view to desk/view.</P>
+	</DD>
+
+
+<A NAME="options.Style">
+	</A><DT class="dense"><B><A href="ASDatabase.html#options.Style">Style</A> <I>desk style</I></B></DT>
+	<DD class="dense">
+		<P class="dense">Sets  the  style  to be used for the desk desk representation in
+		the Pager. Where style can be the name of any  style  definition
+		in  the  look  file,  and  desk is a number coresponding  to the
+		desktop number: 0,1,2,3,N.... <A href="MyBackground.html#options.Use">Use</A> it <A href="asimagexml.html#if">if</A> you want  to  specify  a
+		different  style  for  Pager  <A href="asimagexml.html#background">background</A> other than the default;
+		which is the scaled down *PagerDesktopImage.</P>
+	</DD>
+
+
+</DL></P></LI>
+</UL>
+
+<A NAME="overview"><UL>
+</A>
+<A NAME="usage"><LI><p class="refsect_header"><B>USAGE</B></p></A>
+
+<P class="dense">Although <B>Pager</B> can be run from the command line, it is normally 
+spawned by afterstep in the <I>autoexec</I> file, in the following
+manner:</P>
+<PRE>
+
+	<A href="Functions.html#options.Module">Module</A>	&quot;I&quot;	Pager beginning_desktop# ending_desktop#
+	<A href="Functions.html#options.Wait">Wait</A>	&quot;I&quot;	Pager
+
+</PRE>
+<P class="dense">In case you use Pager to switch your root backgrounds 
+<B>Wait</B> can be used as shown above.  This will insure that the 
+<B>Pager</B> has <A href="asimagexml.html#set">set</A> the root <A href="asimagexml.html#background">background</A> before you start
+any furthur apps (like transparent aterms and Eterms).</P>
+
+<P class="dense">or from within an afterstep menu file by 'Pager':</P>
+<PRE>
+
+% cat &quot;~/.afterstep/start/Modules/Pager&quot;
+	<A href="Functions.html#options.Module">Module</A> &quot;Pager&quot; Pager first_desktop last_desktop
+	<A href="Functions.html#options.MiniPixmap">MiniPixmap</A> &quot;mini-as.xpm&quot;
+</PRE>
+
+<P class="dense">To stop the <B>Pager</B> module, a menu item can be used:</P>
+<PRE>
+
+% cat &quot;~/.afterstep/start/Modules/Pager_Stop&quot;
+	<A href="Functions.html#options.KillModuleByName">KillModuleByName</A> &quot;Stop Pager&quot; Pager
+	<A href="Functions.html#options.MiniPixmap">MiniPixmap</A> &quot;mini-as.xpm&quot;
+</PRE>
+
+</LI>
+
+
+<A NAME="description"><LI><p class="refsect_header"><B>DESCRIPTION</B></p></A>
+<P class="dense">The <B>Pager</B> module shows a miniature view of the Afterstep desktops
+which are specified in the command line. This is a useful reminder of
+where your active windows are. Windows in the pager are accordingly to
+<A href="MyStyle.html#options.MyStyle">MyStyle</A> definitions &quot;*PagerUWindowStyle&quot; - for unfocused windows,
+&quot;*PagerFWindowStyle&quot; - for focused windows and &quot;*PagerSWindowStyle&quot; -
+for sticky windows. If you never defined those MyStyles, Pager will
+default to same styles as used for actual windows.</P>
+
+<P class="dense">The <B>Pager</B> can be used to change your viewport into the current
+desktop, to change desktops, or to move windows around.</P>
+
+<P class="dense">Pressing mouse button 1 or 2 in the <B>Pager</B> will cause your viewport
+to change to the selected page of the selected desk. If you click with
+button 1 in the desk-label area, you will switch desks but not
+pages within the desk.</P>
+
+<P class="dense">Clicking and dragging with mouse button 2 on a miniature window in the
+<B>Pager</B> will cause that window to be move to the location where you
+<A href="asimagexml.html#release">release</A> the mouse button, but your viewport will not change. If you drag
+the window out of the pager and onto your desktop, a full size image of
+the window will appear for you to place. There is no way to pick up a
+full size image of the window and move it into the <B>Pager</B>, however.
+Since some mice do not have button 2, provisions have been made to drag
+windows in the <B>Pager</B> by pressing modifier-1 (usually Alt) and
+dragging with button 3.</P>
+
+<P class="dense">When iconified, the pager will work as a fully functional current page
+only pager. Windows and viewports can be moved within the icon of the
+pager. Users will want to make sure that they have no lines similar to</P>
+
+<P class="dense">Starting with version 1.7.122 Pager no longer loads <A href="asimagexml.html#background">background</A> images 
+into the memory. <A href="Functions.html#options.Module">Module</A> asetroot should be used to accomplish that task.
+But Pager will still be able to switch backgrounds as you switch between
+desks, after you've run asetroot to load images. <A href="MyBackground.html#options.Use">Use</A> *PagerDontDrawBg
+option in pager config file to TURN <A href="asimagexml.html#background">background</A> switching OFF.</P>
+
+<P class="dense">See asetroot man page for more information.</P>
+
+<PRE>
+
+	<A href="ASDatabase.html#options.Style">Style</A>	&quot;Pager&quot;	<A href="ASDatabaseEntry.html#options.Icon">Icon</A> myIcon.[xpm|jpg|png]
+
+</PRE>
+<P class="dense">in their feel files.</P>
+
+</LI>
+
+
+<A NAME="initialization"><LI><p class="refsect_header"><B>INITIALIZATION</B></p></A>
+<P class="dense">During initialization, <B>Pager</B> will search for a configuration file
+which describes the images, locations and actions to take.  This file 
+will be the one specified by the <B>-f</B> option (if given).  Else, the 
+~/.afterstep/pager file will be used <A href="asimagexml.html#if">if</A> it exists.  Else, 
+/usr/local/share/afterstep/pager will be used.</P>
+
+<P class="dense">If the <B>Pager</B> executable is linked to another name, ie ln -s
+<B>Pager</B> <B>OtherPager</B>, then another module called <B>OtherPager</B>
+can be started, with a completely different <A href="asimagexml.html#set">set</A> of configurations than
+<B>Pager</B>, simply by adding <I>*OtherPager</I> options following the same
+<I>*Pager</I> configuration options below to the <I>pager</I> file. This way
+multiple Pager programs can be used.</P>
+
+</LI>
+
+
+<A NAME="keyboard_focus_control"><LI><p class="refsect_header"><B>KEYBOARD FOCUS CONTROL</B></p></A>
+<P class="dense">You can direct the keyboard focus to any window on the current desktop
+by clicking with button 2 on its image in the pager. The window does
+not need to be visible, but it does need to be on the current page.</P>
+
+</LI>
+
+
+<A NAME="invocation"><LI><p class="refsect_header"><B>INVOCATION</B></p></A>
+<P class="dense"><B>Pager</B> can be invoked from the <I>autoexec</I> file or from a menu
+item as shown in the Synopsis section above.</P>
+
+<P class="dense">AfterStep will search through the directories specified in the
+<I>ModulePath</I> configuration in the <I>base</I> (where # is your
+colordepth) to attempt to locate <B>Pager</B>.</P>
+
+</LI>
+
+
+<A NAME="configuration_files"><LI><p class="refsect_header"><B>CONFIGURATION FILES</B></p></A>
+<P class="dense"><B>Pager</B> reads the <I>base</I> file and <I>pager</I> file when it
+starts up and looks for its configuration options.</P>
+
+</LI>
+</UL>
+
+
+<p><A href="preface.html">Preface</A>&nbsp;&nbsp;<A href="visualselect.html">Introduction</A>&nbsp;&nbsp;<A href="index.html">Topic index</A>&nbsp;&nbsp;<A href="Glossary.html">Glossary</A>&nbsp;&nbsp;<A href="#page_top">Back to Top</A>
+<hr>
+<p><FONT face="Verdana, Arial, Helvetica, sans-serif" size="-2">AfterStep version 2.2.11</a></FONT>
+</body>
+</html>

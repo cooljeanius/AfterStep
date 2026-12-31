@@ -1,0 +1,563 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head><meta http-equiv="content-type" content="text/html; charset=ISO-8859-1">
+<title>ASVisual</title>
+<style type="text/css">
+	<!--
+
+	body {
+        	margin-top: 5px;
+		background-repeat: repeat;
+	}
+
+	.copy {
+		margin-top: 10px;
+        	margin-left: 4%;
+        	margin-right: 4%;
+	}
+
+	.copy a:link, .copy a:visited {
+        	color:#0FF;
+        	text-decoration:none
+	}
+
+	.copy a:active, .copy a:hover {
+        	color:#FC3;
+        	text-decoration:underline
+	}
+
+	.copy2 {
+		margin-top: 10px;
+        	margin-left: 0;
+        	margin-right: 0;
+	}
+
+	.copy2 a:link, .copy a:visited {
+        	color:#0FF;
+        	text-decoration:none
+	}
+
+	.copy2 a:active, .copy a:hover {
+        	color:#FC3;
+        	text-decoration:underline
+	}
+
+	p.codeBlock {
+		background: #444444;
+		padding: 1em;
+		margin-left: 4em;
+		font-family:Tahoma, Arial, Verdana, Helvetica;
+		font-size:14px;
+	}
+	.container {
+		padding: -1em;
+		margin-left: 0em;
+		margin-right: 1em;
+		width: 100%;
+		background: #ccc;
+		border: 1px solid #000;
+		font-size:13px;
+	}
+	p.dense {
+		text-align: justify;
+		margin-top: 0em;
+		padding: 0em;
+		line-height: 110%;
+	}			       
+	p.sect_header
+	{
+    		background-color: #dddddd;
+    		color: #000000;
+    		text-align: right;
+    		font-size: 11pt;
+	}
+	p.refsect_header
+	{
+    		text-align: left;
+    		font-size: 14px;
+		line-height: 90%;
+	}
+	dl.dense {
+		padding: 0;
+		margin: 0;
+		font-size:14px;
+	}
+	ul.dense {
+	}
+	li.dense {
+		line-height: 110%;
+	}
+	dt.dense {
+		line-height: 110%;
+		text-align: bottom;
+	}
+	dd.dense {
+		font-size:14px;
+	}
+	-->
+</style>
+
+</head>
+<body>
+<A name="page_top"></A>
+<A href="../preface.html">Preface</A>&nbsp;&nbsp;<A href="../visualselect.html">Introduction</A>&nbsp;&nbsp;<A href="../index.html">Main index</A>&nbsp;&nbsp;<A href="index.html">API Topic index</A>&nbsp;&nbsp;<A href="Glossary.html">API Glossary</A><p>
+<h1>ASVisual</h1><font size=4>abstraction layer on top of X Visuals, focusing on color handling</font><hr>
+
+<A NAME="libAfterImage/asvisual.h"><UL><p class="sect_header"><B>libAfterImage/asvisual.h</B></p></A><LI><p class="refsect_header"><B>NAME</B></p>
+<A NAME="asvisual"></A><B>asvisual</B><P class="dense">- Defines abstraction layer on top of X Visuals, as well as 
+several fundamental <A href="asimagexml.html#color">color</A> datatypes.
+</P></LI><LI><p class="refsect_header"><B>SEE ALSO</B></p><PRE>Structures:
+        <A href="asvisual.html#ColorPair">ColorPair</A>
+        <A href="asvisual.html#ASVisual">ASVisual</A>
+
+Functions :
+  <A href="asvisual.html#ASVisual">ASVisual</A> initialization :
+        query_screen_visual(), setup_truecolor_visual(),
+        setup_pseudo_visual(), setup_as_colormap(),create_asvisual(),
+        destroy_asvisual()
+
+  <A href="asvisual.html#ASVisual">ASVisual</A> encoding/decoding :
+        visual2visual_prop(), visual_prop2visual()
+
+  <A href="asvisual.html#ASVisual">ASVisual</A> convenience functions :
+        create_visual_window(), create_visual_pixmap(),
+        create_visual_ximage()
+
+Other <A href="afterimage.html#libAfterImage">libAfterImage</A> modules :
+         <A href="ascmap.html#ascmap">ascmap</A>.h <A href="asfont.html#asfont">asfont</A>.h <A href="asimage.html#asimage">asimage</A>.h <A href="asvisual.html#asvisual">asvisual</A>.h <A href="blender.html#blender">blender</A>.h <A href="export.html#export">export</A>.h
+         <A href="import.html#import">import</A>.h <A href="transform.html#transform">transform</A>.h <A href="ximage.html#ximage">ximage</A>.h
+</PRE></LI><LI><p class="refsect_header"><B>AUTHOR</B></p><PRE>Sasha Vasko &lt;sasha at aftercode dot net&gt;
+</PRE></LI></UL>
+<A NAME="libAfterImage/alpha"><UL><p class="sect_header"><B>libAfterImage/alpha</B></p></A><LI><p class="refsect_header"><B>FUNCTION</B></p><PRE>Alpha channel adds visibility parameter to <A href="asimagexml.html#color">color</A> <A href="blender.html#value_scanlines()">value</A>.
+Alpha channel's <A href="blender.html#value_scanlines()">value</A> of 0xFF signifies complete visibility, while 0
+makes pixel completely transparent.
+</PRE></LI><LI><p class="refsect_header"><B>SOURCE</B></p><P class="dense"><div class="container"><PRE>
+#define ALPHA_TRANSPARENT       0x00
+#define ALPHA_SEMI_TRANSPARENT  0x7F
+#define ALPHA_SOLID             0xFF
+</PRE></div><br></p></LI></UL>
+<A NAME="libAfterImage/ARGB32"><UL><p class="sect_header"><B>libAfterImage/ARGB32</B></p></A><LI><p class="refsect_header"><B>NAME</B></p>
+<A NAME="ARGB32"></A><B>ARGB32</B><P class="dense">- main <A href="asimagexml.html#color">color</A> datatype
+</P></LI><LI><p class="refsect_header"><B>FUNCTION</B></p><PRE><A href="asvisual.html#ARGB32">ARGB32</A> is fundamental datatype that hold 32bit <A href="blender.html#value_scanlines()">value</A> corresponding to
+pixels <A href="asimagexml.html#color">color</A> and transparency <A href="blender.html#value_scanlines()">value</A> (alpha channel) in ARGB
+<A href="blender.html#colorspace">colorspace</A>. It is encoded as follows :
+Lowermost 8 bits - Blue channel
+bits 8 to 15     - Green channel
+bits 16 to 23    - Red channel
+bits 24 to 31    - Alpha channel
+</PRE></LI><LI><p class="refsect_header"><B>EXAMPLE</B></p><PRE><A href="astile.html#ASTile">ASTile</A>.1
+</PRE></LI><LI><p class="refsect_header"><B>SOURCE</B></p><P class="dense"><div class="container"><PRE>
+typedef CARD32 <A href="asvisual.html#ARGB32">ARGB32</A>;
+#define ARGB32_White            0xFFFFFFFF
+#define ARGB32_Black            0xFF000000
+/* default <A href="asimagexml.html#background">background</A> <A href="asimagexml.html#color">color</A> is #FF000000 : */
+#define ARGB32_DEFAULT_BACK_COLOR   ARGB32_Black
+
+#define ARGB32_ALPHA_CHAN       3
+#define ARGB32_RED_CHAN         2
+#define ARGB32_GREEN_CHAN       1
+#define ARGB32_BLUE_CHAN        0
+#define ARGB32_CHANNELS         4
+
+#define MAKE_ARGB32(a,r,g,b)    ((( (CARD32)a)        &lt;&lt;24)| \
+                                 ((((CARD32)r)&amp;0x00FF)&lt;&lt;16)| \
+                                 ((((CARD32)g)&amp;0x00FF)&lt;&lt;8 )| \
+                                 (( (CARD32)b)&amp;0x00FF))
+
+#define MAKE_ARGB32_GREY8(a,l)  (((a)&lt;&lt;24)|(((l)&amp;0x00FF)&lt;&lt;16)| \
+                                 (((l)&amp;0x00FF)&lt;&lt;8)|((l)&amp;0x00FF))
+#define ARGB32_ALPHA8(c)        (((c)&gt;&gt;24)&amp;0x00FF)
+#define ARGB32_RED8(c)          (((c)&gt;&gt;16)&amp;0x00FF)
+#define ARGB32_GREEN8(c)        (((c)&gt;&gt;8 )&amp;0x00FF)
+#define ARGB32_BLUE8(c)         ( (c)     &amp;0x00FF)
+#define ARGB32_CHAN8(c,i)       (((c)&gt;&gt;((i)&lt;&lt;3))&amp;0x00FF)
+#define MAKE_ARGB32_CHAN8(v,i)  (((v)&amp;0x0000FF)&lt;&lt;((i)&lt;&lt;3))
+
+#ifdef __GNUC__
+#define ARGB32_ALPHA16(c)       ({ CARD32 __c = ARGB32_ALPHA8(c); __c | (__c&lt;&lt;8);})
+#define ARGB32_RED16(c)         ({ CARD32 __c = ARGB32_RED8(c); __c | (__c&lt;&lt;8);})
+#define ARGB32_GREEN16(c)       ({ CARD32 __c = ARGB32_GREEN8(c); __c | (__c&lt;&lt;8);})
+#define ARGB32_BLUE16(c)        ({ CARD32 __c = ARGB32_BLUE8(c); __c | (__c&lt;&lt;8);})
+#define ARGB32_CHAN16(c,i)      ({ CARD32 __c = ARGB32_CHAN8(c,i); __c | (__c&lt;&lt;8);})
+#else
+#define ARGB32_ALPHA16(c)       ((((c)&gt;&gt;16)&amp;0x00FF00)|(((c)&gt;&gt;24)&amp;0x0000FF))
+#define ARGB32_RED16(c)         ((((c)&gt;&gt;8 )&amp;0x00FF00)|(((c)&gt;&gt;16)&amp;0x0000FF))
+#define ARGB32_GREEN16(c)       (( (c)     &amp;0x00FF00)|(((c)&gt;&gt;8 )&amp;0x0000FF))
+#define ARGB32_BLUE16(c)        ((((c)&lt;&lt;8) &amp;0x00FF00)|(((c)    )&amp;0x0000FF))
+#define ARGB32_CHAN16(c,i)      ((ARGB32_CHAN8(c,i)&lt;&lt;8)|ARGB32_CHAN8(c,i))
+#endif
+
+#define MAKE_ARGB32_CHAN16(v,i) ((((v)&amp;0x00FF00)&gt;&gt;8)&lt;&lt;((i)&lt;&lt;3))
+</PRE></div><br></p></LI>
+<A NAME="libAfterImage/ARGB32_manhattan_distance()"><UL><p class="sect_header"><B>libAfterImage/ARGB32_manhattan_distance()</B></p></A><LI><p class="refsect_header"><B>NAME</B></p>
+<A NAME="ARGB32_manhattan_distance()"></A><B>ARGB32_manhattan_distance()</B><P class="dense">- This function can be used to evaluate closeness of 
+two colors.
+</P></LI><LI><p class="refsect_header"><B>SYNOPSIS</B></p><PRE>long ARGB32_manhattan_distance (long a, long b);
+</PRE></LI><LI><p class="refsect_header"><B>INPUTS</B></p><DL class="dense"><DT class="dense"><B>a,</B></DT><DD class="dense">b - <A href="asvisual.html#ARGB32">ARGB32</A> <A href="asimagexml.html#color">color</A> values to calculate Manhattan distance in between
+</DD></DL></LI><LI><p class="refsect_header"><B>RETURN VALUE</B></p><PRE>returns calculated Manhattan distance.
+</PRE></LI></UL></UL>
+<A NAME="libAfterImage/ColorPart"><UL><p class="sect_header"><B>libAfterImage/ColorPart</B></p></A><LI><p class="refsect_header"><B>NAME</B></p>
+<A NAME="IC_RED"></A><B>IC_RED</B><P class="dense">- red channel
+</P>
+<A NAME="IC_GREEN"></A><B>IC_GREEN</B><P class="dense">- green channel
+</P>
+<A NAME="IC_BLUE"></A><B>IC_BLUE</B><P class="dense">- blue channel
+</P>
+<A NAME="IC_ALPHA"></A><B>IC_ALPHA</B><P class="dense">- alpha channel
+</P>
+<A NAME="IC_NUM_CHANNELS"></A><B>IC_NUM_CHANNELS</B><P class="dense">- number of supported channels
+</P></LI><LI><p class="refsect_header"><B>FUNCTION</B></p><PRE>Ids of the channels. These are basically synonyms to related <A href="asvisual.html#ARGB32">ARGB32</A>
+channel numbers
+</PRE></LI><LI><p class="refsect_header"><B>SOURCE</B></p><P class="dense"><div class="container"><PRE>
+typedef enum
+{
+  IC_BLUE   = ARGB32_BLUE_CHAN ,
+  IC_GREEN  = ARGB32_GREEN_CHAN,
+  IC_RED    = ARGB32_RED_CHAN  ,
+  IC_ALPHA  = ARGB32_ALPHA_CHAN,
+  IC_NUM_CHANNELS = ARGB32_CHANNELS
+}
+ColorPart;
+</PRE></div><br></p></LI></UL>
+<A NAME="libAfterImage/ColorPair"><UL><p class="sect_header"><B>libAfterImage/ColorPair</B></p></A><LI><p class="refsect_header"><B>NAME</B></p>
+<A NAME="ColorPair"></A><B>ColorPair</B><P class="dense">- convenient structure to hold pair of colors.
+</P></LI><LI><p class="refsect_header"><B>SOURCE</B></p><P class="dense"><div class="container"><PRE>
+typedef struct <A href="asvisual.html#ColorPair">ColorPair</A>
+{
+  <A href="asvisual.html#ARGB32">ARGB32</A> fore;
+  <A href="asvisual.html#ARGB32">ARGB32</A> back;
+}<A href="asvisual.html#ColorPair">ColorPair</A>;
+</PRE></div><br></p></LI></UL>
+<A NAME="libAfterImage/ASVisual"><UL><p class="sect_header"><B>libAfterImage/ASVisual</B></p></A><LI><p class="refsect_header"><B>NAME</B></p>
+<A NAME="ASVisual"></A><B>ASVisual</B><P class="dense">- an abstraction layer on top of X Server Visual.
+</P></LI><LI><p class="refsect_header"><B>DESCRIPTION</B></p><PRE>This structure has been introduced in order to compensate for the
+fact that X may have so many different types of Visuals. It provides
+shortcuts to most Visual data, compensated for differences in Visuals.
+For PseudoColor <A href="asvisual.html#visual_prop2visual()">visual</A> it also contains preallocated <A href="asimagexml.html#set">set</A> of colors.
+This <A href="ascmap.html#colormap_asimage()">colormap</A> allows us to write XImages very fast and without
+exhausting available X colors. This <A href="ascmap.html#colormap_asimage()">colormap</A> consist of 8, 64, or 4096
+colors and constitutes fraction of colors available in particular
+colordepth. This colors are allocated to be evenly spread around RGB
+spectrum. Thus when converting from internal presentation - all we
+need to do is to discard unused bits, and use rest of them bits as
+an index in our <A href="ascmap.html#colormap_asimage()">colormap</A>. Opposite conversion is much trickier and we
+engage into nasty business of having hash table mapping pixel values
+into colors, or straight table doing same in lower colordepths.
+Idea is that we do all internal processing in 32bit colordepth, and
+<A href="asvisual.html#ASVisual">ASVisual</A> provides us with means to convert it to actual X display
+format. Respectively <A href="asvisual.html#ASVisual">ASVisual</A> has methods to write out XImage lines
+and read XImage lines.
+<A href="asvisual.html#ASVisual">ASVisual</A> creation is a tricky process. Basically first we have to go
+through the <A href="blender.html#list_scanline_merging()">list</A> of available Visuals and choose the best suitable.
+Then based on the type of this Visual we have to <A href="asvisual.html#setup_truecolor_visual()">setup</A> our data
+members and method hooks. Several functions provided for that :
+ query_screen_visual()    - will lookup best suitable <A href="asvisual.html#visual_prop2visual()">visual</A>
+ setup_truecolor_visual() - will <A href="asvisual.html#setup_truecolor_visual()">setup</A> hooks <A href="asimagexml.html#if">if</A> <A href="asvisual.html#visual_prop2visual()">visual</A> is TrueColor
+ setup_pseudo_visual()   - will <A href="asvisual.html#setup_truecolor_visual()">setup</A> hooks and data <A href="asimagexml.html#if">if</A> Visual is
+                            PseudoColor.
+ setup_as_colormap()      - will preallocate colors for PseudoColor.
+Alternative to the above is :
+ create_asvisual()        - it encapsulates all of the above
+                            functionality, and returns completely <A href="asimagexml.html#set">set</A>
+                            up <A href="asvisual.html#ASVisual">ASVisual</A> object.
+Since Visual selected for <A href="asvisual.html#ASVisual">ASVisual</A> may differ from default
+( we choose the best suitable ), all the window creation function
+must provide <A href="ascmap.html#colormap_asimage()">colormap</A> and some other parameters, like border <A href="asimagexml.html#color">color</A>
+for example. Thus we created some convenience functions.
+These should be used instead of standard Xlib calls :
+ create_visual_window() - to <A href="asvisual.html#create_asvisual_for_id()">create</A> window
+ create_visual_pixmap() - to <A href="asvisual.html#create_asvisual_for_id()">create</A> pixmap
+ create_visual_ximage() - to <A href="asvisual.html#create_asvisual_for_id()">create</A> XImage
+<A href="asvisual.html#ASVisual">ASVisual</A> could be dealolocated and its resources freed with :
+ destroy_asvisual()
+</PRE></LI><LI><p class="refsect_header"><B>EXAMPLE</B></p><PRE>asview.c: <A href="asview.html#ASView">ASView</A>
+</PRE></LI><LI><p class="refsect_header"><B>SOURCE</B></p><P class="dense"><div class="container"><PRE>
+typedef struct <A href="asvisual.html#ASVisual">ASVisual</A>
+{
+    Display      *dpy;
+
+    /* This envvar will be used to determine what X Visual 
+     * (in hex) to use. If unset then best possible will 
+     * be selected automagically : */
+#define ASVISUAL_ID_ENVVAR &quot;AFTERIMAGE_VISUAL_ID&quot;
+
+    XVisualInfo   visual_info;
+    /* this things are calculated based on Visual : */
+    unsigned long rshift, gshift, bshift;
+    unsigned long rbits,  gbits,  bbits;
+    unsigned long true_depth;   /* could be 15 when X reports 16 */
+    Bool          BGR_mode;
+    Bool          msb_first;
+    /* we must have <A href="ascmap.html#colormap_asimage()">colormap</A> so that we can safely <A href="asvisual.html#create_asvisual_for_id()">create</A> windows
+     * with different visuals even <A href="asimagexml.html#if">if</A> we are in TrueColor mode : */
+    Colormap      <A href="ascmap.html#colormap_asimage()">colormap</A>;
+    Bool          own_colormap; /* tells us to free <A href="ascmap.html#colormap_asimage()">colormap</A> when we
+                                 * done */
+    unsigned long black_pixel, white_pixel;
+    /* for PseudoColor mode we need some more stuff : */
+    enum {
+        ACM_None = 0,
+        ACM_3BPP,
+        ACM_6BPP,
+        ACM_12BPP
+    } as_colormap_type ;    /* there can only be 64 or 4096 entries
+                             * so far ( 6 or 12 bpp) */
+    unsigned long *as_colormap; /* array of preallocated colors for
+                                 * PseudoColor mode */
+    union                       /* reverse <A href="asimagexml.html#color">color</A> lookup tables : */
+    {
+        <A href="asvisual.html#ARGB32">ARGB32</A>              *xref;
+        struct ASHashTable  *hash;
+    }as_colormap_reverse ;
+
+    /* different useful callbacks : */
+    CARD32 (*color2pixel_func)    ( struct <A href="asvisual.html#ASVisual">ASVisual</A> *asv,
+                                    CARD32 encoded_color,
+                                    unsigned long *pixel);
+    void   (*pixel2color_func)    ( struct <A href="asvisual.html#ASVisual">ASVisual</A> *asv,
+                                    unsigned long pixel,
+                                    CARD32 *red, CARD32 *green,
+                                    CARD32 *blue);
+    void   (*ximage2scanline_func)( struct <A href="asvisual.html#ASVisual">ASVisual</A> *asv, 
+                                    XImage *xim,
+                                    struct ASScanline *sl, int y,
+                                    unsigned char *xim_data );
+    void   (*scanline2ximage_func)( struct <A href="asvisual.html#ASVisual">ASVisual</A> *asv, 
+                                    XImage *xim,
+                                    struct ASScanline *sl, int y,
+                                    unsigned char *xim_data );
+
+#define ASGLX_Unavailable           0
+#define ASGLX_Available             (0x01&lt;&lt;0)
+#define ASGLX_DoubleBuffer          (0x01&lt;&lt;1)
+#define ASGLX_RGBA                  (0x01&lt;&lt;2)
+#define ASGLX_UseForImageTx         (0x01&lt;&lt;3)   
+    ASFlagType glx_support ;    /* one of the above flags */
+
+    void *glx_scratch_gc_indirect ; /* (GLXContext) */
+    void *glx_scratch_gc_direct ;   /* (GLXContext) */
+
+    Window scratch_window;
+
+#ifndef X_DISPLAY_MISSING
+#define ARGB2PIXEL(asv,argb,pixel)         \
+    (asv)-&gt;color2pixel_func((asv),(argb),(pixel))
+#define GET_SCANLINE(asv,xim,sl,y,xim_data) \
+    (asv)-&gt;ximage2scanline_func((asv),(xim),(sl),(y),(xim_data))
+#define PUT_SCANLINE(asv,xim,sl,y,xim_data) \
+    (asv)-&gt;scanline2ximage_func((asv),(xim),(sl),(y),(xim_data))
+#else
+#define ARGB2PIXEL(asv,argb,pixel)         \
+    do{ break; }while(0)
+#define GET_SCANLINE(asv,xim,sl,y,xim_data) \
+    do{ break; }while(0)
+#define PUT_SCANLINE(asv,xim,sl,y,xim_data) \
+    do{ break; }while(0)
+#endif
+}<A href="asvisual.html#ASVisual">ASVisual</A>;
+</PRE></div><br></p></LI></UL>
+<A NAME="libAfterImage/query_screen_visual()"><UL><p class="sect_header"><B>libAfterImage/query_screen_visual()</B></p></A><LI><p class="refsect_header"><B>NAME</B></p>
+<A NAME="query_screen_visual_id()"></A><B>query_screen_visual_id()</B><P class="dense"></P>
+<A NAME="query_screen_visual()"></A><B>query_screen_visual()</B><P class="dense"></P></LI><LI><p class="refsect_header"><B>SYNOPSIS</B></p><PRE>Bool query_screen_visual_id( <A href="asvisual.html#ASVisual">ASVisual</A> *asv, Display *dpy, int <A href="blender.html#screen_scanlines()">screen</A>,
+                          Window root, int default_depth,
+                             VisualID visual_id, Colormap cmap );
+Bool query_screen_visual( <A href="asvisual.html#ASVisual">ASVisual</A> *asv, Display *dpy, int <A href="blender.html#screen_scanlines()">screen</A>,
+                          Window root, int default_depth );
+</PRE></LI><LI><p class="refsect_header"><B>INPUTS</B></p><DL class="dense"><DT class="dense"><B>asv</B></DT><DD class="dense">- preallocated <A href="asvisual.html#ASVisual">ASVisual</A> structure.
+</DD><DT class="dense"><B>dpy</B></DT><DD class="dense">- valid pointer to opened X display.
+</DD><DT class="dense"><B>screen</B></DT><DD class="dense">- <A href="blender.html#screen_scanlines()">screen</A> number on which to <A href="asvisual.html#query_screen_visual_id()">query</A> visuals.
+</DD><DT class="dense"><B>root</B></DT><DD class="dense">- root window on that <A href="blender.html#screen_scanlines()">screen</A>.
+</DD><DT class="dense"><B>default_depth-</B></DT><DD class="dense">default colordepth of the <A href="blender.html#screen_scanlines()">screen</A>.
+</DD><DT class="dense"><B>visual_id</B></DT><DD class="dense">- optional ID of prefered Visual.
+</DD><DT class="dense"><B>cmap</B></DT><DD class="dense">- optional <A href="ascmap.html#colormap_asimage()">colormap</A> to be used.
+</DD></DL></LI><LI><p class="refsect_header"><B>RETURN VALUE</B></p><PRE>True on success, False on failure
+<A href="asvisual.html#ASVisual">ASVisual</A> structure pointed by asv will have the following data
+members <A href="asimagexml.html#set">set</A> on success :
+dpy, visual_info, <A href="ascmap.html#colormap_asimage()">colormap</A>, own_colormap, black_pixel, white_pixel.
+</PRE></LI><LI><p class="refsect_header"><B>DESCRIPTION</B></p><PRE>query_screen_visual_id() will go though prioritized <A href="blender.html#list_scanline_merging()">list</A> of possible
+Visuals and attempt to match those to what is available on the
+specified <A href="blender.html#screen_scanlines()">screen</A>. If all items from <A href="blender.html#list_scanline_merging()">list</A> fail, then it goes about
+querying default <A href="asvisual.html#visual_prop2visual()">visual</A>.
+query_screen_visual is identical to query_screen_visual_id with
+visual_id and cmap <A href="asimagexml.html#set">set</A> to 0.
+Once X Visual has been identified, we <A href="asvisual.html#create_asvisual_for_id()">create</A> X <A href="ascmap.html#colormap_asimage()">colormap</A> and allocate
+white and black pixels from it.
+</PRE></LI></UL>
+<A NAME="libAfterImage/setup_truecolor_visual()"><UL><p class="sect_header"><B>libAfterImage/setup_truecolor_visual()</B></p></A><LI><p class="refsect_header"><B>NAME</B></p>
+<A NAME="setup_truecolor_visual()"></A><B>setup_truecolor_visual()</B><P class="dense"></P></LI><LI><p class="refsect_header"><B>SYNOPSIS</B></p><PRE>Bool setup_truecolor_visual( <A href="asvisual.html#ASVisual">ASVisual</A> *asv );
+</PRE></LI><LI><p class="refsect_header"><B>INPUTS</B></p><DL class="dense"><DT class="dense"><B>asv</B></DT><DD class="dense">- preallocated <A href="asvisual.html#ASVisual">ASVisual</A> structure.
+</DD></DL></LI><LI><p class="refsect_header"><B>RETURN VALUE</B></p><PRE>True on success, False <A href="asimagexml.html#if">if</A> <A href="asvisual.html#visual_prop2visual()">visual</A> is not TrueColor.
+</PRE></LI><LI><p class="refsect_header"><B>DESCRIPTION</B></p><PRE>setup_truecolor_visual() checks <A href="asimagexml.html#if">if</A> Visual is indeed TrueColor and <A href="asimagexml.html#if">if</A>
+so it goes about querying <A href="asimagexml.html#color">color</A> masks, deducing real XImage
+colordepth, and whether we work in BGR mode. It then goes about
+setting up correct hooks to X IO functions.
+</PRE></LI></UL>
+<A NAME="libAfterImage/setup_pseudo_visual()"><UL><p class="sect_header"><B>libAfterImage/setup_pseudo_visual()</B></p></A><LI><p class="refsect_header"><B>NAME</B></p>
+<A NAME="setup_pseudo_visual()"></A><B>setup_pseudo_visual()</B><P class="dense"></P></LI><LI><p class="refsect_header"><B>SYNOPSIS</B></p><PRE>void setup_pseudo_visual( <A href="asvisual.html#ASVisual">ASVisual</A> *asv  );
+</PRE></LI><LI><p class="refsect_header"><B>INPUTS</B></p><DL class="dense"><DT class="dense"><B>asv</B></DT><DD class="dense">- preallocated <A href="asvisual.html#ASVisual">ASVisual</A> structure.
+</DD></DL></LI><LI><p class="refsect_header"><B>DESCRIPTION</B></p><PRE>setup_pseudo_visual() assumes that Visual is PseudoColor. It then
+tries to decide as to how many colors preallocate, and goes about
+setting up correct X IO hooks and possibly initialization of reverse
+<A href="ascmap.html#colormap_asimage()">colormap</A> in case <A href="asvisual.html#ASVisual">ASVisual</A> already has <A href="ascmap.html#colormap_asimage()">colormap</A> preallocated.
+</PRE></LI></UL>
+<A NAME="libAfterImage/setup_as_colormap()"><UL><p class="sect_header"><B>libAfterImage/setup_as_colormap()</B></p></A><LI><p class="refsect_header"><B>NAME</B></p>
+<A NAME="setup_as_colormap()"></A><B>setup_as_colormap()</B><P class="dense"></P></LI><LI><p class="refsect_header"><B>SYNOPSIS</B></p><PRE>void setup_as_colormap( <A href="asvisual.html#ASVisual">ASVisual</A> *asv );
+</PRE></LI><LI><p class="refsect_header"><B>INPUTS</B></p><DL class="dense"><DT class="dense"><B>asv</B></DT><DD class="dense">- preallocated <A href="asvisual.html#ASVisual">ASVisual</A> structure.
+</DD></DL></LI><LI><p class="refsect_header"><B>DESCRIPTION</B></p><PRE>That has to be called in order to pre-allocate sufficient number of
+colors. It uses <A href="ascmap.html#colormap_asimage()">colormap</A> size identification supplied in <A href="asvisual.html#ASVisual">ASVisual</A>
+structure. If colors where preallocated successfully - it will also
+<A href="asvisual.html#create_asvisual_for_id()">create</A> reverse lookup <A href="ascmap.html#colormap_asimage()">colormap</A>.
+</PRE></LI></UL>
+<A NAME="libAfterImage/create_asvisual_for_id()"><UL><p class="sect_header"><B>libAfterImage/create_asvisual_for_id()</B></p></A><LI><p class="refsect_header"><B>NAME</B></p>
+<A NAME="create_asvisual_for_id()"></A><B>create_asvisual_for_id()</B><P class="dense"></P></LI><LI><p class="refsect_header"><B>SYNOPSIS</B></p><PRE><A href="asvisual.html#ASVisual">ASVisual</A> *create_asvisual_for_id( Display *dpy, int <A href="blender.html#screen_scanlines()">screen</A>,
+                                  int default_depth,
+                                  VisualID visual_id, Colormap cmap,
+                                  <A href="asvisual.html#ASVisual">ASVisual</A> *reusable_memory );
+</PRE></LI><LI><p class="refsect_header"><B>INPUTS</B></p><DL class="dense"><DT class="dense"><B>dpy</B></DT><DD class="dense">- valid pointer to opened X display.
+</DD><DT class="dense"><B>screen</B></DT><DD class="dense">- <A href="blender.html#screen_scanlines()">screen</A> number on which to <A href="asvisual.html#query_screen_visual_id()">query</A> visuals.
+</DD><DT class="dense"><B>root</B></DT><DD class="dense">- root window on that <A href="blender.html#screen_scanlines()">screen</A>.
+</DD><DT class="dense"><B>default_depth-</B></DT><DD class="dense">default colordepth of the <A href="blender.html#screen_scanlines()">screen</A>.
+</DD><DT class="dense"><B>visual_id</B></DT><DD class="dense">- ID of X <A href="asvisual.html#visual_prop2visual()">visual</A> to use.
+</DD><DT class="dense"><B>cmap</B></DT><DD class="dense">- optional ID of the <A href="ascmap.html#colormap_asimage()">colormap</A> to be used.
+</DD><DT class="dense"><B>reusable_memory</B></DT><DD class="dense">- pointer to preallocated <A href="asvisual.html#ASVisual">ASVisual</A> structure.
+</DD></DL></LI><LI><p class="refsect_header"><B>RETURN VALUE</B></p><PRE>Pointer to <A href="asvisual.html#ASVisual">ASVisual</A> structure initialized with enough information
+to be able to deal with current X Visual.
+</PRE></LI><LI><p class="refsect_header"><B>DESCRIPTION</B></p><PRE>This function calls all the needed functions in order to <A href="asvisual.html#setup_truecolor_visual()">setup</A> new
+<A href="asvisual.html#ASVisual">ASVisual</A> structure for the specified <A href="blender.html#screen_scanlines()">screen</A> and <A href="asvisual.html#visual_prop2visual()">visual</A>. If
+reusable_memory is not null - it will not allocate new <A href="asvisual.html#ASVisual">ASVisual</A>
+structure, but instead will use supplied one. Useful for allocating
+<A href="asvisual.html#ASVisual">ASVisual</A> on stack.
+This particular function will not do any autodetection and will use
+Visual ID supplied. That is usefull when <A href="afterimage.html#libAfterImage">libAfterImage</A> is used with
+an app that has its own approach to Visual handling, and since Visuals
+on all Windows, Pixmaps and colormaps must match, there is a need to
+synchronise visuals used by an app and <A href="afterimage.html#libAfterImage">libAfterImage</A>.
+</PRE></LI></UL>
+<A NAME="libAfterImage/create_asvisual()"><UL><p class="sect_header"><B>libAfterImage/create_asvisual()</B></p></A><LI><p class="refsect_header"><B>NAME</B></p>
+<A NAME="create_asvisual()"></A><B>create_asvisual()</B><P class="dense"></P></LI><LI><p class="refsect_header"><B>SYNOPSIS</B></p><PRE><A href="asvisual.html#ASVisual">ASVisual</A> *create_asvisual( Display *dpy, int <A href="blender.html#screen_scanlines()">screen</A>,
+                           int default_depth,
+                           <A href="asvisual.html#ASVisual">ASVisual</A> *reusable_memory );
+</PRE></LI><LI><p class="refsect_header"><B>INPUTS</B></p><DL class="dense"><DT class="dense"><B>dpy</B></DT><DD class="dense">- valid pointer to opened X display.
+</DD><DT class="dense"><B>screen</B></DT><DD class="dense">- <A href="blender.html#screen_scanlines()">screen</A> number on which to <A href="asvisual.html#query_screen_visual_id()">query</A> visuals.
+</DD><DT class="dense"><B>root</B></DT><DD class="dense">- root window on that <A href="blender.html#screen_scanlines()">screen</A>.
+</DD><DT class="dense"><B>default_depth-</B></DT><DD class="dense">default colordepth of the <A href="blender.html#screen_scanlines()">screen</A>.
+</DD><DT class="dense"><B>reusable_memory</B></DT><DD class="dense">- pointer to preallocated <A href="asvisual.html#ASVisual">ASVisual</A> structure.
+</DD></DL></LI><LI><p class="refsect_header"><B>RETURN VALUE</B></p><PRE>Pointer to <A href="asvisual.html#ASVisual">ASVisual</A> structure initialized with enough information
+to be able to deal with current X Visual.
+</PRE></LI><LI><p class="refsect_header"><B>DESCRIPTION</B></p><PRE>This function calls all the needed functions in order to <A href="asvisual.html#setup_truecolor_visual()">setup</A> new
+<A href="asvisual.html#ASVisual">ASVisual</A> structure for the specified <A href="blender.html#screen_scanlines()">screen</A>. If reusable_memory is
+not null - it will not allocate new <A href="asvisual.html#ASVisual">ASVisual</A> structure, but instead
+will use supplied one. Useful for allocating <A href="asvisual.html#ASVisual">ASVisual</A> on stack.
+It is different from create_asvisualfor_id() in that it will attempt
+to autodetect best possible <A href="asvisual.html#visual_prop2visual()">visual</A> for the <A href="blender.html#screen_scanlines()">screen</A>. For example on some
+SUN Solaris X servers there will be both 8bpp pseudocolor and 24bpp
+truecolor, and default will be 8bpp. In this scenario <A href="afterimage.html#libAfterImage">libAfterImage</A>
+will detect and use 24bpp true <A href="asimagexml.html#color">color</A> <A href="asvisual.html#visual_prop2visual()">visual</A>, thus producing much better
+results.
+</PRE></LI></UL>
+<A NAME="libAfterImage/destroy_asvisual()"><UL><p class="sect_header"><B>libAfterImage/destroy_asvisual()</B></p></A><LI><p class="refsect_header"><B>NAME</B></p>
+<A NAME="destroy_asvisual()"></A><B>destroy_asvisual()</B><P class="dense"></P></LI><LI><p class="refsect_header"><B>SYNOPSIS</B></p><PRE>void destroy_asvisual( <A href="asvisual.html#ASVisual">ASVisual</A> *asv, Bool reusable );
+</PRE></LI><LI><p class="refsect_header"><B>INPUTS</B></p><DL class="dense"><DT class="dense"><B>asv</B></DT><DD class="dense">- valid <A href="asvisual.html#ASVisual">ASVisual</A> structure.
+</DD><DT class="dense"><B>reusable</B></DT><DD class="dense">- <A href="asimagexml.html#if">if</A> True it will cause function to not free object
+           itself.
+</DD></DL></LI><LI><p class="refsect_header"><B>DESCRIPTION</B></p><PRE>Cleanup function. Frees all the memory and deallocates all the
+resources. If reusable is False it will also free the object, pointed
+to by asv.
+</PRE></LI><LI><p class="refsect_header"><B>EXAMPLE</B></p><PRE>asview.c: <A href="asview.html#ASView">ASView</A>.2
+</PRE></LI></UL>
+<A NAME="libAfterImage/visual2visual_prop()"><UL><p class="sect_header"><B>libAfterImage/visual2visual_prop()</B></p></A><LI><p class="refsect_header"><B>NAME</B></p>
+<A NAME="visual2visual_prop()"></A><B>visual2visual_prop()</B><P class="dense"></P></LI><LI><p class="refsect_header"><B>SYNOPSIS</B></p><PRE>Bool visual2visual_prop( <A href="asvisual.html#ASVisual">ASVisual</A> *asv, size_t *size,
+                         unsigned long *version, unsigned long **data );
+</PRE></LI><LI><p class="refsect_header"><B>INPUTS</B></p><DL class="dense"><DT class="dense"><B>asv</B></DT><DD class="dense">- valid <A href="asvisual.html#ASVisual">ASVisual</A> structure.
+</DD></DL></LI><LI><p class="refsect_header"><B>RETURN VALUE</B></p><PRE>size         - size of the encoded memory block.
+version      - version of the encoding
+data         - actual encoded memory block
+True on success, False on failure
+</PRE></LI><LI><p class="refsect_header"><B>DESCRIPTION</B></p><PRE>This function will encode <A href="asvisual.html#ASVisual">ASVisual</A> structure into memory block of
+32 bit values, suitable for storing in X property.
+</PRE></LI></UL>
+<A NAME="libAfterImage/visual_prop2visual()"><UL><p class="sect_header"><B>libAfterImage/visual_prop2visual()</B></p></A><LI><p class="refsect_header"><B>NAME</B></p>
+<A NAME="visual_prop2visual()"></A><B>visual_prop2visual()</B><P class="dense"></P></LI><LI><p class="refsect_header"><B>SYNOPSIS</B></p><PRE>Bool visual_prop2visual( <A href="asvisual.html#ASVisual">ASVisual</A> *asv, Display *dpy, int <A href="blender.html#screen_scanlines()">screen</A>,
+                         size_t size,
+                         unsigned long version, unsigned long *data );
+</PRE></LI><LI><p class="refsect_header"><B>INPUTS</B></p><DL class="dense"><DT class="dense"><B>asv</B></DT><DD class="dense">- valid <A href="asvisual.html#ASVisual">ASVisual</A> structure.
+</DD><DT class="dense"><B>dpy</B></DT><DD class="dense">- valid pointer to <A href="asfont.html#open_freetype_font()">open</A> X display.
+</DD><DT class="dense"><B>screen</B></DT><DD class="dense">- <A href="blender.html#screen_scanlines()">screen</A> number.
+</DD><DT class="dense"><B>size</B></DT><DD class="dense">- encoded memory block's size.
+</DD><DT class="dense"><B>version</B></DT><DD class="dense">- version of encoding.
+</DD><DT class="dense"><B>data</B></DT><DD class="dense">- actual encoded memory block.
+</DD></DL></LI><LI><p class="refsect_header"><B>RETURN VALUE</B></p><PRE>True on success, False on failure
+</PRE></LI><LI><p class="refsect_header"><B>DESCRIPTION</B></p><PRE>visual_prop2visual() will read <A href="asvisual.html#ASVisual">ASVisual</A> data from the memory block
+encoded by visual2visual_prop(). It could be used to read data from
+X property and convert it into usable information - such as <A href="ascmap.html#colormap_asimage()">colormap</A>,
+<A href="asvisual.html#visual_prop2visual()">visual</A> info, etc.
+Note: setup_truecolor_visual() or setup_pseudo_visual() has to be
+invoked in order to complete <A href="asvisual.html#ASVisual">ASVisual</A> <A href="asvisual.html#setup_truecolor_visual()">setup</A>.
+</PRE></LI></UL>
+<A NAME="libAfterImage/create_visual_window()"><UL><p class="sect_header"><B>libAfterImage/create_visual_window()</B></p></A><LI><p class="refsect_header"><B>NAME</B></p>
+<A NAME="create_visual_window()"></A><B>create_visual_window()</B><P class="dense"></P></LI><LI><p class="refsect_header"><B>SYNOPSIS</B></p><PRE>Window  create_visual_window( <A href="asvisual.html#ASVisual">ASVisual</A> *asv, Window parent,
+                              int x, int y,
+                              unsigned int width, unsigned int height,
+                              unsigned int border_width,
+                              unsigned int wclass,
+                              unsigned long mask,
+                              XSetWindowAttributes *attributes );
+</PRE></LI><LI><p class="refsect_header"><B>INPUTS</B></p><DL class="dense"><DT class="dense"><B>asv</B></DT><DD class="dense">- pointer to the valid <A href="asvisual.html#ASVisual">ASVisual</A> structure.
+</DD><DT class="dense"><B>parent</B></DT><DD class="dense">- Window ID of the parent the window.
+</DD><DT class="dense"><B>x,</B></DT><DD class="dense">y          - initial position of the new window.
+</DD><DT class="dense"><B>width,</B></DT><DD class="dense">height - initial size of the new window.
+</DD><DT class="dense"><B>border_width</B></DT><DD class="dense">- initial border width of the new window.
+</DD><DT class="dense"><B>wclass</B></DT><DD class="dense">- Window class  - InputOnly or InputOutput.
+</DD><DT class="dense"><B>mask</B></DT><DD class="dense">- defines what attributes are <A href="asimagexml.html#set">set</A>.
+</DD><DT class="dense"><B>attributes</B></DT><DD class="dense">- different window attributes.
+</DD></DL></LI><LI><p class="refsect_header"><B>RETURN VALUE</B></p><PRE>ID of the newly created window on success. None on failure.
+</PRE></LI><LI><p class="refsect_header"><B>DESCRIPTION</B></p><PRE>create_visual_window() will do sanity checks on passed parameters,
+it will then <A href="blender.html#add_scanlines()">add</A> mandatory attributes <A href="asimagexml.html#if">if</A> needed, and attempt to
+<A href="asvisual.html#create_asvisual_for_id()">create</A> window for the specified <A href="asvisual.html#ASVisual">ASVisual</A>.
+</PRE></LI></UL>
+<A NAME="libAfterImage/create_visual_gc()"><UL><p class="sect_header"><B>libAfterImage/create_visual_gc()</B></p></A><LI><p class="refsect_header"><B>NAME</B></p>
+<A NAME="create_visual_gc()"></A><B>create_visual_gc()</B><P class="dense"></P></LI><LI><p class="refsect_header"><B>SYNOPSIS</B></p><PRE>GC      create_visual_gc( <A href="asvisual.html#ASVisual">ASVisual</A> *asv, Window root,
+                          unsigned long mask, XGCValues *gcvalues );
+</PRE></LI><LI><p class="refsect_header"><B>INPUTS</B></p><DL class="dense"><DT class="dense"><B>asv</B></DT><DD class="dense">- pointer to the valid <A href="asvisual.html#ASVisual">ASVisual</A> structure.
+</DD><DT class="dense"><B>root</B></DT><DD class="dense">- Window ID of the root window of destination <A href="blender.html#screen_scanlines()">screen</A>
+</DD><DT class="dense"><B>mask,</B></DT><DD class="dense">gcvalues - values for creation of new GC - see XCreateGC() for
+                 details.
+</DD></DL></LI><LI><p class="refsect_header"><B>RETURN VALUE</B></p><PRE>New GC created for regular window on success. NULL on failure.
+</PRE></LI><LI><p class="refsect_header"><B>DESCRIPTION</B></p><PRE>create_visual_gc() will <A href="asvisual.html#create_asvisual_for_id()">create</A> temporary window for the <A href="asvisual.html#ASVisual">ASVisual</A>
+specific depth and Visual and it will then <A href="asvisual.html#create_asvisual_for_id()">create</A> GC for such window.
+Obtained GC should be good to be used for manipulation of windows and
+Pixmaps created for the same <A href="asvisual.html#ASVisual">ASVisual</A>.
+</PRE></LI></UL>
+<A NAME="libAfterImage/create_visual_pixmap()"><UL><p class="sect_header"><B>libAfterImage/create_visual_pixmap()</B></p></A><LI><p class="refsect_header"><B>NAME</B></p>
+<A NAME="create_visual_pixmap()"></A><B>create_visual_pixmap()</B><P class="dense"></P></LI><LI><p class="refsect_header"><B>SYNOPSIS</B></p><PRE>Pixmap  create_visual_pixmap( <A href="asvisual.html#ASVisual">ASVisual</A> *asv, Window root,
+                              unsigned int width, unsigned int height,
+                              unsigned int depth );
+</PRE></LI><LI><p class="refsect_header"><B>INPUTS</B></p><DL class="dense"><DT class="dense"><B>asv</B></DT><DD class="dense">- pointer to the valid <A href="asvisual.html#ASVisual">ASVisual</A> structure.
+</DD><DT class="dense"><B>root</B></DT><DD class="dense">- Window ID of the root window of destination <A href="blender.html#screen_scanlines()">screen</A>
+</DD><DT class="dense"><B>width,</B></DT><DD class="dense">height  - size of the pixmap to <A href="asvisual.html#create_asvisual_for_id()">create</A>.
+</DD><DT class="dense"><B>depth</B></DT><DD class="dense">- depth of the pixmap to <A href="asvisual.html#create_asvisual_for_id()">create</A>. If 0 asv-&gt;true_depth
+                 will be used.
+</DD></DL></LI><LI><p class="refsect_header"><B>RETURN VALUE</B></p><PRE>ID of the newly created pixmap on success. None on failure.
+</PRE></LI><LI><p class="refsect_header"><B>DESCRIPTION</B></p><PRE>create_visual_pixmap() will perform sanity checks on passed
+parameters, and attempt to <A href="asvisual.html#create_asvisual_for_id()">create</A> pixmap for the specified <A href="asvisual.html#ASVisual">ASVisual</A>,
+root and depth.
+</PRE></LI></UL>
+<A NAME="libAfterImage/create_visual_ximage()"><UL><p class="sect_header"><B>libAfterImage/create_visual_ximage()</B></p></A><LI><p class="refsect_header"><B>NAME</B></p>
+<A NAME="create_visual_ximage()"></A><B>create_visual_ximage()</B><P class="dense"></P></LI><LI><p class="refsect_header"><B>SYNOPSIS</B></p><PRE>XImage* create_visual_ximage( <A href="asvisual.html#ASVisual">ASVisual</A> *asv,
+                              unsigned int width, unsigned int height,
+                              unsigned int depth );
+</PRE></LI><LI><p class="refsect_header"><B>INPUTS</B></p><DL class="dense"><DT class="dense"><B>asv</B></DT><DD class="dense">- pointer to the valid <A href="asvisual.html#ASVisual">ASVisual</A> structure.
+</DD><DT class="dense"><B>width,</B></DT><DD class="dense">height  - size of the XImage to <A href="asvisual.html#create_asvisual_for_id()">create</A>.
+</DD><DT class="dense"><B>depth</B></DT><DD class="dense">- depth of the XImage to <A href="asvisual.html#create_asvisual_for_id()">create</A>. If 0 asv-&gt;true_depth
+                 will be used.
+</DD></DL></LI><LI><p class="refsect_header"><B>RETURN VALUE</B></p><PRE>pointer to newly created XImage on success. NULL on failure.
+</PRE></LI><LI><p class="refsect_header"><B>DESCRIPTION</B></p><PRE>create_visual_ximage() will perform sanity checks on passed
+parameters, and it will attempt to <A href="asvisual.html#create_asvisual_for_id()">create</A> XImage of sufficient size,
+and specified colordepth. It will also <A href="asvisual.html#setup_truecolor_visual()">setup</A> hooks for XImage
+deallocation to be handled by custom function.
+</PRE></LI></UL>
+<p><A href="preface.html">Preface</A>&nbsp;&nbsp;<A href="visualselect.html">Introduction</A>&nbsp;&nbsp;<A href="index.html">Topic index</A>&nbsp;&nbsp;<A href="Glossary.html">Glossary</A>&nbsp;&nbsp;<A href="#page_top">Back to Top</A>
+<hr>
+<p><FONT face="Verdana, Arial, Helvetica, sans-serif" size="-2">AfterStep version 2.2.11</a></FONT>
+</body>
+</html>

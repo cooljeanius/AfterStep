@@ -1,0 +1,325 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head><meta http-equiv="content-type" content="text/html; charset=ISO-8859-1">
+<title>Module:WinCommand</title>
+<style type="text/css">
+	<!--
+
+	body {
+        	margin-top: 5px;
+		background-repeat: repeat;
+	}
+
+	.copy {
+		margin-top: 10px;
+        	margin-left: 4%;
+        	margin-right: 4%;
+	}
+
+	.copy a:link, .copy a:visited {
+        	color:#0FF;
+        	text-decoration:none
+	}
+
+	.copy a:active, .copy a:hover {
+        	color:#FC3;
+        	text-decoration:underline
+	}
+
+	.copy2 {
+		margin-top: 10px;
+        	margin-left: 0;
+        	margin-right: 0;
+	}
+
+	.copy2 a:link, .copy a:visited {
+        	color:#0FF;
+        	text-decoration:none
+	}
+
+	.copy2 a:active, .copy a:hover {
+        	color:#FC3;
+        	text-decoration:underline
+	}
+
+	p.codeBlock {
+		background: #444444;
+		padding: 1em;
+		margin-left: 4em;
+		font-family:Tahoma, Arial, Verdana, Helvetica;
+		font-size:14px;
+	}
+	.container {
+		padding: -1em;
+		margin-left: 0em;
+		margin-right: 1em;
+		width: 100%;
+		background: #ccc;
+		border: 1px solid #000;
+		font-size:13px;
+	}
+	p.dense {
+		text-align: justify;
+		margin-top: 0em;
+		padding: 0em;
+		line-height: 110%;
+	}			       
+	p.sect_header
+	{
+    		background-color: #dddddd;
+    		color: #000000;
+    		text-align: right;
+    		font-size: 11pt;
+	}
+	p.refsect_header
+	{
+    		text-align: left;
+    		font-size: 14px;
+		line-height: 90%;
+	}
+	dl.dense {
+		padding: 0;
+		margin: 0;
+		font-size:14px;
+	}
+	ul.dense {
+	}
+	li.dense {
+		line-height: 110%;
+	}
+	dt.dense {
+		line-height: 110%;
+		text-align: bottom;
+	}
+	dd.dense {
+		font-size:14px;
+	}
+	-->
+</style>
+
+</head>
+<body>
+<A name="page_top"></A>
+<A href="preface.html">Preface</A>&nbsp;&nbsp;<A href="visualselect.html">Introduction</A>&nbsp;&nbsp;<A href="index.html">Topic index</A>&nbsp;&nbsp;<A href="Glossary.html">Glossary</A><p>
+<h1>Module:WinCommand</h1><font size=4>AfterStep module for choosing and manipulating windows based on patterns</font><hr>
+
+
+<A NAME="synopsis"><UL>
+<LI><h3>SYNOPSIS</h3></A>
+<B>WinCommand</B> [
+<A href="AfterStep.html#standard_options_list">standard options</A>] 
+</LI>
+</UL>
+
+
+
+<UL><LI><A NAME="options"></A><h3>CONFIGURATION OPTIONS :</h3>
+<DL>
+
+</DL></P></LI>
+</UL>
+
+<A NAME="overview"><UL>
+</A>
+<A NAME="invocation"><LI><p class="refsect_header"><B>DESCRIPTION</B></p></A>
+<P class="dense">    
+WinCommand is a command line tool which allows you to select windows
+based on their name and to then manipulate them in various ways.
+Actions currently supported are: &quot;center&quot;, &quot;center jump&quot;, &quot;iconify&quot;,
+&quot;jump&quot;, &quot;kill&quot;, &quot;move&quot;, &quot;resize&quot; and &quot;sendtodesk&quot;.
+</P>
+</LI>
+
+
+<A NAME="defaults"><LI><p class="refsect_header"><B>DEFAULTS</B></p></A>
+<P class="dense">
+The default pattern is &quot;&quot;, meaning all windows will be selected.
+</P><P class="dense">
+All other default-values depend on the action you would like
+WinCommand to take. If more than one action is specified,
+default-values are <A href="asimagexml.html#set">set</A> depending on the last action specified.
+</P>
+</LI>
+
+
+<A NAME="actions"><LI><p class="refsect_header"><B>ACTIONS</B></p></A>
+
+<P class="dense"><DT class="dense"><B>
+center
+</B></DT>
+<DD class="dense"><P class="dense">
+
+Place matching windows into the center of the screen.
+
+</P></DD>
+</P>
+
+<P class="dense"><DT class="dense"><B>
+center jump:
+</B></DT>
+<DD class="dense"><P class="dense">
+
+Places first window that matches into the center of the screen and
+jumps to it.
+
+</P></DD>
+</P>
+
+<P class="dense"><DT class="dense"><B>
+iconify:
+</B></DT>
+<DD class="dense"><P class="dense">
+
+Iconifies matching windows.
+
+</P></DD>
+</P>
+
+<P class="dense"><DT class="dense"><B>
+jump:
+</B></DT>
+<DD class="dense"><P class="dense">
+
+Jumps to the first window which matches.
+
+</P></DD>
+</P>
+
+<P class="dense"><DT class="dense"><B>
+kill:
+</B></DT>
+<DD class="dense"><P class="dense">
+
+Kills all matching windows.
+
+</P></DD>
+</P>
+
+<P class="dense"><DT class="dense"><B>
+move:
+</B></DT>
+<DD class="dense"><P class="dense">
+
+Moves all matching windows to x/y. x and y are specified using the
+-x and -y flags.
+
+</P></DD>
+</P>
+
+<P class="dense"><DT class="dense"><B>
+resize:
+</B></DT>
+<DD class="dense"><P class="dense">
+
+<A href="Functions.html#options.Resize">Resize</A> all matching windows. The two paramters width and height are
+specified using the -width and -height flags.
+
+</P></DD>
+</P>
+
+<P class="dense"><DT class="dense"><B>
+send_to_desk:
+</B></DT>
+<DD class="dense"><P class="dense">
+
+<A href="Functions.html#options.Send_WindowList">Send</A> all matching windows to desk specified with the -new_desk flag.
+
+</P></DD>
+</P>
+
+</LI>
+
+
+
+<A NAME="options"><LI><p class="refsect_header"><B>OPTIONS</B></p></A>
+
+<P class="dense"><DT class="dense"><B>
+-all
+</B></DT>
+<DD class="dense"><P class="dense">
+
+Operate on all windows which match the given pattern. This is <A href="asimagexml.html#set">set</A> by
+default unless the action is either &quot;jump&quot; or &quot;center jump&quot;.
+
+</P></DD>
+</P>
+
+ <P class="dense"><DT class="dense"><B>
+-alldesks
+</B></DT>
+<DD class="dense"><P class="dense">
+
+Windows on all desks will be taken into account. This is <A href="asimagexml.html#set">set</A> by
+default <A href="asimagexml.html#if">if</A> action is either &quot;jump&quot; or &quot;center jump&quot;.
+
+</P></DD>
+</P>
+
+ <P class="dense"><DT class="dense"><B>
+-desk
+</B></DT>
+<DD class="dense"><P class="dense">
+
+Windows on the whole desk will be taken into account.
+
+</P></DD>
+</P>
+
+<P class="dense"><DT class="dense"><B>
+-x/-y
+</B></DT>
+<DD class="dense"><P class="dense">
+
+These are required when issuing the move-command.
+
+</P></DD>
+
+</P>
+<P class="dense"><DT class="dense"><B>
+-width/-height
+</B></DT>
+<DD class="dense"><P class="dense">
+
+These are required whenever you want to resize windows.
+
+</P></DD>
+</P>
+
+</LI>
+
+</UL>
+
+<A NAME="examples"><UL>
+<p class="sect_header"><B>Examples</B></p></A>
+<P class="dense">    
+WinCommand -pattern term iconify
+</P>
+
+<P class="dense">
+This command will iconify all terminals. Since the specified pattern
+is a regular expression, something like this also works:
+</P>
+<P class="dense">
+WinCommand -pattern &quot;(term)|(moz)&quot; iconify
+</P>
+<P class="dense">
+This will iconify all terminals and mozilla-browser windows.
+</P>
+<P class="dense">
+WinCommand -pattern xmm jump
+</P>
+<P class="dense">
+will jump to your xmms. In this situation, it's far more advisable to
+use GWCommand though.
+</P>
+</UL>
+
+<A NAME="footnotes"><UL>
+    </A><P class="dense">It is probably not a good idea to delete windows while windows are
+    being arranged.</P>
+</UL>
+<p><A href="preface.html">Preface</A>&nbsp;&nbsp;<A href="visualselect.html">Introduction</A>&nbsp;&nbsp;<A href="index.html">Topic index</A>&nbsp;&nbsp;<A href="Glossary.html">Glossary</A>&nbsp;&nbsp;<A href="#page_top">Back to Top</A>
+<hr>
+<p><FONT face="Verdana, Arial, Helvetica, sans-serif" size="-2">AfterStep version 2.2.11</a></FONT>
+</body>
+</html>

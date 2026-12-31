@@ -1,0 +1,222 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head><meta http-equiv="content-type" content="text/html; charset=ISO-8859-1">
+<title>Look MyBackground definition</title>
+<style type="text/css">
+	<!--
+
+	body {
+        	margin-top: 5px;
+		background-repeat: repeat;
+	}
+
+	.copy {
+		margin-top: 10px;
+        	margin-left: 4%;
+        	margin-right: 4%;
+	}
+
+	.copy a:link, .copy a:visited {
+        	color:#0FF;
+        	text-decoration:none
+	}
+
+	.copy a:active, .copy a:hover {
+        	color:#FC3;
+        	text-decoration:underline
+	}
+
+	.copy2 {
+		margin-top: 10px;
+        	margin-left: 0;
+        	margin-right: 0;
+	}
+
+	.copy2 a:link, .copy a:visited {
+        	color:#0FF;
+        	text-decoration:none
+	}
+
+	.copy2 a:active, .copy a:hover {
+        	color:#FC3;
+        	text-decoration:underline
+	}
+
+	p.codeBlock {
+		background: #444444;
+		padding: 1em;
+		margin-left: 4em;
+		font-family:Tahoma, Arial, Verdana, Helvetica;
+		font-size:14px;
+	}
+	.container {
+		padding: -1em;
+		margin-left: 0em;
+		margin-right: 1em;
+		width: 100%;
+		background: #ccc;
+		border: 1px solid #000;
+		font-size:13px;
+	}
+	p.dense {
+		text-align: justify;
+		margin-top: 0em;
+		padding: 0em;
+		line-height: 110%;
+	}			       
+	p.sect_header
+	{
+    		background-color: #dddddd;
+    		color: #000000;
+    		text-align: right;
+    		font-size: 11pt;
+	}
+	p.refsect_header
+	{
+    		text-align: left;
+    		font-size: 14px;
+		line-height: 90%;
+	}
+	dl.dense {
+		padding: 0;
+		margin: 0;
+		font-size:14px;
+	}
+	ul.dense {
+	}
+	li.dense {
+		line-height: 110%;
+	}
+	dt.dense {
+		line-height: 110%;
+		text-align: bottom;
+	}
+	dd.dense {
+		font-size:14px;
+	}
+	-->
+</style>
+
+</head>
+<body>
+<A name="page_top"></A>
+<A href="preface.html">Preface</A>&nbsp;&nbsp;<A href="visualselect.html">Introduction</A>&nbsp;&nbsp;<A href="index.html">Topic index</A>&nbsp;&nbsp;<A href="Glossary.html">Glossary</A><p>
+<h1>Look MyBackground definition</h1><font size=4>details how background is to be rendered</font><hr>
+
+<A NAME="related"><UL>
+ </A>
+<A href="Look.html">Look</A>
+ 
+<A href="Align.html">Alignment flags</A>
+ 
+<A href="Bevel.html">Bevel flags</A>
+ <A href="MyBackground.html#options.MyBackground">MyBackground</A>
+ 
+<A href="MyFrame.html">MyFrame</A>
+ 
+<A href="MyStyle.html">MyStyle</A>
+ 
+<A href="SupportedHints.html">Suported hints</A>
+ 
+<A href="TbarLayout.html">Titlebar layout</A>
+</UL>
+
+
+
+
+<UL><LI><A NAME="options"></A><h3>CONFIGURATION OPTIONS :</h3>
+<DL>
+
+<A NAME="options.Align">
+	</A><DT class="dense"><B><A href="MyBackground.html#options.Align">Align</A> <I>[type]</I></B></DT>
+	<DD class="dense">
+		<P class="dense">it  will  align resulting image according to type.  Possible
+		values are :
+		<P class="dense">1: - align to the right of the screen</P>
+		<P class="dense">2: - align to the bottom of the screen</P>
+		<P class="dense">3: - align to the bottom-right of the screen</P>
+		<P class="dense">0 or 4: - align to the center of the screen This option
+		works only in  conjunction  with  the following <A href="MyBackground.html#options.Pad">Pad</A> option.</P></P></DD>
+
+<A NAME="options.Cut">
+	</A><DT class="dense"><B><A href="MyBackground.html#options.Cut">Cut</A> <I>&quot;geometry&quot;</I></B></DT>
+	<DD class="dense">
+		<P class="dense">will cut piece with specified geometry from the source
+                image.</P>
+	</DD>
+
+
+<A NAME="options.MyBackground">
+	</A><DT class="dense"><B><A href="MyBackground.html#options.MyBackground">MyBackground</A> <I>&quot;background_name&quot;</I></B></DT>
+	<DT class="dense"><B>background_option</B></DT>
+	<DT class="dense"><B>~MyBackground</B></DT>
+	<DD class="dense">
+		<P class="dense">Specifies the beginning of a <A href="asimagexml.html#background">background</A> definition. The
+                <A href="asimagexml.html#background">background</A>  can be  referred to later by background_name.
+                ~<A href="MyBackground.html#options.MyBackground">MyBackground</A> ends a  root  <A href="asimagexml.html#background">background</A> definition.</P>
+	</DD>
+
+
+<A NAME="options.Pad">
+	</A><DT class="dense"><B><A href="MyBackground.html#options.Pad">Pad</A> <I>[type <A href="asimagexml.html#color">color</A>]</I></B></DT>
+	<DD class="dense">
+		<P class="dense">will <A href="asimagexml.html#pad">pad</A> image <A href="asimagexml.html#if">if</A> it is smaller then screen  with  specified
+		<A href="asimagexml.html#color">color</A>.  Possible type values are :</P>
+                <P class="dense">1: - <A href="asimagexml.html#pad">pad</A> horizontally and <A href="asimagexml.html#tile">tile</A> vertically</P>
+                <P class="dense">2: - <A href="asimagexml.html#pad">pad</A> vertically and <A href="asimagexml.html#tile">tile</A> horizontally</P>
+                <P class="dense">3: - <A href="asimagexml.html#pad">pad</A> both vertically and horizontally to make the image the
+		size of the screen.</P>
+	</DD>
+
+
+<A NAME="options.Scale">
+	</A><DT class="dense"><B><A href="MyBackground.html#options.Scale">Scale</A> <I>[geometry]</I></B></DT>
+	<DD class="dense">
+		<P class="dense"><A href="asimagexml.html#scale">scale</A> image to specified geometry. If geometry is omitted
+                the image will be scaled to the screen size.</P>
+	</DD>
+
+
+<A NAME="options.Tint">
+	</A><DT class="dense"><B><A href="MyBackground.html#options.Tint">Tint</A> <I>color</I></B></DT>
+	<DD class="dense">
+		<P class="dense"></P></DD>
+
+<A NAME="options.Use">
+	</A><DT class="dense"><B><A href="MyBackground.html#options.Use">Use</A>
+	<I>type</I>
+	<I>&quot;data&quot;</I>
+	</B></DT>
+	<DD class="dense">
+		<P class="dense">Specifies what to use as the  root  <A href="asimagexml.html#background">background</A>.  Possible
+                     type values are :</P>
+                     <P class="dense">0: load image from the file. In that case &quot;data&quot; should specify
+                     filename.</P>
+
+               <P class="dense">1: <A href="MyBackground.html#options.Use">Use</A> <A href="MyStyle.html#options.MyStyle">MyStyle</A> definition to fill root. In that case &quot;data&quot;
+                     should specify one of the <A href="MyStyle.html#options.MyStyle">MyStyle</A> names defined in your look file.</P>
+
+               <P class="dense">2: <A href="MyBackground.html#options.Use">Use</A> external application to <A href="asimagexml.html#set">set</A> root <A href="asimagexml.html#background">background</A>. &quot;data&quot;
+                     should specify command line options to this external app. If you wish to use another application
+                     to display the root <A href="asimagexml.html#background">background</A>, you need to <A href="asimagexml.html#set">set</A> the &quot;--with-imageloader&quot;
+                     flag to use that application then recompile AfterStep.)</P>
+
+               <P class="dense">Note:  remaining  <A href="Functions.html#options.Background">Background</A>  options  are valid only for
+                     type of 0 !!!</P>
+
+               <P class="dense">The remaining options will perform transformations on the
+                     source         image,        in        this        order:</P>
+                     <DT class="dense"><B><A href="MyBackground.html#options.Cut">Cut</A>-&gt;<A href="MyBackground.html#options.Tint">Tint</A>-&gt;<A href="MyBackground.html#options.Scale">Scale</A>-&gt;<A href="MyBackground.html#options.Align">Align</A>-&gt;<A href="MyBackground.html#options.Pad">Pad</A>.</B></DT>
+	</DD>
+
+
+</DL></P></LI>
+</UL>
+
+
+
+<p><A href="preface.html">Preface</A>&nbsp;&nbsp;<A href="visualselect.html">Introduction</A>&nbsp;&nbsp;<A href="index.html">Topic index</A>&nbsp;&nbsp;<A href="Glossary.html">Glossary</A>&nbsp;&nbsp;<A href="#page_top">Back to Top</A>
+<hr>
+<p><FONT face="Verdana, Arial, Helvetica, sans-serif" size="-2">AfterStep version 2.2.11</a></FONT>
+</body>
+</html>

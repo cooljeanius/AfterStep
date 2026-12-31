@@ -1,0 +1,193 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head><meta http-equiv="content-type" content="text/html; charset=ISO-8859-1">
+<title>Indexed Image handling</title>
+<style type="text/css">
+	<!--
+
+	body {
+        	margin-top: 5px;
+		background-repeat: repeat;
+	}
+
+	.copy {
+		margin-top: 10px;
+        	margin-left: 4%;
+        	margin-right: 4%;
+	}
+
+	.copy a:link, .copy a:visited {
+        	color:#0FF;
+        	text-decoration:none
+	}
+
+	.copy a:active, .copy a:hover {
+        	color:#FC3;
+        	text-decoration:underline
+	}
+
+	.copy2 {
+		margin-top: 10px;
+        	margin-left: 0;
+        	margin-right: 0;
+	}
+
+	.copy2 a:link, .copy a:visited {
+        	color:#0FF;
+        	text-decoration:none
+	}
+
+	.copy2 a:active, .copy a:hover {
+        	color:#FC3;
+        	text-decoration:underline
+	}
+
+	p.codeBlock {
+		background: #444444;
+		padding: 1em;
+		margin-left: 4em;
+		font-family:Tahoma, Arial, Verdana, Helvetica;
+		font-size:14px;
+	}
+	.container {
+		padding: -1em;
+		margin-left: 0em;
+		margin-right: 1em;
+		width: 100%;
+		background: #ccc;
+		border: 1px solid #000;
+		font-size:13px;
+	}
+	p.dense {
+		text-align: justify;
+		margin-top: 0em;
+		padding: 0em;
+		line-height: 110%;
+	}			       
+	p.sect_header
+	{
+    		background-color: #dddddd;
+    		color: #000000;
+    		text-align: right;
+    		font-size: 11pt;
+	}
+	p.refsect_header
+	{
+    		text-align: left;
+    		font-size: 14px;
+		line-height: 90%;
+	}
+	dl.dense {
+		padding: 0;
+		margin: 0;
+		font-size:14px;
+	}
+	ul.dense {
+	}
+	li.dense {
+		line-height: 110%;
+	}
+	dt.dense {
+		line-height: 110%;
+		text-align: bottom;
+	}
+	dd.dense {
+		font-size:14px;
+	}
+	-->
+</style>
+
+</head>
+<body>
+<A name="page_top"></A>
+<A href="../preface.html">Preface</A>&nbsp;&nbsp;<A href="../visualselect.html">Introduction</A>&nbsp;&nbsp;<A href="../index.html">Main index</A>&nbsp;&nbsp;<A href="index.html">API Topic index</A>&nbsp;&nbsp;<A href="Glossary.html">API Glossary</A><p>
+<h1>Indexed Image handling</h1><font size=4>defines main structures and function for image quantization</font><hr>
+
+<A NAME="libAfterImage/ascmap.h"><UL><p class="sect_header"><B>libAfterImage/ascmap.h</B></p></A><LI><p class="refsect_header"><B>NAME</B></p>
+<A NAME="ascmap"></A><B>ascmap</B><P class="dense">- Defines main structures and function for image quantization.
+</P></LI><LI><p class="refsect_header"><B>DESCRIPTION</B></p><PRE>Image quantization is needed primarily in order to be able to <A href="export.html#export">export</A>
+images into file, with <A href="ascmap.html#colormap_asimage()">colormap</A> format, such as GIF and XPM.
+<A href="afterimage.html#libAfterImage">libAfterImage</A> attempts to allocate colorcells to the most used colors,
+and then approximate remaining colors with the closest colorcell.
+
+Since quality of quantization is in reverse proportion to the number
+of colors in original image, <A href="afterimage.html#libAfterImage">libAfterImage</A> allows to <A href="asimagexml.html#set">set</A> arbitrary
+level of downsampling of the <A href="asimagexml.html#color">color</A> spectrum in the range of 8 bit per
+channel to 1 bit per channel. Downsampling is performed by simple
+dropping of less significant bits off of <A href="asimagexml.html#color">color</A> values.
+
+In order to be able to determine closeness of colors, 3-channel RGB
+values are converted into flat 24bit (or less <A href="asimagexml.html#if">if</A> downsampling is used)
+index. That is done by intermixing bits from different channels, like
+so : R8G8B8R7G7B7...R1G1B1. That flat index is used to arrange colors
+in ascending order, and later on to be able to find closest mapped
+<A href="asimagexml.html#color">color</A>. Simple hashing technique is used to speed up the
+sorting/searching, as it allows to limit linked lists traversals.
+
+</PRE></LI><LI><p class="refsect_header"><B>SEE ALSO</B></p><PRE>Structures :
+         <A href="ascmap.html#ASColormapEntry">ASColormapEntry</A>
+         <A href="ascmap.html#ASColormap">ASColormap</A>
+
+Functions :
+         colormap_asimage(), destroy_colormap()
+
+Other <A href="afterimage.html#libAfterImage">libAfterImage</A> modules :
+         <A href="ascmap.html#ascmap">ascmap</A>.h <A href="asfont.html#asfont">asfont</A>.h <A href="asimage.html#asimage">asimage</A>.h <A href="asvisual.html#asvisual">asvisual</A>.h <A href="blender.html#blender">blender</A>.h <A href="export.html#export">export</A>.h
+         <A href="import.html#import">import</A>.h <A href="transform.html#transform">transform</A>.h <A href="ximage.html#ximage">ximage</A>.h
+</PRE></LI><LI><p class="refsect_header"><B>AUTHOR</B></p><PRE>Sasha Vasko &lt;sasha at aftercode dot net&gt;
+</PRE></LI></UL>
+<A NAME="libAfterImage/ASColormapEntry"><UL><p class="sect_header"><B>libAfterImage/ASColormapEntry</B></p></A><LI><p class="refsect_header"><B>NAME</B></p>
+<A NAME="ASColormapEntry"></A><B>ASColormapEntry</B><P class="dense">- <A href="ascmap.html#ASColormapEntry">ASColormapEntry</A> represents single colorcell in the <A href="ascmap.html#colormap_asimage()">colormap</A>.
+</P></LI><LI><p class="refsect_header"><B>SOURCE</B></p><P class="dense"><div class="container"><PRE>
+
+typedef struct <A href="ascmap.html#ASColormapEntry">ASColormapEntry</A>
+{
+    CARD8 red, green, blue;
+}<A href="ascmap.html#ASColormapEntry">ASColormapEntry</A>;
+</PRE></div><br></p></LI></UL>
+<A NAME="libAfterImage/ASColormap"><UL><p class="sect_header"><B>libAfterImage/ASColormap</B></p></A><LI><p class="refsect_header"><B>NAME</B></p>
+<A NAME="ASColormap"></A><B>ASColormap</B><P class="dense">- <A href="ascmap.html#ASColormap">ASColormap</A> represents entire <A href="ascmap.html#colormap_asimage()">colormap</A> generated for the image.
+</P></LI><LI><p class="refsect_header"><B>SOURCE</B></p><P class="dense"><div class="container"><PRE>
+typedef struct <A href="ascmap.html#ASColormap">ASColormap</A>
+{
+    <A href="ascmap.html#ASColormapEntry">ASColormapEntry</A> *entries ;  /* array of colorcells */
+    unsigned int count ;        /* number of used colorcells */
+    ASSortedColorHash *hash ;   /* internal data */
+    Bool has_opaque ;           /* If True then Image has opaque pixels */
+}<A href="ascmap.html#ASColormap">ASColormap</A>;
+</PRE></div><br></p></LI></UL>
+<A NAME="libAfterImage/colormap_asimage()"><UL><p class="sect_header"><B>libAfterImage/colormap_asimage()</B></p></A><LI><p class="refsect_header"><B>NAME</B></p>
+<A NAME="colormap_asimage()"></A><B>colormap_asimage()</B><P class="dense"></P></LI><LI><p class="refsect_header"><B>SYNOPSIS</B></p><PRE>int *colormap_asimage( <A href="asimage.html#ASImage">ASImage</A> *im, <A href="ascmap.html#ASColormap">ASColormap</A> *cmap,
+                       unsigned int max_colors, unsigned int dither,
+                       int opaque_threshold );
+</PRE></LI><LI><p class="refsect_header"><B>INPUTS</B></p><DL class="dense"><DT class="dense"><B>im</B></DT><DD class="dense">- pointer to valid <A href="asimage.html#ASImage">ASImage</A> structure.
+</DD><DT class="dense"><B>cmap</B></DT><DD class="dense">- preallocated structure to <A href="asimage.html#store_asimage()">store</A> <A href="ascmap.html#colormap_asimage()">colormap</A> in.
+</DD><DT class="dense"><B>max_colors</B></DT><DD class="dense">- maximum size of the <A href="ascmap.html#colormap_asimage()">colormap</A>.
+</DD><DT class="dense"><B>dither</B></DT><DD class="dense">- number of bits to strip off the <A href="asimagexml.html#color">color</A> data ( 0...7 )
+</DD><DT class="dense"><B>opaque_threshold</B></DT><DD class="dense">- alpha channel threshold at which pixel should be
+                   treated as opaque
+</DD></DL></LI><LI><p class="refsect_header"><B>RETURN VALUE</B></p><PRE>pointer to the array of indexes representing pixel's colorcells. This
+array has size of WIDTHxHEIGHT where WIDTH and HEIGHT are size of the
+source image.
+</PRE></LI><LI><p class="refsect_header"><B>DESCRIPTION</B></p><PRE>This function is all that is needed to quantize the <A href="asimage.html#ASImage">ASImage</A>. In order
+to obtain colorcell of the pixel at (x,y) from result, the following
+code could be used :
+cmap-&gt;entries[res[y*width+x]]
+where res is returned pointer.
+Recommended <A href="blender.html#value_scanlines()">value</A> for dither parameter is 4 while quantizing photos to
+256 colors, and it could be less , <A href="asimagexml.html#if">if</A> original has limited number of
+colors.
+
+</PRE></LI></UL>
+<A NAME="libAfterImage/destroy_colormap()"><UL><p class="sect_header"><B>libAfterImage/destroy_colormap()</B></p></A><LI><p class="refsect_header"><B>NAME</B></p>
+<A NAME="destroy_colormap()"></A><B>destroy_colormap()</B><P class="dense"></P></LI><LI><p class="refsect_header"><B>SYNOPSIS</B></p><PRE>void destroy_colormap( <A href="ascmap.html#ASColormap">ASColormap</A> *cmap, Bool reusable );
+</PRE></LI><LI><p class="refsect_header"><B>INPUTS</B></p><DL class="dense"><DT class="dense"><B>cmap</B></DT><DD class="dense">- pointer to valid <A href="ascmap.html#ASColormap">ASColormap</A> structure.
+</DD><DT class="dense"><B>reusable</B></DT><DD class="dense">- <A href="asimagexml.html#if">if</A> True, then the memory pointed to by cmap will
+                   not be deallocated, as <A href="asimagexml.html#if">if</A> it was allocated on stack
+</DD></DL></LI><LI><p class="refsect_header"><B>DESCRIPTION</B></p><PRE>Destroys <A href="ascmap.html#ASColormap">ASColormap</A> object created using colormap_asimage.
+</PRE></LI></UL>
+<p><A href="preface.html">Preface</A>&nbsp;&nbsp;<A href="visualselect.html">Introduction</A>&nbsp;&nbsp;<A href="index.html">Topic index</A>&nbsp;&nbsp;<A href="Glossary.html">Glossary</A>&nbsp;&nbsp;<A href="#page_top">Back to Top</A>
+<hr>
+<p><FONT face="Verdana, Arial, Helvetica, sans-serif" size="-2">AfterStep version 2.2.11</a></FONT>
+</body>
+</html>

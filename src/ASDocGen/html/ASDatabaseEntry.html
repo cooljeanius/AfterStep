@@ -1,0 +1,763 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head><meta http-equiv="content-type" content="text/html; charset=ISO-8859-1">
+<title>Database Style definition</title>
+<style type="text/css">
+	<!--
+
+	body {
+        	margin-top: 5px;
+		background-repeat: repeat;
+	}
+
+	.copy {
+		margin-top: 10px;
+        	margin-left: 4%;
+        	margin-right: 4%;
+	}
+
+	.copy a:link, .copy a:visited {
+        	color:#0FF;
+        	text-decoration:none
+	}
+
+	.copy a:active, .copy a:hover {
+        	color:#FC3;
+        	text-decoration:underline
+	}
+
+	.copy2 {
+		margin-top: 10px;
+        	margin-left: 0;
+        	margin-right: 0;
+	}
+
+	.copy2 a:link, .copy a:visited {
+        	color:#0FF;
+        	text-decoration:none
+	}
+
+	.copy2 a:active, .copy a:hover {
+        	color:#FC3;
+        	text-decoration:underline
+	}
+
+	p.codeBlock {
+		background: #444444;
+		padding: 1em;
+		margin-left: 4em;
+		font-family:Tahoma, Arial, Verdana, Helvetica;
+		font-size:14px;
+	}
+	.container {
+		padding: -1em;
+		margin-left: 0em;
+		margin-right: 1em;
+		width: 100%;
+		background: #ccc;
+		border: 1px solid #000;
+		font-size:13px;
+	}
+	p.dense {
+		text-align: justify;
+		margin-top: 0em;
+		padding: 0em;
+		line-height: 110%;
+	}			       
+	p.sect_header
+	{
+    		background-color: #dddddd;
+    		color: #000000;
+    		text-align: right;
+    		font-size: 11pt;
+	}
+	p.refsect_header
+	{
+    		text-align: left;
+    		font-size: 14px;
+		line-height: 90%;
+	}
+	dl.dense {
+		padding: 0;
+		margin: 0;
+		font-size:14px;
+	}
+	ul.dense {
+	}
+	li.dense {
+		line-height: 110%;
+	}
+	dt.dense {
+		line-height: 110%;
+		text-align: bottom;
+	}
+	dd.dense {
+		font-size:14px;
+	}
+	-->
+</style>
+
+</head>
+<body>
+<A name="page_top"></A>
+<A href="preface.html">Preface</A>&nbsp;&nbsp;<A href="visualselect.html">Introduction</A>&nbsp;&nbsp;<A href="index.html">Topic index</A>&nbsp;&nbsp;<A href="Glossary.html">Glossary</A><p>
+<h1>Database Style definition</h1><font size=4>to be used in entry of AfterStep database</font><hr>
+
+<A NAME="related"><UL>
+ </A>
+<A href="ASDatabase.html">Database</A>
+ 
+<A href="Gravity.html">Gravity</A>
+ style definition
+</UL>
+
+
+
+
+<UL><LI><A NAME="options"></A><h3>CONFIGURATION OPTIONS :</h3>
+<DL>
+
+<A NAME="options.AllowCover">
+      </A><DT class="dense"><B><I>AllowCover</I></B></DT>
+      <DD class="dense">
+	<P class="dense">Specifies that other windows should be allowed to cover the app window.
+	Turns off <I>AvoidCover</I>. This is the default setting.
+	</P>
+      </DD>
+
+
+<A NAME="options.AvoidCover">
+      </A><DT class="dense"><B><I>AvoidCover</I></B></DT>
+      <DD class="dense">
+<P class="dense">Specifies that other windows should not be allowed to cover the app window.
+Prevents other windows from moving in front of (or behind) the app window.
+If <I>SmartPlacement</I> is specified in the <I>feel</I> file, windows will
+not be allowed to automatically place themselves over the app window, <A href="asimagexml.html#if">if</A>
+possible. <I>AllowCover</I> turns off <I>AvoidCover</I>. The default is
+<I>AllowCover</I>.</P>
+      </DD>
+
+
+<A NAME="options.BorderWidth">
+      </A><DT class="dense"><B><A href="ASDatabaseEntry.html#options.BorderWidth">BorderWidth</A> <I>width</I></B></DT>
+      <DD class="dense">
+<P class="dense">Specifying this in conjunction with <I>NoHandles</I>, sets the border width
+of a window to be <I>width</I>. A <I>width</I> of 0 causes no border.
+ This option has no affect <A href="asimagexml.html#if">if</A> not used with <I>NoHandles</I>.  The default
+is 1 implicitly for all windows.</P>
+	</DD>
+
+
+<A NAME="options.Button">
+      </A><DT class="dense"><B><A href="ASDatabaseEntry.html#options.Button">Button</A> <I>number</I></B></DT>
+      <DD class="dense">
+<P class="dense">Specifing a <I>number</I> to each use of <I>Button</I> will cause that
+buttons number to be displayed in the title bar. Number should be the same as used in <I>TitleButtons</I>
+setting.  The default is to display all buttons defined in the <I>look.name</I> file <A href="asimagexml.html#if">if</A> the
+following conditions are met: there is a valid bitmap or pixmap specified for the button in the <I>look.name</I> file;
+ nd the button has not been forced not to display by the use of <A href="SupportedHints.html#options.Motif">Motif</A> WM hints specified by application.
+</P>
+      </DD>
+
+
+<A NAME="options.CirculateHit">
+      </A><DT class="dense"><B><I>CirculateHit</I></B></DT>
+      <DD class="dense">
+<P class="dense">Enables window to be switched to using <A href="Functions.html#options.ChangeWindowUp">ChangeWindowUp</A>, <A href="Functions.html#options.ChangeWindowDown">ChangeWindowDown</A> or
+Warp (also called alt-tabbing) functions.  This is the default implicitly for all windows.</P>
+      </DD>
+
+
+<A NAME="options.CirculateSkip">
+      </A><DT class="dense"><B><I>CirculateSkip</I></B></DT>
+      <DD class="dense">
+<P class="dense">Causes windows to be skipped over when the <A href="Functions.html#options.ChangeWindowUp">ChangeWindowUp</A>, <A href="Functions.html#options.ChangeWindowDown">ChangeWindowDown</A> or
+Warp (also called alt-tabbing) functions are invoked.  This is disabled by default 
+implicitly for all windows.</P>
+      </DD>
+
+
+<A NAME="options.DefaultGeometry">
+      </A><DT class="dense"><B><A href="ASDatabaseEntry.html#options.DefaultGeometry">DefaultGeometry</A> <I>WIDTHxHEIGHT+X+Y</I></B></DT>
+      <DD class="dense">
+<P class="dense">This will force AfterStep to replace parts of window initial placement with
+        predefined values. For example :</P>
+
+<P class="dense"><A href="ASDatabase.html#options.Style">Style</A> &quot;*mozilla*&quot;  <A href="ASDatabaseEntry.html#options.DefaultGeometry">DefaultGeometry</A> 1024x500</P>
+
+<P class="dense">will force mozilla windows (or any windows that have &quot;mozilla&quot; in its
+        name ) to have initial size 1024x500.</P>
+<P class="dense">Note that in case of mozilla its usefull to define several Styles so
+        that you will get different geometries for different dialog boxes, such
+        as search/download/ etc</P>
+      </DD>
+
+
+<A NAME="options.Focus">
+      </A><DT class="dense"><B><I>Focus</I></B></DT>
+      <DD class="dense">
+	<P class="dense">This will <A href="asimagexml.html#set">set</A> the window to accept input focus.  The is the default for all windows.</P>
+      </DD>
+
+
+<A NAME="options.FocusOnMap">
+	</A><DT class="dense"><B>FocusOnMap</B></DT>
+	<DD class="dense">
+		<P class="dense">Client window will be focused when it is mapped even <A href="asimagexml.html#if">if</A> it is not directly under mouse pointer.</P>
+	</DD>
+
+
+<A NAME="options.FocusStyle">
+      </A><DT class="dense"><B><A href="ASDatabaseEntry.html#options.FocusStyle">FocusStyle</A> [<I>style</I>]</B></DT>
+      <DD class="dense">
+	<P class="dense">Specifies a <A href="MyStyle.html#options.MyStyle">MyStyle</A> to be used for this window when it has the keyboard
+	focus.  If <I>style</I> is unspecified, the default focus style will be
+	used instead (see <I>FWindowStyle</I>, below).</P>
+      </DD>
+
+
+<A NAME="options.Frame">
+	</A><DT class="dense"><B><A href="ASDatabaseEntry.html#options.Frame">Frame</A> <I>&quot;frame_name&quot;</I></B></DT>
+	<DD class="dense">
+		<P class="dense">Enables &quot;frame_name&quot; to be used for decoration of this window.</P>
+	</DD>
+
+
+<A NAME="options.Fullscreen">
+	</A><DT class="dense"><B>Fullscreen</B></DT>
+	<DD class="dense">
+		<P class="dense">Makes window <A href="Functions.html#options.Fullscreen">Fullscreen</A> on startup.</P>
+	</DD>
+
+
+<A NAME="options.HandleWidth">
+	</A><DT class="dense"><B><A href="ASDatabaseEntry.html#options.HandleWidth">HandleWidth</A> <I>width</I></B></DT>
+	<DD class="dense">
+<P class="dense">Specifies the <I>width</I> of the resize handles on the
+The default <I>width</I> is 8 pixels.
+</P>
+	</DD>
+
+
+<A NAME="options.Handles">
+      </A><DT class="dense"><B><I>Handles</I></B></DT>
+      <DD class="dense">
+<P class="dense">Specifies that the app window will display the &quot;low bar&quot; decoration.
+ This is the default for all windows.</P>
+      </DD>
+
+
+<A NAME="options.HonorConfig">
+	</A><DT class="dense"><B>HonorConfig</B></DT>
+	<DD class="dense">
+		<P class="dense">Forces AfterStep to honor a client's request to reposition itself after its window has been mapped. This is a dangerous behavior as clients do not have a reliable way of determining the best position for themselves. <A href="MyFrame.html#overview">Window</A> positioning should be left to AfterStep as it knows better. Opposite of <A href="ASDatabaseEntry.html#options.IgnoreConfig">IgnoreConfig</A>.</P>
+		<P class="dense">See Also: <A href="ASDatabaseEntry.html#options.IgnoreConfig">IgnoreConfig</A>.</P>
+	</DD>
+
+
+<A NAME="options.HonorExtWMHints">
+	</A><DT class="dense"><B>HonorExtWMHints</B></DT>
+	<DD class="dense">
+		<P class="dense">Forces AfterStep to use extended window management hints that the client sets on its windows. These generally include window type (dialog, desktop, menu, etc), window state (minimized, maximized, shaded, etc.), desktop, icon and additional data. Note that these window-type hints cause AfterStep to apply one of its policies, which may result in missing decorations, a non-default layer, and other potential irregularities. The opposite is <A href="ASDatabaseEntry.html#options.NoExtWMHints">NoExtWMHints</A>.</P>
+		<P class="dense">See Also: <A href="ASDatabaseEntry.html#options.NoExtWMHints">NoExtWMHints</A>.</P>
+	</DD>
+
+
+<A NAME="options.HonorGnomeHints">
+	</A><DT class="dense"><B>HonorGnomeHints</B></DT>
+	<DD class="dense">
+		<P class="dense">Forces AfterStep to use the desktop, layer, and other hints data that a client sets on its window using the old, outdated GNOME window management hints. The opposite is <A href="ASDatabaseEntry.html#options.NoGnomeHints">NoGnomeHints</A>.</P>
+		<P class="dense">See Also: <A href="ASDatabaseEntry.html#options.NoGnomeHints">NoGnomeHints</A>.</P>
+	</DD>
+
+
+<A NAME="options.HonorGroupHints">
+	</A><DT class="dense"><B>HonorGroupHints</B></DT>
+	<DD class="dense">
+		<P class="dense">AfterStep will utilize a group hint <A href="asimagexml.html#set">set</A> on the client's window. This will make AfterStep apply group management policies to all windows of the client. For example: when one window in the group is moved to a different desktop, all other windows will follow. Group members will usually be stacked together and utilize the layer of the member with the highest layer within the given group. <A href="SupportedHints.html#options.Transient">Transient</A> windows belonging to one of the members will overlay all of the members. The opposite is <A href="ASDatabaseEntry.html#options.NoGroupHints">NoGroupHints</A>.</P>
+		<P class="dense">See Also: <A href="ASDatabaseEntry.html#options.NoGroupHints">NoGroupHints</A>.</P>
+	</DD>
+
+
+<A NAME="options.HonorKDEHints">
+	</A><DT class="dense"><B>HonorKDEHints</B></DT>
+	<DD class="dense">
+		<P class="dense">AfterStep will honor <A href="SupportedHints.html#options.KDE">KDE</A> specific hints <A href="asimagexml.html#set">set</A> on the client's window. This is mainly used for status bar-type applications. The opposite is <A href="ASDatabaseEntry.html#options.NoKDEHints">NoKDEHints</A>.</P>
+		<P class="dense">See Also: <A href="ASDatabaseEntry.html#options.NoKDEHints">NoKDEHints</A>.</P>
+	</DD>
+
+
+<A NAME="options.HonorMotifHints">
+	</A><DT class="dense"><B>HonorMotifHints</B></DT>
+	<DD class="dense">
+		<P class="dense">AfterStep will honor <A href="SupportedHints.html#options.Motif">Motif</A> specific hints <A href="asimagexml.html#set">set</A> on the client's window. This includes any decorations that need to be drawn around it and any functions (minimize/maximize/re-size/move) that it supports. The opposite is <A href="ASDatabaseEntry.html#options.NoMotifHints">NoMotifHints</A>.</P>
+		<P class="dense">See Also: <A href="ASDatabaseEntry.html#options.NoMotifHints">NoMotifHints</A>.</P>
+	</DD>
+
+
+<A NAME="options.HonorPPosition">
+	</A><DT class="dense"><B>HonorPPosition</B></DT>
+	<DD class="dense">
+	<P class="dense">Forces AfterStep to use PPosition hint for this window. PPosition hint
+        normally means that application has determined its position due to some
+        of its own configuration settings, and position has not been
+        explicitely requested on the command line. This setting overrides
+        <A href="Feel.html#options.NoPPosition">NoPPosition</A> setting in feel file.</P>
+	</DD>
+
+
+<A NAME="options.HonorRestack">
+	</A><DT class="dense"><B>HonorRestack</B></DT>
+	<DD class="dense">
+		<P class="dense">FIXME: add proper description here.</P>
+	</DD>
+
+
+<A NAME="options.HonorTransientHints">
+	</A><DT class="dense"><B>HonorTransientHints</B></DT>
+	<DD class="dense">
+		<P class="dense">Will force AfterStep to use transient hint, effectively attaching
+        window to its parent( placing it on the same layer , etc. )</P>
+	</DD>
+
+
+<A NAME="options.HonorXResources">
+	</A><DT class="dense"><B>HonorXResources</B></DT>
+	<DD class="dense">
+		<P class="dense">Forces AfterStep to respect XResources database when it comes to
+        window placement.</P>
+	</DD>
+
+
+<A NAME="options.HorizontalTitle">
+      </A><DT class="dense"><B><I>HorizontalTitle</I></B></DT>
+      <DD class="dense">
+<P class="dense">Causes the window titlebar to be placed horizontally on top of the window. This is the implicit default for all windows.</P>
+      </DD>
+
+
+<A NAME="options.Icon">
+      </A><DT class="dense"><B><A href="ASDatabaseEntry.html#options.Icon">Icon</A> <I>filename</I></B></DT>
+      <DD class="dense">
+<P class="dense">Specifies the [filename] to use when iconified, overriding
+any icon the app itself might provide.  <I>NoIcon</I> turns this off.
+The default is to use the app's supplied icon or the icon specified with the
+WM_NAME of &quot;Unknown&quot; or &quot;*&quot;.</P>
+	</DD>
+
+
+<A NAME="options.IconTitle">
+  </A><DT class="dense"><B><I>IconTitle</I></B></DT>
+  <DD class="dense">
+<P class="dense">Specifies that a title should be displayed under an iconified app.  The
+colors used are the <I>ForeColor</I> and <I>BackColor</I> of the
+<I>ButtonTitleFocus</I> in the <I>look.name</I> file. Note: less space
+is left for the app's icon, so it will be resized acordingly.  Only a
+portion of the icon title will be displayed until the icon gains focus, and
+then the title &quot;box&quot; will expand to reveal the window's entire name.</P>
+  </DD>
+
+
+<A NAME="options.IgnoreConfig">
+	</A><DT class="dense"><B>IgnoreConfig</B></DT>
+	<DD class="dense">
+		<P class="dense">AfterStep will ignore a client's attempts to reposition its window after it has been mapped on the screen. Opposite of <A href="ASDatabaseEntry.html#options.HonorConfig">HonorConfig</A>.</P>
+		<P class="dense">See Also: <A href="ASDatabaseEntry.html#options.HonorConfig">HonorConfig</A>.</P>
+	</DD>
+
+
+<A NAME="options.IgnoreRestack">
+	</A><DT class="dense"><B>IgnoreRestack</B></DT>
+	<DD class="dense">
+		<P class="dense">FIXME: add proper description here.</P>
+	</DD>
+
+
+<A NAME="options.Layer">
+      </A><DT class="dense"><B><A href="ASDatabaseEntry.html#options.Layer">Layer</A> <I>layer</I></B></DT>
+      <DD class="dense">
+<P class="dense">Specifies what layer this window should be in.  <I>layer</I> may be any
+integer (positive, negative, or zero).  Windows are grouped according to
+their layer, and may not be moved out of their layer.  Windows in higher
+layers will be above windows in lower layers.  By default, windows are
+placed in layer 0.  <I>StaysOnBack</I> corresponds to <A href="ASDatabaseEntry.html#options.Layer">Layer</A> -1, and
+<I>StaysOnTop</I> corresponds to <I><A href="ASDatabaseEntry.html#options.Layer">Layer</A> 1</I>.</P>
+      </DD>
+
+
+<A NAME="options.LongLiving">
+	</A><DT class="dense"><B>LongLiving</B></DT>
+	<DD class="dense">
+		<P class="dense">A window will stay on the screen long enough to allow application of different placement policies, such as AvoidCover. Opposite of <A href="ASDatabaseEntry.html#options.ShortLiving">ShortLiving</A>.</P>
+		<P class="dense">See Also: <A href="ASDatabaseEntry.html#options.ShortLiving">ShortLiving</A>.</P>
+	</DD>
+
+
+<A NAME="options.NoButton">
+      </A><DT class="dense"><B><A href="ASDatabaseEntry.html#options.NoButton">NoButton</A> <I>number</I></B></DT>
+      <DD class="dense">
+<P class="dense">Specifing a <I>number</I> to each use of <I>NoButton</I> will cause that
+buttons be hidden from the title bar. Number should be the same as used in <I>TitleButtons</I>
+setting.  The default is to display all buttons defined in the <I>look.name</I> file <A href="asimagexml.html#if">if</A> the
+following conditions are met: there is a valid bitmap or pixmap specified for the button in the <I>look.name</I> file;
+ and the button has not been forced not to display by the use of <A href="SupportedHints.html#options.Motif">Motif</A> WM hints specified by application.
+</P>
+      </DD>
+
+
+<A NAME="options.NoExtWMHints">
+	</A><DT class="dense"><B>NoExtWMHints</B></DT>
+	<DD class="dense">
+		<P class="dense">AfterStep will not use extended window management hints that the client sets on its windows. Opposite of <A href="ASDatabaseEntry.html#options.HonorExtWMHints">HonorExtWMHints</A>.</P>
+		<P class="dense">See Also: <A href="ASDatabaseEntry.html#options.HonorExtWMHints">HonorExtWMHints</A>.</P>
+	</DD>
+
+
+<A NAME="options.NoFocus">
+      </A><DT class="dense"><B><I>NoFocus</I></B></DT>
+      <DD class="dense">
+<P class="dense">This will <A href="asimagexml.html#set">set</A> the window to refuse any input focus. <I>Focus</I> will turn this setting off.
+This is off by default.
+</P>
+      </DD>
+
+
+<A NAME="options.NoFocusOnMap">
+	</A><DT class="dense"><B>NoFocusOnMap</B></DT>
+	<DD class="dense">
+		<P class="dense">AfterStep will not yield a focus to the new window being mapped. This prevents things like passwords typed into popped-up IM windows. Opposite of <A href="ASDatabaseEntry.html#options.FocusOnMap">FocusOnMap</A>.</P>
+		<P class="dense">See Also: <A href="ASDatabaseEntry.html#options.FocusOnMap">FocusOnMap</A>.</P>
+	</DD>
+
+
+<A NAME="options.NoFrame">
+	</A><DT class="dense"><B>NoFrame</B></DT>
+	<DD class="dense">
+		<P class="dense">Disables frame decorations for this window.</P>
+	</DD>
+
+
+<A NAME="options.NoFullscreen">
+	</A><DT class="dense"><B>NoFullscreen</B></DT>
+	<DD class="dense">
+		<P class="dense">Prevents windows from starting up as <A href="Functions.html#options.Fullscreen">Fullscreen</A>.</P>
+	</DD>
+
+
+<A NAME="options.NoGnomeHints">
+	</A><DT class="dense"><B>NoGnomeHints</B></DT>
+	<DD class="dense">
+		<P class="dense">Causes AfterStep to disregard layer properties and several obsolete properties for a window. Opposite of <A href="ASDatabaseEntry.html#options.HonorGnomeHints">HonorGnomeHints</A>.</P>
+		<P class="dense">See Also: <A href="ASDatabaseEntry.html#options.HonorGnomeHints">HonorGnomeHints</A>.</P>
+	</DD>
+
+
+<A NAME="options.NoGroupHints">
+	</A><DT class="dense"><B>NoGroupHints</B></DT>
+	<DD class="dense">
+		<P class="dense">AfterStep will not utilize a group hint <A href="asimagexml.html#set">set</A> on the client's window. Opposite of <A href="ASDatabaseEntry.html#options.HonorGroupHints">HonorGroupHints</A>.</P>
+		<P class="dense">See Also: <A href="ASDatabaseEntry.html#options.HonorGroupHints">HonorGroupHints</A>.</P>
+	</DD>
+
+
+<A NAME="options.NoHandles">
+      </A><DT class="dense"><B><I>NoHandles</I></B></DT>
+      <DD class="dense">
+<P class="dense">Specifies that the app window will not display the &quot;low bar&quot; decoration.
+This also removes the ability to resize windows with the resize handles on
+the &quot;low bar&quot; ends.  The default is <I>Handles</I> implicitly for all
+windows.</P>
+      </DD>
+
+
+<A NAME="options.NoIcon">
+      </A><DT class="dense"><B><I>NoIcon</I></B></DT>
+      <DD class="dense">
+<P class="dense">Disables icon from being visible when window is iconifyed. That causes window to simply disappear when the app is iconified.
+Refer to the EXAMPLES below for a method to make all icons disappear.</P>
+	</DD>
+
+
+<A NAME="options.NoIconTitle">
+	</A><DT class="dense"><B>NoIconTitle</B></DT>
+	<DD class="dense">
+		<P class="dense">Specifies that no title should be displayed under an iconified app.</P>
+	</DD>
+
+
+<A NAME="options.NoKDEHints">
+	</A><DT class="dense"><B>NoKDEHints</B></DT>
+	<DD class="dense">
+		<P class="dense">AfterStep will not honor <A href="SupportedHints.html#options.KDE">KDE</A> specific hints <A href="asimagexml.html#set">set</A> on the client's window. Opposite of <A href="ASDatabaseEntry.html#options.HonorKDEHints">HonorKDEHints</A>.</P>
+		<P class="dense">See Also: <A href="ASDatabaseEntry.html#options.HonorKDEHints">HonorKDEHints</A>.</P>
+	</DD>
+
+
+<A NAME="options.NoMotifHints">
+	</A><DT class="dense"><B>NoMotifHints</B></DT>
+	<DD class="dense">
+		<P class="dense">Forces AfterStep to disregard <A href="SupportedHints.html#options.Motif">Motif</A> decoration and functionality hints.</P>
+	</DD>
+
+
+<A NAME="options.NoPPosition">
+	</A><DT class="dense"><B>NoPPosition</B></DT>
+	<DD class="dense">
+		<P class="dense">Species that afterstep should ignore the  PPosition  field  for
+		the specified window, in other words, the window can't choose where
+		to place  itself.   Adherence  to  the  PPosition  field  is
+		required for some applications.</P>
+	</DD>
+
+
+<A NAME="options.NoTitle">
+      </A><DT class="dense"><B><I>NoTitle</I></B></DT>
+      <DD class="dense">
+<P class="dense">Specifies that <B>afterstep</B> should not put a title bar decoration on the
+app.  The is off by default.</P>
+      </DD>
+
+
+<A NAME="options.NoTransientHints">
+	</A><DT class="dense"><B>NoTransientHints</B></DT>
+	<DD class="dense">
+		<P class="dense">Ignore transient hint - window will be treated as an independent
+        window.</P>
+	</DD>
+
+
+<A NAME="options.NoXResources">
+	</A><DT class="dense"><B>NoXResources</B></DT>
+	<DD class="dense">
+	<P class="dense">Forces AfterStep to disregard XResources database when it comes to
+        window placement.</P>
+	</DD>
+
+
+<A NAME="options.OverrideGravity">
+	</A><DT class="dense"><B><A href="ASDatabaseEntry.html#options.OverrideGravity">OverrideGravity</A> <I><A href="MyFrame.html#options.NorthWest">NorthWest</A> | <A href="MyFrame.html#options.North">North</A> | <A href="MyFrame.html#options.NorthEast">NorthEast</A> | <A href="MyFrame.html#options.West">West</A> | <A href="Align.html#options.Center">Center</A> | <A href="MyFrame.html#options.East">East</A> | <A href="MyFrame.html#options.SouthWest">SouthWest</A> | <A href="MyFrame.html#options.South">South</A> | <A href="MyFrame.html#options.SouthEast">SouthEast</A> | Static</I>
+</B></DT>
+	<DD class="dense">
+		<P class="dense">Some applications (notably xv) have been designed without reading widely
+        accepted and used standards such as <A href="SupportedHints.html#options.ICCCM">ICCCM</A>. Gravity value is one of
+        the hints that often get misplaced by applications. As the result may
+        exhibit wierd placement behaviour - such as windows moving to the
+        top-left with each resize or file opened. Try specifying StaticGravity
+        for such apps. Also some applications do not <A href="asimagexml.html#set">set</A> gravity correctly. For
+        example you start an application with geometry +10-10 which means
+        SouthWestGravity and that should fix position of left and bottom sides
+        of the window. But window <A href="asimagexml.html#set">set</A> its gravity to NorthWestGravity instead
+        and as the result window gets placed further down to the bottom by the
+        size of the framne decorations. In this cases you can specify whatever
+        gravity you want and thus override those stupid apps.
+</P>
+		<P class="dense">See Also: 
+<A href="Gravity.html#synopsis">Gravity type specification</A> for further details.</P>
+	</DD>
+
+
+
+
+<A NAME="options.ShortLiving">
+	</A><DT class="dense"><B>ShortLiving</B></DT>
+	<DD class="dense">
+		<P class="dense"><A href="ASDatabaseEntry.html#options.ShortLiving">ShortLiving</A> windows are always placed automatically and do
+		not affect AvoidCover stuff.</P>
+	</DD>
+
+
+<A NAME="options.Slippery">
+      </A><DT class="dense"><B><I>Slippery</I></B></DT>
+      <DD class="dense">
+<P class="dense">This is the default setting - windows stay on the desktop they were placed on, and do not &quot;follow&quot;
+viewport, when desk/view changes.</P>
+      </DD>
+
+
+<A NAME="options.StartIconic">
+      </A><DT class="dense"><B><I>StartIconic</I></B></DT>
+      <DD class="dense">
+<P class="dense">Causes the app to start and immediately iconify itself to the <I>IconBox</I>.
+The default is <I>StartNormal</I> implicitly for all windows.</P>
+      </DD>
+
+
+<A NAME="options.StartNormal">
+      </A><DT class="dense"><B><I>StartNormal</I></B></DT>
+      <DD class="dense">
+<P class="dense">Disables the effects of <I>StartIconic</I> setting - window will not be iconifyed upon startup. 
+This is the default</P>
+      </DD>
+
+
+<A NAME="options.StartsAnywhere">
+      </A><DT class="dense"><B><I>StartsAnyWhere</I></B></DT>
+      <DD class="dense">
+<P class="dense">Upon startup window will be placed onto the current desktop. This is the implicit default setting for all windows.</P>
+      </DD>
+
+
+<A NAME="options.StartsOnDesk">
+      </A><DT class="dense"><B><A href="ASDatabaseEntry.html#options.StartsOnDesk">StartsOnDesk</A> <I>number</I></B></DT>
+      <DD class="dense">
+<P class="dense">Causes the app window to start on the specified <I>desk</I> number. If
+<I>SmartPlacement</I> is used in the <I>feel.name</I> file, the window will
+appear on the specified <I>desk</I> number, but will require interaction to
+place it; unless it was called with geometry settings. Specific
+<I>Viewports</I> are also allowed, refer to them below.  The default is
+<I>StartsAnyWhere</I> implicitly for all windows.</P>
+      </DD>
+
+
+<A NAME="options.StaysOnBack">
+      </A><DT class="dense"><B><I>StaysOnBack</I></B></DT>
+      <DD class="dense">
+<P class="dense">Places window in <A href="ASDatabaseEntry.html#options.Layer">Layer</A> -1, essentially forcing it to go under most other windows. Default <A href="ASDatabaseEntry.html#options.Layer">Layer</A> is 0. </P>
+<P class="dense"><I>NOTE: deprecated, use <A href="ASDatabaseEntry.html#options.Layer">Layer</A> instead.</I></P>
+      </DD>
+
+
+<A NAME="options.StaysOnTop">
+      </A><DT class="dense"><B><I>StaysOnTop</I> | <I>StaysPut</I> | <I>StaysOnBack</I></B></DT>
+      <DD class="dense">
+<P class="dense">Places window in <A href="ASDatabaseEntry.html#options.Layer">Layer</A> 1, making it go on TOP of most other windows. Default <A href="ASDatabaseEntry.html#options.Layer">Layer</A> is 0. </P>
+<P class="dense"><I>NOTE: deprecated, use <A href="ASDatabaseEntry.html#options.Layer">Layer</A> instead.</I></P>
+      </DD>
+
+
+<A NAME="options.StaysPut">
+      </A><DT class="dense"><B><I>StaysPut</I></B></DT>
+      <DD class="dense">
+<P class="dense">Places window in default <A href="ASDatabaseEntry.html#options.Layer">Layer</A> 0, disabling effects of <I>StaysOnTop</I>, 
+<I>StaysOnBack</I> and <I>Layer</I>.</P>
+<P class="dense"><I>NOTE: deprecated, use <A href="ASDatabaseEntry.html#options.Layer">Layer</A> instead.</I></P>
+      </DD>
+
+
+<A NAME="options.Sticky">
+      </A><DT class="dense"><B><I>Sticky</I></B></DT>
+      <DD class="dense">
+<P class="dense">Causes the app window to stick to it's location for each desktop that
+becomes current, allowing the window to &quot;follow&quot; while changings desks/
+views.  The default is <I>Slippery</I> implicitly for all windows.</P>
+      </DD>
+
+
+<A NAME="options.StickyStyle">
+      </A><DT class="dense"><B><A href="ASDatabaseEntry.html#options.StickyStyle">StickyStyle</A> <I>style</I></B></DT>
+      <DD class="dense">
+<P class="dense">Specifies a <A href="MyStyle.html#options.MyStyle">MyStyle</A> to be used for this window when it does not have the
+keyboard focus, and is sticky.  If <I>style</I> is unspecified, the default
+sticky style will be used instead (see <I>SWindowStyle</I>, below).</P>
+
+      </DD>
+
+
+<A NAME="options.Title">
+      </A><DT class="dense"><B><I>Title</I></B></DT>
+      <DD class="dense">
+<P class="dense">Specifies that <B>afterstep</B> should put a title bar decoration on the app. This the default.</P>
+      </DD>
+
+
+<A NAME="options.UnfocusStyle">
+      </A><DT class="dense"><B><A href="ASDatabaseEntry.html#options.UnfocusStyle">UnfocusStyle</A> <I>style</I></B></DT>
+      <DD class="dense">
+<P class="dense">Specifies a <A href="MyStyle.html#options.MyStyle">MyStyle</A> to be used for this window when it does not have the
+keyboard focus, and is not sticky.  If <I>style</I> is unspecified, the
+default unfocus style will be used instead (see <I>UWindowStyle</I>, below).</P>
+
+      </DD>
+
+
+<A NAME="options.UseAnyViewport">
+	</A><DT class="dense"><B>UseAnyViewport</B></DT>
+	<DD class="dense">
+		<P class="dense">AfterStep will treat an application as <A href="asimagexml.html#if">if</A> it is relative to the desktop origin, when that application specifies its geometry at the time of mapping.</P>
+		<P class="dense">See Also: <A href="ASDatabaseEntry.html#options.UseCurrentViewport">UseCurrentViewport</A>.</P>
+	</DD>
+
+
+<A NAME="options.UseCurrentViewport">
+	</A><DT class="dense"><B>UseCurrentViewport</B></DT>
+	<DD class="dense">
+		<P class="dense">AfterStep will treat an application as <A href="asimagexml.html#if">if</A> it is relative to the current viewport's origin, when that application specifies its geometry at the time of mapping.</P>
+		<P class="dense">See Also: <A href="ASDatabaseEntry.html#options.UseAnyViewport">UseAnyViewport</A>.</P>
+	</DD>
+
+
+<A NAME="options.VerticalTitle">
+      </A><DT class="dense"><B><I>VerticalTitle</I></B></DT>
+      <DD class="dense">
+<P class="dense">Causes the window titlebar to be placed vertically along the left side of
+the window, instead of horizontally across the top.</P>
+      </DD>
+
+
+<A NAME="options.ViewportX">
+      </A><DT class="dense"><B><A href="ASDatabaseEntry.html#options.ViewportX">ViewportX</A> <I>number</I></B></DT>
+      <DD class="dense">
+<P class="dense">Specifies the coordinate along the x-axis that <B>afterstep</B> should
+place a window.  This allows opening a window on a particular desk and view.
+<I>number</I> is measured in pixels and the screen resolution is the outline
+of a desk's particular boundaries; where it will then place it upon another
+desk or view.  Combined with <I>ViewportY</I>, a window can be given geometry
+by <B>afterstep</B> and be placed in the desired desktop and view.</P>
+      </DD>
+
+
+<A NAME="options.ViewportY">
+      </A><DT class="dense"><B><A href="ASDatabaseEntry.html#options.ViewportY">ViewportY</A> <I>number</I></B></DT>
+      <DD class="dense">
+<P class="dense">Specifies the coordinate along the y-axis that <B>afterstep</B> should
+place a window.  This allows opening a window on a particular desk and view.
+<I>number</I> is measured in pixels and the screen resolution is the outline
+of a desk's particular boundaries; where it will then place it upon another
+desk or view.  Combined with <I>ViewportX</I>, a window can be given geometry
+by <B>afterstep</B> and be placed in the desired desktop and view.</P>
+      </DD>
+
+
+<A NAME="options.WindowBox">
+	</A><DT class="dense"><B><A href="FeelWindowBox.html#options.WindowBox">WindowBox</A> <I>&quot;window_box_name&quot;</I></B></DT>
+	<DD class="dense">
+		<P class="dense">Requires AfterStep to use the specified <A href="FeelWindowBox.html#options.WindowBox">WindowBox</A> for placement of this window.</P>
+	</DD>
+
+
+<A NAME="options.WindowListHit">
+      </A><DT class="dense"><B><I>WindowListHit</I></B></DT>
+      <DD class="dense">
+<P class="dense">Specifies that the app name will be shown on both the internal <A href="MyFrame.html#overview">Window</A>
+List (default click of mouse buttons 2 &amp; 3 on the root window), and the
+<I>WinList(1)</I> module bar.  This is the default implicitly for all windows.</P>
+	</DD>
+
+
+<A NAME="options.WindowListSkip">
+      </A><DT class="dense"><B><I>WindowListSkip</I></B></DT>
+      <DD class="dense">
+<P class="dense">Specifies that the app name will be omitted from both the internal <A href="MyFrame.html#overview">Window</A>
+List (default click of mouse buttons 2 &amp; 3 on the root window), and the
+<I>WinList(1)</I> module bar. The default is <I>WindowListHit</I> implicitly
+for all windows.</P>
+      </DD>
+
+
+<A NAME="options.WindowOpacity">
+	</A><DT class="dense"><B>WindowOpacity</B></DT>
+	<DD class="dense">
+		<P class="dense">FIXME: add proper description here.</P>
+	</DD>
+
+
+</DL></P></LI>
+</UL>
+
+
+
+<p><A href="preface.html">Preface</A>&nbsp;&nbsp;<A href="visualselect.html">Introduction</A>&nbsp;&nbsp;<A href="index.html">Topic index</A>&nbsp;&nbsp;<A href="Glossary.html">Glossary</A>&nbsp;&nbsp;<A href="#page_top">Back to Top</A>
+<hr>
+<p><FONT face="Verdana, Arial, Helvetica, sans-serif" size="-2">AfterStep version 2.2.11</a></FONT>
+</body>
+</html>

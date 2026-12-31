@@ -1,0 +1,28 @@
+.\" t
+.\" @(#)AutoExec.1		12/31/2026
+.TH AutoExec 1 "AfterStep v.2.2.11" "Dec 31 2026" "AfterStep X11 window manager"
+.UC
+.SH NAME
+\fBAutoExec\fP\ - functions to be executed by AfterStep on startup/shutdown
+ AfterStep AutoExec Base Configuration  Function 
+
+
+
+
+.SH CONFIGURATION OPTIONS
+
+.IP "Function \fI""InitFunction""\fP "
+
+gets exectued on startup.
+
+.IP "Function \fI""RestartFunction""\fP "
+
+gets executed on restart.
+
+See Also: AS Function for further details.
+
+
+This is the file that initializes various Modules or programs when afterstep is either started or restarted. Each set is handled within Function stanzas.
+
+
+

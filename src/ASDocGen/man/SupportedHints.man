@@ -1,0 +1,60 @@
+.\" t
+.\" @(#)SupportedHints.1		12/31/2026
+.TH SupportedHints 1 "AfterStep v.2.2.11" "Dec 31 2026" "AfterStep X11 window manager"
+.UC
+.SH NAME
+\fBSupportedHints\fP
+ Look  Alignment flags  Bevel flags  MyBackground  MyFrame  MyStyle Suported hints Titlebar layout 
+
+
+
+
+.SH CONFIGURATION OPTIONS
+
+.IP "AfterStepDB"
+
+FIXME: add proper description here.
+
+
+.IP "ExtendedWM"
+
+FIXME: add proper description here.
+
+
+.IP "Gnome"
+
+FIXME: add proper description here.
+
+
+.IP "GroupLead"
+
+FIXME: add proper description here.
+
+
+.IP "ICCCM"
+
+FIXME: add proper description here.
+
+
+.IP "KDE"
+
+KDE specific hints.
+
+
+.IP "Motif"
+
+FIXME: add proper description here.
+
+
+.IP "Transient"
+
+FIXME: add proper description here.
+
+
+.IP "Xresources"
+
+FIXME: add proper description here.
+
+
+
+

@@ -1,0 +1,252 @@
+.\" t
+.\" @(#)WinTabs.1		12/31/2026
+.TH WinTabs 1 "AfterStep v.2.2.11" "Dec 31 2026" "AfterStep X11 window manager"
+.UC
+.SH NAME
+\fBWinTabs\fP\ - AfterStep module for arranging windows using tabs
+
+.SH SYNOPSIS
+ \fBWinTabs\fP [ standard options ]
+
+
+
+
+.SH CONFIGURATION OPTIONS
+
+.IP "Align"
+
+FIXME: add proper description here.
+
+See Also: Alignment flags for further details.
+
+
+.IP "AllDesks"
+
+FIXME: add proper description here.
+
+
+.IP "BalloonBorderHilite"
+
+Defines the bevel to be drawn around balloons - replaces the BorderWidth setting.
+
+See Also: Bevel flags for further details.
+
+
+.IP "BalloonCloseDelay \fInumber\fP "
+
+Specifies the period in milliseconds to delay the disappearance of the balloon when leaving window with the mouse.
+
+
+.IP "BalloonDelay \fInumber\fP "
+
+Specifies the period in milliseconds to delay the appearance of the balloon.
+
+
+.IP "BalloonStyle \fIMyStyle\fP "
+
+MyStyle to be used to draw balloon. Note that balloons could be shaped (BackPixmap 125 and 126).
+
+
+.IP "BalloonTextPaddingX size"
+
+width of the border around the text in balloons.
+
+
+.IP "BalloonTextPaddingY size"
+
+height of the border around the text in balloons.
+
+
+.IP "BalloonXOffset \fIoffset\fP "
+
+Specifies the horizontal offset (in pixels) to use when displaying balloons.
+
+
+.IP "BalloonYOffset \fIoffset\fP "
+
+Specifies the vertical offset (in pixels) to use when displaying balloons.
+
+
+.IP "Balloons"
+
+Turns on the balloon feature. A "balloon" is displayed showing the name of the button the pointer is resting on in the WinTabs.
+
+
+.IP "Bevel"
+
+FIXME: add proper description here.
+
+See Also: Bevel flags for further details.
+
+
+.IP "CompositionMethod"
+
+FIXME: add proper description here.
+
+
+.IP "ExcludePattern"
+
+FIXME: add proper description here.
+
+
+.IP "FBevel"
+
+FIXME: add proper description here.
+
+See Also: Bevel flags for further details.
+
+
+.IP "FCompositionMethod"
+
+FIXME: add proper description here.
+
+
+.IP "FocusedBevel"
+
+FIXME: add proper description here.
+
+See Also: Bevel flags for further details.
+
+
+.IP "FocusedStyle"
+
+FIXME: add proper description here.
+
+
+.IP "Geometry"
+
+FIXME: add proper description here.
+
+
+.IP "GroupNameSeparator"
+
+When set a substring which separates group name from the rest of the name, while doing tab grouping. See also GroupTabs option.
+
+
+.IP "GroupTabs"
+
+When set it will make WinTabs attempt to group tabs together if their beginning or end of the name is the same. See also GroupNameSeparator.
+
+
+.IP "HSpacing"
+
+FIXME: add proper description here.
+
+
+.IP "IconTitle"
+
+FIXME: add proper description here.
+
+
+.IP "MaxColumns"
+
+FIXME: add proper description here.
+
+
+.IP "MaxRows"
+
+FIXME: add proper description here.
+
+
+.IP "MaxTabWidth"
+
+FIXME: add proper description here.
+
+
+.IP "MinTabWidth"
+
+FIXME: add proper description here.
+
+
+.IP "MyStyle"
+
+FIXME: add proper description here.
+
+See Also: MyStyle definition for further details.
+
+
+.IP "NoBalloons"
+
+FIXME: add proper description here.
+
+
+.IP "Pattern"
+
+FIXME: add proper description here.
+
+
+.IP "SBevel"
+
+FIXME: add proper description here.
+
+See Also: Bevel flags for further details.
+
+
+.IP "SCompositionMethod"
+
+FIXME: add proper description here.
+
+
+.IP "SkipTransients"
+
+FIXME: add proper description here.
+
+
+.IP "Spacing"
+
+FIXME: add proper description here.
+
+
+.IP "StickyBevel"
+
+FIXME: add proper description here.
+
+See Also: Bevel flags for further details.
+
+
+.IP "StickyStyle"
+
+FIXME: add proper description here.
+
+
+.IP "Title"
+
+FIXME: add proper description here.
+
+
+.IP "UBevel"
+
+FIXME: add proper description here.
+
+See Also: Bevel flags for further details.
+
+
+.IP "UCompositionMethod"
+
+FIXME: add proper description here.
+
+
+.IP "UnfocusedBevel"
+
+FIXME: add proper description here.
+
+See Also: Bevel flags for further details.
+
+
+.IP "UnfocusedStyle"
+
+FIXME: add proper description here.
+
+
+.IP "UseSkipList"
+
+FIXME: add proper description here.
+
+
+.IP "VSpacing"
+
+FIXME FOR GOOD: add proper description here.
+
+
+
+

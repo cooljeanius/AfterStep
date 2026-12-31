@@ -1,0 +1,237 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head><meta http-equiv="content-type" content="text/html; charset=ISO-8859-1">
+<title>ASImage Export</title>
+<style type="text/css">
+	<!--
+
+	body {
+        	margin-top: 5px;
+		background-repeat: repeat;
+	}
+
+	.copy {
+		margin-top: 10px;
+        	margin-left: 4%;
+        	margin-right: 4%;
+	}
+
+	.copy a:link, .copy a:visited {
+        	color:#0FF;
+        	text-decoration:none
+	}
+
+	.copy a:active, .copy a:hover {
+        	color:#FC3;
+        	text-decoration:underline
+	}
+
+	.copy2 {
+		margin-top: 10px;
+        	margin-left: 0;
+        	margin-right: 0;
+	}
+
+	.copy2 a:link, .copy a:visited {
+        	color:#0FF;
+        	text-decoration:none
+	}
+
+	.copy2 a:active, .copy a:hover {
+        	color:#FC3;
+        	text-decoration:underline
+	}
+
+	p.codeBlock {
+		background: #444444;
+		padding: 1em;
+		margin-left: 4em;
+		font-family:Tahoma, Arial, Verdana, Helvetica;
+		font-size:14px;
+	}
+	.container {
+		padding: -1em;
+		margin-left: 0em;
+		margin-right: 1em;
+		width: 100%;
+		background: #ccc;
+		border: 1px solid #000;
+		font-size:13px;
+	}
+	p.dense {
+		text-align: justify;
+		margin-top: 0em;
+		padding: 0em;
+		line-height: 110%;
+	}			       
+	p.sect_header
+	{
+    		background-color: #dddddd;
+    		color: #000000;
+    		text-align: right;
+    		font-size: 11pt;
+	}
+	p.refsect_header
+	{
+    		text-align: left;
+    		font-size: 14px;
+		line-height: 90%;
+	}
+	dl.dense {
+		padding: 0;
+		margin: 0;
+		font-size:14px;
+	}
+	ul.dense {
+	}
+	li.dense {
+		line-height: 110%;
+	}
+	dt.dense {
+		line-height: 110%;
+		text-align: bottom;
+	}
+	dd.dense {
+		font-size:14px;
+	}
+	-->
+</style>
+
+</head>
+<body>
+<A name="page_top"></A>
+<A href="../preface.html">Preface</A>&nbsp;&nbsp;<A href="../visualselect.html">Introduction</A>&nbsp;&nbsp;<A href="../index.html">Main index</A>&nbsp;&nbsp;<A href="index.html">API Topic index</A>&nbsp;&nbsp;<A href="Glossary.html">API Glossary</A><p>
+<h1>ASImage Export</h1><font size=4>functionality for writing images into files</font><hr>
+
+<A NAME="libAfterImage/export.h"><UL><p class="sect_header"><B>libAfterImage/export.h</B></p></A><LI><p class="refsect_header"><B>NAME</B></p>
+<A NAME="export"></A><B>export</B><P class="dense">- Image output into different file formats.
+</P></LI><LI><p class="refsect_header"><B>SEE ALSO</B></p><PRE>Structures :
+         ASXpmExportParams
+         <A href="export.html#ASPngExportParams">ASPngExportParams</A>
+         <A href="export.html#ASJpegExportParams">ASJpegExportParams</A>
+         <A href="export.html#ASGifExportParams">ASGifExportParams</A>
+         <A href="export.html#ASImageExportParams">ASImageExportParams</A>
+
+Functions :
+        ASImage2file()
+
+Other <A href="afterimage.html#libAfterImage">libAfterImage</A> modules :
+         <A href="ascmap.html#ascmap">ascmap</A>.h <A href="asfont.html#asfont">asfont</A>.h <A href="asimage.html#asimage">asimage</A>.h <A href="asvisual.html#asvisual">asvisual</A>.h <A href="blender.html#blender">blender</A>.h <A href="export.html#export">export</A>.h
+         <A href="import.html#import">import</A>.h <A href="transform.html#transform">transform</A>.h <A href="ximage.html#ximage">ximage</A>.h
+</PRE></LI><LI><p class="refsect_header"><B>AUTHOR</B></p><PRE>Sasha Vasko &lt;sasha at aftercode dot net&gt;
+</PRE></LI></UL>
+<A NAME="libAfterImage/ExportFlags"><UL><p class="sect_header"><B>libAfterImage/ExportFlags</B></p></A><LI><p class="refsect_header"><B>NAME</B></p>
+<A NAME="EXPORT_GRAYSCALE"></A><B>EXPORT_GRAYSCALE</B><P class="dense">- <A href="asimagexml.html#save">save</A> image as grayscale.
+</P>
+<A NAME="EXPORT_ALPHA"></A><B>EXPORT_ALPHA</B><P class="dense">- <A href="asimagexml.html#save">save</A> alpha channel <A href="asimagexml.html#if">if</A> format permits
+</P>
+<A NAME="EXPORT_APPEND"></A><B>EXPORT_APPEND</B><P class="dense">- <A href="asimagexml.html#if">if</A> format allows multiple images - image will be 
+appended
+</P></LI><LI><p class="refsect_header"><B>FUNCTION</B></p><PRE>Some common flags that could be used while writing images into
+different file formats.
+</PRE></LI><LI><p class="refsect_header"><B>SOURCE</B></p><P class="dense"><div class="container"><PRE>
+#define EXPORT_GRAYSCALE            (0x01&lt;&lt;0)
+#define EXPORT_ALPHA                (0x01&lt;&lt;1)
+#define EXPORT_APPEND               (0x01&lt;&lt;3)  /* adds subimage  */
+#define EXPORT_ANIMATION_REPEATS    (0x01&lt;&lt;4)  /* number of loops to repeat GIF animation */
+/*****/
+
+</PRE></div><br></p></LI></UL>
+<A NAME="libAfterImage/ASPngExportParams"><UL><p class="sect_header"><B>libAfterImage/ASPngExportParams</B></p></A><LI><p class="refsect_header"><B>NAME</B></p>
+<A NAME="ASPngExportParams"></A><B>ASPngExportParams</B><P class="dense">- parameters for <A href="export.html#export">export</A> into PNG file.
+</P></LI><LI><p class="refsect_header"><B>SOURCE</B></p><P class="dense"><div class="container"><PRE>
+typedef struct
+{
+    <A href="import.html#ASImageFileTypes">ASImageFileTypes</A> type;
+    ASFlagType flags ;
+    int compression ;
+}<A href="export.html#ASPngExportParams">ASPngExportParams</A> ;
+</PRE></div><br></p></LI></UL>
+<A NAME="libAfterImage/ASJpegExportParams"><UL><p class="sect_header"><B>libAfterImage/ASJpegExportParams</B></p></A><LI><p class="refsect_header"><B>NAME</B></p>
+<A NAME="ASJpegExportParams"></A><B>ASJpegExportParams</B><P class="dense">- parameters for <A href="export.html#export">export</A> into JPEG file.
+</P></LI><LI><p class="refsect_header"><B>SOURCE</B></p><P class="dense"><div class="container"><PRE>
+typedef struct
+{
+    <A href="import.html#ASImageFileTypes">ASImageFileTypes</A> type;
+    ASFlagType flags ;
+    int quality ;
+}<A href="export.html#ASJpegExportParams">ASJpegExportParams</A> ;
+</PRE></div><br></p></LI></UL>
+<A NAME="libAfterImage/ASGifExportParams"><UL><p class="sect_header"><B>libAfterImage/ASGifExportParams</B></p></A><LI><p class="refsect_header"><B>NAME</B></p>
+<A NAME="ASGifExportParams"></A><B>ASGifExportParams</B><P class="dense">- parameters for <A href="export.html#export">export</A> into GIF file.
+</P></LI><LI><p class="refsect_header"><B>SOURCE</B></p><P class="dense"><div class="container"><PRE>
+typedef struct
+{
+    <A href="import.html#ASImageFileTypes">ASImageFileTypes</A> type;
+    ASFlagType flags ;
+    int dither ;
+    int opaque_threshold ;
+    unsigned short animate_delay ;
+    unsigned short animate_repeats ;
+}<A href="export.html#ASGifExportParams">ASGifExportParams</A> ;
+</PRE></div><br></p></LI></UL>
+<A NAME="libAfterImage/ASTiffExportParams"><UL><p class="sect_header"><B>libAfterImage/ASTiffExportParams</B></p></A><LI><p class="refsect_header"><B>NAME</B></p>
+<A NAME="ASTiffExportParams"></A><B>ASTiffExportParams</B><P class="dense">- parameters for <A href="export.html#export">export</A> into TIFF file.
+</P></LI><LI><p class="refsect_header"><B>SOURCE</B></p><P class="dense"><div class="container"><PRE>
+typedef struct
+{
+    <A href="import.html#ASImageFileTypes">ASImageFileTypes</A> type;
+    ASFlagType flags ;
+    CARD32 rows_per_strip ;
+
+/* these are suitable compressions : */
+#define TIFF_COMPRESSION_NONE       1
+#define TIFF_COMPRESSION_OJPEG      6   /* !6.0 JPEG */
+#define TIFF_COMPRESSION_JPEG       7
+#define TIFF_COMPRESSION_PACKBITS   32773   /* Macintosh RLE */
+#define TIFF_COMPRESSION_DEFLATE    32946   /* Deflate compression */
+    /* you should be able to use other values from tiff.h as well */
+    CARD32 compression_type ;
+    int jpeg_quality ;
+
+    int opaque_threshold ;
+}<A href="export.html#ASTiffExportParams">ASTiffExportParams</A> ;
+</PRE></div><br></p></LI></UL>
+<A NAME="libAfterImage/ASImageExportParams"><UL><p class="sect_header"><B>libAfterImage/ASImageExportParams</B></p></A><LI><p class="refsect_header"><B>NAME</B></p>
+<A NAME="ASImageExportParams"></A><B>ASImageExportParams</B><P class="dense">- union of structures holding parameters for
+  <A href="export.html#export">export</A> into different file formats.
+</P></LI><LI><p class="refsect_header"><B>DESCRIPTION</B></p><PRE>Treatment of this union depends on what type of <A href="export.html#export">export</A> was requested.
+</PRE></LI><LI><p class="refsect_header"><B>SEE ALSO</B></p><PRE><A href="import.html#ASImageFileTypes">ASImageFileTypes</A>
+</PRE></LI><LI><p class="refsect_header"><B>SOURCE</B></p><P class="dense"><div class="container"><PRE>
+typedef union <A href="export.html#ASImageExportParams">ASImageExportParams</A>
+{
+    <A href="import.html#ASImageFileTypes">ASImageFileTypes</A>   type;
+    ASXpmExportParams  xpm;
+    <A href="export.html#ASPngExportParams">ASPngExportParams</A>  png;
+    <A href="export.html#ASJpegExportParams">ASJpegExportParams</A> jpeg;
+    <A href="export.html#ASGifExportParams">ASGifExportParams</A>  gif;
+    <A href="export.html#ASTiffExportParams">ASTiffExportParams</A> tiff;
+}<A href="export.html#ASImageExportParams">ASImageExportParams</A>;
+</PRE></div><br></p></LI></UL>
+<A NAME="libAfterImage/export/ASImage2file()"><UL><p class="sect_header"><B>libAfterImage/export/ASImage2file()</B></p></A><LI><p class="refsect_header"><B>NAME</B></p>
+<A NAME="ASImage2file()"></A><B>ASImage2file()</B><P class="dense"></P></LI><LI><p class="refsect_header"><B>SYNOPSIS</B></p><PRE>Bool ASImage2file( <A href="asimage.html#ASImage">ASImage</A> *im, const char *dir, const char *file,
+              <A href="import.html#ASImageFileTypes">ASImageFileTypes</A> type, <A href="export.html#ASImageExportParams">ASImageExportParams</A> *params );
+</PRE></LI><LI><p class="refsect_header"><B>INPUTS</B></p><DL class="dense"><DT class="dense"><B>im</B></DT><DD class="dense">- Image to write out.
+</DD><DT class="dense"><B>dir</B></DT><DD class="dense">- directory name to write file into (optional,
+               could be NULL)
+</DD><DT class="dense"><B>file</B></DT><DD class="dense">- file name with or without directory name.
+</DD><DT class="dense"><B>type</B></DT><DD class="dense">- output file format. ( see <A href="import.html#ASImageFileTypes">ASImageFileTypes</A> )
+</DD><DT class="dense"><B>params</B></DT><DD class="dense">- pointer to <A href="export.html#ASImageExportParams">ASImageExportParams</A> union's member for the
+               above type, with additional <A href="export.html#export">export</A> parameters, such as
+               quality, compression, etc. If NULL then all defaults
+               will be used.
+</DD></DL></LI><LI><p class="refsect_header"><B>RETURN VALUE</B></p><PRE>True on success. False - failure.
+</PRE></LI><LI><p class="refsect_header"><B>DESCRIPTION</B></p><PRE><A href="export.html#ASImage2file()">ASImage2file</A> will construct filename out of dir and file components
+and then will call specific filter to write out file in requested
+format.
+</PRE></LI><LI><p class="refsect_header"><B>NOTES</B></p><PRE>Some formats support compression, others support lossy compression,
+yet others allows you to limit number of colors and colordepth.
+Each specific filter will try to interpret those parameters in its
+own way.
+</PRE></LI><LI><p class="refsect_header"><B>EXAMPLE</B></p><PRE>asmerge.c: <A href="asmerge.html#ASMerge">ASMerge</A>.3
+</PRE></LI></UL>
+<p><A href="preface.html">Preface</A>&nbsp;&nbsp;<A href="visualselect.html">Introduction</A>&nbsp;&nbsp;<A href="index.html">Topic index</A>&nbsp;&nbsp;<A href="Glossary.html">Glossary</A>&nbsp;&nbsp;<A href="#page_top">Back to Top</A>
+<hr>
+<p><FONT face="Verdana, Arial, Helvetica, sans-serif" size="-2">AfterStep version 2.2.11</a></FONT>
+</body>
+</html>

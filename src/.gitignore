@@ -2,6 +2,10 @@ afterstep/afterstep
 Animate/Animate
 Arrange/Arrange
 ascp/ascolor
+ASDocGen/ASDocGen
+ASDocGen/do_compile
+ASDocGen/doc_html
+ASDocGen/doc_man
 Banner/Banner
 Ident/Ident
 Pager/Pager

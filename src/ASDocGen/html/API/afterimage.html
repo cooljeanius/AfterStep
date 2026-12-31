@@ -1,0 +1,355 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head><meta http-equiv="content-type" content="text/html; charset=ISO-8859-1">
+<title>AFTERImage</title>
+<style type="text/css">
+	<!--
+
+	body {
+        	margin-top: 5px;
+		background-repeat: repeat;
+	}
+
+	.copy {
+		margin-top: 10px;
+        	margin-left: 4%;
+        	margin-right: 4%;
+	}
+
+	.copy a:link, .copy a:visited {
+        	color:#0FF;
+        	text-decoration:none
+	}
+
+	.copy a:active, .copy a:hover {
+        	color:#FC3;
+        	text-decoration:underline
+	}
+
+	.copy2 {
+		margin-top: 10px;
+        	margin-left: 0;
+        	margin-right: 0;
+	}
+
+	.copy2 a:link, .copy a:visited {
+        	color:#0FF;
+        	text-decoration:none
+	}
+
+	.copy2 a:active, .copy a:hover {
+        	color:#FC3;
+        	text-decoration:underline
+	}
+
+	p.codeBlock {
+		background: #444444;
+		padding: 1em;
+		margin-left: 4em;
+		font-family:Tahoma, Arial, Verdana, Helvetica;
+		font-size:14px;
+	}
+	.container {
+		padding: -1em;
+		margin-left: 0em;
+		margin-right: 1em;
+		width: 100%;
+		background: #ccc;
+		border: 1px solid #000;
+		font-size:13px;
+	}
+	p.dense {
+		text-align: justify;
+		margin-top: 0em;
+		padding: 0em;
+		line-height: 110%;
+	}			       
+	p.sect_header
+	{
+    		background-color: #dddddd;
+    		color: #000000;
+    		text-align: right;
+    		font-size: 11pt;
+	}
+	p.refsect_header
+	{
+    		text-align: left;
+    		font-size: 14px;
+		line-height: 90%;
+	}
+	dl.dense {
+		padding: 0;
+		margin: 0;
+		font-size:14px;
+	}
+	ul.dense {
+	}
+	li.dense {
+		line-height: 110%;
+	}
+	dt.dense {
+		line-height: 110%;
+		text-align: bottom;
+	}
+	dd.dense {
+		font-size:14px;
+	}
+	-->
+</style>
+
+</head>
+<body>
+<A name="page_top"></A>
+<A href="../preface.html">Preface</A>&nbsp;&nbsp;<A href="../visualselect.html">Introduction</A>&nbsp;&nbsp;<A href="../index.html">Main index</A>&nbsp;&nbsp;<A href="index.html">API Topic index</A>&nbsp;&nbsp;<A href="Glossary.html">API Glossary</A><p>
+<h1>AFTERImage</h1><font size=4>overview of libAfterImage image library</font><hr>
+
+<A NAME="libAfterImage/libAfterImage"><UL><p class="sect_header"><B>libAfterImage/libAfterImage</B></p></A><LI><p class="refsect_header"><B>NAME</B></p>
+<A NAME="libAfterImage"></A><B>libAfterImage</B><P class="dense">- generic imaging library originally designed for 
+AfterStep X Window Manager.
+
+</P></LI><LI><p class="refsect_header"><B>PURPOSE</B></p><PRE><A href="afterimage.html#libAfterImage">libAfterImage</A> is the imaging library implemented for AfterStep
+X Window Manager. It has been generalized to be suitable for any
+application in need of robust graphics engine.
+
+It provides facilities for loading images from files of different
+formats, compressed in memory storage of images, scaling,
+tinting/shading, flipping and superimposition of arbitrary number of
+images over each other. In addition it allows for linear gradients
+drawing, and antialiased/smoothed <A href="asimagexml.html#text">text</A> drawing using both  FreeType
+library and X Window fonts.
+
+Primary goals of this library are to achieve exceptional quality of
+images and <A href="asimagexml.html#text">text</A>, making code fast and small at the same time.
+Additional steps are taken to compensate for <A href="blender.html#screen_scanlines()">screen</A> colordepth
+limitation, and different error diffusion algorithms are used to
+provide for smooth images even in low colordepth modes.
+
+</PRE></LI><LI><p class="refsect_header"><B>HISTORY</B></p><PRE><A href="afterimage.html#libAfterImage">libAfterImage</A> has been implemented as an attempt to address several
+issues. First one, and most important is that X Window System
+completely lacks any tools for image manipulation, except for very
+rudimentary operations. With Introduction of Render extentions in
+XFree86 4.0 that situation is changing, but still is far from
+perfect. There need is therefore to implement client side image
+manipulation. That inturn creates a problem of image data transfer
+between Server and client.
+
+To avoid that full-time image storage on the client side is needed.
+Which is memory extensive. So there appears to be a need for some
+in-memory compression.
+
+On the other side there is an image quality issue. Its easy to write
+a scaling function by simply dropping out or duplicating pixels,
+but quality is awfull. What is needed is very fast
+averaging/interpolation code. That brings us to the issue of 8 bits
+per channel. Add two pixels together and you <A href="asimage.html#get_asimage_chanmask()">get</A> overflow. So all the
+math has to be performed in different <A href="blender.html#colorspace">colorspace</A> and then converted
+back. On the other side, such a conversion may discard valuable bits,
+so some compensation method has to be implemented.
+
+On the <A href="asimagexml.html#text">text</A> drawing side of things, there are numerous problems just
+as well. Native X fonts look ugly as soon as you try to show any
+decently sized <A href="asimagexml.html#text">text</A>. That is supposed to be solved with said Render
+extensions to XFree86, but as experiense has shown, things aren't as
+easy as it looks, besides one wants his app to run well under any X
+Server. FreeType library provides a solution, but not always
+available. Another problem is that <A href="asimagexml.html#if">if</A> you keep all your images on the
+client side, you want to <A href="asfont.html#draw_text()">draw</A> <A href="asimagexml.html#text">text</A> on client side as well.
+
+The solution is to provide transparent interface that could use both
+X fonts and FreeType, cache glyphs on the client side and possibly
+perform smoothing of ugly X fonts.
+
+There is no library solving all this problems in one fell swoop,
+except for monstrous ones, like ImLib.
+
+Hence <A href="afterimage.html#libAfterImage">libAfterImage</A> has come to life.
+
+</PRE></LI><LI><p class="refsect_header"><B>DESCRIPTION</B></p><PRE>libAfterStep provides sevarl facilities.
+
+1. X Visual abstruction layer via <A href="asvisual.html#ASVisual">ASVisual</A>. This layer handles <A href="asimagexml.html#color">color</A>
+management, transfer of data to and from X Server, and other <A href="blender.html#screen_scanlines()">screen</A>
+related stuff.
+
+2. Scanline handling facility via ASScanline. ASScanline is the most
+widely used structure since image handling is implemented on
+per-scanline basis.
+
+3. Image storage, trasformation and rendering via <A href="asimage.html#ASImage">ASImage</A>. <A href="asimage.html#ASImage">ASImage</A>
+provides for generic container used for any image or <A href="asimagexml.html#text">text</A>
+manipulation. It incorporates such a robust facilities as in-memory
+RLE compression, separate channel storage of 4 channels ( Alpha, Red,
+Green, and Blue ) with 8 bit per channel.
+
+4. Simplified font handling facility via <A href="asfont.html#ASFont">ASFont</A> and ASFointManager.
+All the font handling is done using <A href="asfont.html#ASFont">ASFont</A> structure, no matter what
+type of font is used. Any font supported by X11 and FreeType can be
+used.
+
+5. Transparent image file reading for many different formats. Included
+built-in XPM reading code and XCF ( GIMP's native format ).
+Overall supported:
+via external libraries :
+XPM, JPEG, PNG, TIFF, GIF
+via built in code :
+XPM, XCF, PNM, PPM, BMP, ICO, CUR
+Note that XPM can be supported both via built-in code or via libXpm,
+depending on compilation configuration.
+Actuall image file format is autodetected from the file contents -
+file name extention is not used and can be anything at all.
+
+6. Image <A href="export.html#export">export</A> into many popular file formats. Currently implemented :
+XPM, JPEG, PNG, GIF. Work is underway to implement support for TIFF,
+XCF, BMP, ICO.
+
+7. Image quantization to arbitrary size <A href="ascmap.html#colormap_asimage()">colormap</A>.
+
+8. <A href="afterimage.html#libAfterImage">libAfterImage</A> could be used without X window system, which is
+coninient for such thing as web development. XML Image manipulation
+tool, that could be used in such activity is included (see <A href="asimagexml.html#ascompose">ascompose</A>.c)
+
+9. Image reference counting
+
+</PRE></LI><LI><p class="refsect_header"><B>USES</B></p><PRE>libAfterBase - AfterStep basic functionality library. That Includes
+Hash tables, file search methods, message output, generic types.
+However effort has been made to allow for standalone configuration as
+well. If libAfterBase is not found at compilation time - <A href="afterimage.html#libAfterImage">libAfterImage</A>
+will use extract from libAfterBase included with <A href="afterimage.html#libAfterImage">libAfterImage</A>.
+
+</PRE></LI><LI><p class="refsect_header"><B>SEE ALSO</B></p><PRE>Examples
+API Reference
+
+</PRE></LI><LI><p class="refsect_header"><B>TODO</B></p><PRE>Implement support for Targa and PCX image format and maybe some other
+formats as well.
+
+Implement complete support for I18N internationalization.
+
+Implement <A href="asimagexml.html#color">color</A>&lt;-&gt;pixel conversion for all colordepths.
+
+</PRE></LI><LI><p class="refsect_header"><B>AUTHOR</B></p><PRE>Sasha Vasko &lt;sasha at aftercode dot net&gt;
+</PRE></LI></UL>
+<A NAME="libAfterImage/Examples"><UL><p class="sect_header"><B>libAfterImage/Examples</B></p></A><LI><p class="refsect_header"><B>EXAMPLE</B></p><PRE><A href="asview.html#ASView">ASView</A>  - image loading from the file and displaying in window.
+<A href="asscale.html#ASScale">ASScale</A> - image loading from file and scaling to arbitrary size.
+<A href="astile.html#ASTile">ASTile</A>  - image loading from file, tiling and tinting to arbitrary
+          size and <A href="asimagexml.html#color">color</A>.
+<A href="asmerge.html#ASMerge">ASMerge</A> - imgae loading and merging with another image.
+<A href="asgrad.html#ASGrad">ASGrad</A>  - mutlipoint <A href="asimagexml.html#gradient">gradient</A> drawing.
+<A href="asflip.html#ASFlip">ASFlip</A>  - image loading from file and rotation.
+<A href="astext.html#ASText">ASText</A>  - trexturized semitransparent antialised <A href="asimagexml.html#text">text</A> drawing.
+
+</PRE></LI><LI><p class="refsect_header"><B>SEE ALSO</B></p><PRE>API Reference
+</PRE></LI></UL>
+<A NAME="libAfterImage/API Reference"><UL><p class="sect_header"><B>libAfterImage/API Reference</B></p></A><LI><p class="refsect_header"><B>CHILDREN</B></p><PRE>Headers :
+         <A href="ascmap.html#ascmap">ascmap</A>.h <A href="asfont.html#asfont">asfont</A>.h <A href="asimage.html#asimage">asimage</A>.h <A href="asvisual.html#asvisual">asvisual</A>.h <A href="blender.html#blender">blender</A>.h <A href="export.html#export">export</A>.h
+         <A href="import.html#import">import</A>.h <A href="transform.html#transform">transform</A>.h <A href="ximage.html#ximage">ximage</A>.h
+Structures :
+         <A href="asvisual.html#ColorPair">ColorPair</A>
+         ASScanline
+         <A href="asvisual.html#ASVisual">ASVisual</A>
+         <A href="asimage.html#ASImage">ASImage</A>
+         <A href="asimage.html#ASImageManager">ASImageManager</A>
+         <A href="imencdec.html#ASImageBevel">ASImageBevel</A>
+         <A href="imencdec.html#ASImageDecoder">ASImageDecoder</A>
+         <A href="imencdec.html#ASImageOutput">ASImageOutput</A>
+         <A href="asimage.html#ASImageLayer">ASImageLayer</A>
+         <A href="asimage.html#ASGradient">ASGradient</A>
+         <A href="asfont.html#ASFontManager">ASFontManager</A>
+         <A href="asfont.html#ASFont">ASFont</A>
+         <A href="asfont.html#ASGlyph">ASGlyph</A>
+         <A href="asfont.html#ASGlyphRange">ASGlyphRange</A>
+         <A href="ascmap.html#ASColormap">ASColormap</A>
+         <A href="export.html#ASImageExportParams">ASImageExportParams</A>
+         <A href="asimage.html#ASVectorPalette">ASVectorPalette</A>
+
+Functions :
+  ASScanline handling:
+        prepare_scanline(), free_scanline()
+
+  <A href="asvisual.html#ASVisual">ASVisual</A> initialization :
+        query_screen_visual(), setup_truecolor_visual(),
+        setup_pseudo_visual(), setup_as_colormap(),
+         create_asvisual(), create_asvisual_for_id(),
+        destroy_asvisual()
+
+  <A href="asvisual.html#ASVisual">ASVisual</A> encoding/decoding :
+        visual2visual_prop(), visual_prop2visual()
+
+  <A href="asvisual.html#ASVisual">ASVisual</A> convenience functions :
+        create_visual_window(), create_visual_pixmap(),
+        create_visual_ximage(), create_visual_gc()
+
+  Colorspace conversion :
+         rgb2value(), rgb2saturation(), rgb2hue(), rgb2luminance(),
+         rgb2hsv(), rgb2hls(), hsv2rgb(), hls2rgb(),
+         degrees2hue16(), hue162degrees(), normalize_degrees_val()
+
+  Image quantization :
+         colormap_asimage(), destroy_colormap()
+
+  merge_scanline methods :
+         alphablend_scanlines(), allanon_scanlines(),
+         tint_scanlines(), add_scanlines(), sub_scanlines(),
+         diff_scanlines(), darken_scanlines(), lighten_scanlines(),
+         screen_scanlines(), overlay_scanlines(), hue_scanlines(),
+         saturate_scanlines(), value_scanlines(),
+         colorize_scanlines(), dissipate_scanlines().
+
+  <A href="asimage.html#ASImage">ASImage</A> handling :
+         asimage_init(), asimage_start(), create_asimage(),
+         clone_asimage(), destroy_asimage()
+
+  <A href="asimage.html#ASImage">ASImage</A> channel data manipulations :
+         get_asimage_chanmask(), move_asimage_channel(),
+         copy_asimage_channel(), copy_asimage_lines()
+
+  ImageManager Reference counting and managing :
+         create_image_manager(), destroy_image_manager(),
+         store_asimage(), fetch_asimage(), dup_asimage(),
+         release_asimage(), release_asimage_by_name()
+
+  Layers helper functions :
+         init_image_layers(), create_image_layers(),
+         destroy_image_layers()
+
+  Encoding :
+         asimage_add_line(),    asimage_add_line_mono(),
+         asimage_print_line()
+
+  Decoding :
+         start_image_decoding(), stop_image_decoding(),
+         asimage_decode_line (), set_decoder_shift(),
+         set_decoder_bevel_geom(), set_decoder_back_color()
+
+  <A href="asimage.html#ASImage">ASImage</A> from scientific data :
+         set_asimage_vector(), colorize_asimage_vector(),
+         create_asimage_from_vector()
+
+  Output :
+         start_image_output(), set_image_output_back_color(),
+         toggle_image_output_direction(), stop_image_output()
+
+  X11 conversions :
+         ximage2asimage(), pixmap2asimage(), asimage2ximage(),
+         asimage2mask_ximage(), asimage2pixmap(), asimage2mask()
+
+  Transformations :
+         scale_asimage(), tile_asimage(), merge_layers(), 
+            make_gradient(),
+         flip_asimage(), mirror_asimage(), pad_asimage(),
+         blur_asimage_gauss(), fill_asimage(), adjust_asimage_hsv()
+
+  Import :
+         file2ASImage(), file2pixmap()
+  Export :
+        ASImage2file()
+
+  Text Drawing :
+         create_font_manager(), destroy_font_manager(),
+         open_freetype_font(), open_X11_font(), get_asfont(),
+         release_font(), print_asfont(), print_asglyph(),
+         draw_text(), draw_fancy_text()
+</PRE></LI></UL>
+<p><A href="preface.html">Preface</A>&nbsp;&nbsp;<A href="visualselect.html">Introduction</A>&nbsp;&nbsp;<A href="index.html">Topic index</A>&nbsp;&nbsp;<A href="Glossary.html">Glossary</A>&nbsp;&nbsp;<A href="#page_top">Back to Top</A>
+<hr>
+<p><FONT face="Verdana, Arial, Helvetica, sans-serif" size="-2">AfterStep version 2.2.11</a></FONT>
+</body>
+</html>

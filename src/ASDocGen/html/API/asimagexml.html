@@ -1,0 +1,702 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head><meta http-equiv="content-type" content="text/html; charset=ISO-8859-1">
+<title>AFTERImage XML tags</title>
+<style type="text/css">
+	<!--
+
+	body {
+        	margin-top: 5px;
+		background-repeat: repeat;
+	}
+
+	.copy {
+		margin-top: 10px;
+        	margin-left: 4%;
+        	margin-right: 4%;
+	}
+
+	.copy a:link, .copy a:visited {
+        	color:#0FF;
+        	text-decoration:none
+	}
+
+	.copy a:active, .copy a:hover {
+        	color:#FC3;
+        	text-decoration:underline
+	}
+
+	.copy2 {
+		margin-top: 10px;
+        	margin-left: 0;
+        	margin-right: 0;
+	}
+
+	.copy2 a:link, .copy a:visited {
+        	color:#0FF;
+        	text-decoration:none
+	}
+
+	.copy2 a:active, .copy a:hover {
+        	color:#FC3;
+        	text-decoration:underline
+	}
+
+	p.codeBlock {
+		background: #444444;
+		padding: 1em;
+		margin-left: 4em;
+		font-family:Tahoma, Arial, Verdana, Helvetica;
+		font-size:14px;
+	}
+	.container {
+		padding: -1em;
+		margin-left: 0em;
+		margin-right: 1em;
+		width: 100%;
+		background: #ccc;
+		border: 1px solid #000;
+		font-size:13px;
+	}
+	p.dense {
+		text-align: justify;
+		margin-top: 0em;
+		padding: 0em;
+		line-height: 110%;
+	}			       
+	p.sect_header
+	{
+    		background-color: #dddddd;
+    		color: #000000;
+    		text-align: right;
+    		font-size: 11pt;
+	}
+	p.refsect_header
+	{
+    		text-align: left;
+    		font-size: 14px;
+		line-height: 90%;
+	}
+	dl.dense {
+		padding: 0;
+		margin: 0;
+		font-size:14px;
+	}
+	ul.dense {
+	}
+	li.dense {
+		line-height: 110%;
+	}
+	dt.dense {
+		line-height: 110%;
+		text-align: bottom;
+	}
+	dd.dense {
+		font-size:14px;
+	}
+	-->
+</style>
+
+</head>
+<body>
+<A name="page_top"></A>
+<A href="../preface.html">Preface</A>&nbsp;&nbsp;<A href="../visualselect.html">Introduction</A>&nbsp;&nbsp;<A href="../index.html">Main index</A>&nbsp;&nbsp;<A href="index.html">API Topic index</A>&nbsp;&nbsp;<A href="Glossary.html">API Glossary</A><p>
+<h1>AFTERImage XML tags</h1><font size=4>XML schema to be used for scripting image manipulation by AfterStep and ascompose</font><hr>
+
+<A NAME="libAfterImage/asimagexml"><UL><p class="sect_header"><B>libAfterImage/asimagexml</B></p></A><LI><p class="refsect_header"><B>NAME</B></p>
+<A NAME="ascompose"></A><B>ascompose</B><P class="dense">is a tool to compose image(s) and display/<A href="asimagexml.html#save">save</A> it based on
+supplied XML input file.
+
+</P></LI><LI><p class="refsect_header"><B>DESCRIPTION</B></p><PRE><A href="asimagexml.html#ascompose">ascompose</A> reads supplied XML data, and manipulates image accordingly.
+It could <A href="transform.html#transform">transform</A> images from files of any supported file format,
+<A href="asfont.html#draw_text()">draw</A> gradients, render antialiased texturized <A href="asimagexml.html#text">text</A>, perform
+superimposition of arbitrary number of images, and <A href="asimagexml.html#save">save</A> images into
+files of any of supported output file formats.
+
+At any point, the result of any operation could be assigned a name,
+and later on referenced under this name.
+
+At any point during the script processing, result of any operation
+could be saved into a file of any supported file types.
+
+Internal image format is 32bit ARGB with 8bit per channel.
+
+Last image referenced, will be displayed in X window, unless -n option
+is specified. If -r option is specified, then this image will be
+displayed in root window of X display, effectively setting a <A href="asimagexml.html#background">background</A>
+for a desktop. If -o option is specified, this image will also be
+saved into the file or requested type.
+
+</PRE></LI><LI><p class="refsect_header"><B>TAGS</B></p><PRE>
+Here is the <A href="blender.html#list_scanline_merging()">list</A> and description of possible XML tags to use in the
+script :
+    <A href="asimagexml.html#img">img</A>       - load image from the file.
+    <A href="asimagexml.html#recall">recall</A>    - <A href="asimagexml.html#recall">recall</A> previously loaded/generated image by its name.
+    <A href="asimagexml.html#text">text</A>      - render <A href="asimagexml.html#text">text</A> string into new image.
+    <A href="asimagexml.html#save">save</A>      - <A href="asimagexml.html#save">save</A> an image into the file.
+    <A href="asimagexml.html#bevel">bevel</A>     - <A href="asfont.html#draw_text()">draw</A> <A href="asimagexml.html#solid">solid</A> <A href="asimagexml.html#bevel">bevel</A> frame around the image.
+    <A href="asimagexml.html#gradient">gradient</A>  - render multipoint <A href="asimagexml.html#gradient">gradient</A>.
+    <A href="asimagexml.html#mirror">mirror</A>    - <A href="asvisual.html#create_asvisual_for_id()">create</A> <A href="asimagexml.html#mirror">mirror</A> <A href="asimage.html#copy_asimage_channel()">copy</A> of an image.
+    <A href="asimagexml.html#blur">blur</A>      - perform gaussian <A href="asimagexml.html#blur">blur</A> on an image.
+    <A href="asimagexml.html#rotate">rotate</A>    - <A href="asimagexml.html#rotate">rotate</A>/<A href="asimage.html#flip_gradient()">flip</A> image in 90 degree increments.
+    <A href="asimagexml.html#scale">scale</A>     - <A href="asimagexml.html#scale">scale</A> an image to arbitrary size.
+    <A href="asimagexml.html#slice">slice</A>     - enlarge image to arbitrary size leaving corners unchanged.
+    <A href="asimagexml.html#crop">crop</A>      - <A href="asimagexml.html#crop">crop</A> an image to arbitrary size.
+    <A href="asimagexml.html#tile">tile</A>      - <A href="asimagexml.html#tile">tile</A> an image to arbitrary size.
+    <A href="asimagexml.html#hsv">hsv</A>       - <A href="transform.html#adjust_asimage_hsv()">adjust</A> Hue, Saturation and Value of an image.
+    <A href="asimagexml.html#pad">pad</A>       - <A href="asimagexml.html#pad">pad</A> image with <A href="asimagexml.html#solid">solid</A> <A href="asimagexml.html#color">color</A> from either or all sides.
+    <A href="asimagexml.html#solid">solid</A>     - generate new image of requested size, filled with <A href="asimagexml.html#solid">solid</A>
+             <A href="asimagexml.html#color">color</A>.
+    <A href="asimagexml.html#composite">composite</A> - superimpose arbitrary number of images using one of 15
+             available methods.
+ <A href="asimagexml.html#if">if</A>        - conditional processing based on <A href="blender.html#value_scanlines()">value</A> of the variables
+ <A href="asimagexml.html#set">set</A>       - sets <A href="blender.html#value_scanlines()">value</A> of the variable
+ <A href="asimagexml.html#printf">printf</A>    - formated printing of the <A href="blender.html#value_scanlines()">value</A> of the variable
+
+Each tag generates new image as the result of the transformation -
+existing images are never modified and could be reused as many times
+as needed. See below for description of each tag.
+
+Whenever numerical values are involved, the basic math ops (add,
+subtract, multiply, divide), unary minus, and parentheses are
+supported.
+
+Operator precedence is NOT supported.  Percentages are allowed, and
+apply to either width or height of the appropriate image (usually
+the refid image).
+
+Also, variables of the form $image.width and $image.height are
+supported.  $image.width is the width of the image with refid &quot;image&quot;,
+and $image.height is the height of the same image.  The special
+$xroot.width and $xroot.height values are defined by the the X root
+window, <A href="asimagexml.html#if">if</A> there is one.  This allows images to be scaled to the
+desktop size: &lt;<A href="asimagexml.html#scale">scale</A> width=&quot;$xroot.width&quot; height=&quot;$xroot.height&quot;&gt;.
+
+Each tag is only allowed to return ONE image.
+
+
+</PRE></LI>
+<A NAME="libAfterImage/asimagexml/text"><UL><p class="sect_header"><B>libAfterImage/asimagexml/text</B></p></A><LI><p class="refsect_header"><B>NAME</B></p>
+<A NAME="text"></A><B>text</B><P class="dense">- render <A href="asimagexml.html#text">text</A> string into new image, using specific font, size
+       and texture.
+</P></LI><LI><p class="refsect_header"><B>SYNOPSIS</B></p><PRE>&lt;<A href="asimagexml.html#text">text</A> id=&quot;new_id&quot; font=&quot;font&quot; point=&quot;size&quot; fgcolor=&quot;<A href="asimagexml.html#color">color</A>&quot;
+      bgcolor=&quot;<A href="asimagexml.html#color">color</A>&quot; fgimage=&quot;image_id&quot; bgimage=&quot;image_id&quot;
+      spacing=&quot;points&quot; type=&quot;3dtype&quot;&gt;My Text Here&lt;/<A href="asimagexml.html#text">text</A>&gt;
+</PRE></LI><LI><p class="refsect_header"><B>ATTRIBUTES</B></p><DL class="dense"><DT class="dense"><B>id</B></DT><DD class="dense">Optional.  Image will be given this name for future reference.
+</DD><DT class="dense"><B>font</B></DT><DD class="dense">Optional.  Default is &quot;fixed&quot;.  Font to use for <A href="asimagexml.html#text">text</A>.
+</DD><DT class="dense"><B>point</B></DT><DD class="dense">Optional.  Default is 12.  Size of <A href="asimagexml.html#text">text</A> in points.
+</DD><DT class="dense"><B>fgcolor</B></DT><DD class="dense">Optional.  No default.  The <A href="asimagexml.html#text">text</A> will be drawn in this <A href="asimagexml.html#color">color</A>.
+</DD><DT class="dense"><B>bgcolor</B></DT><DD class="dense">Optional.  No default.  The area behind the <A href="asimagexml.html#text">text</A> will be drawn
+         in this <A href="asimagexml.html#color">color</A>.
+</DD><DT class="dense"><B>fgimage</B></DT><DD class="dense">Optional.  No default.  The <A href="asimagexml.html#text">text</A> will be textured by this image.
+</DD><DT class="dense"><B>bgimage</B></DT><DD class="dense">Optional.  No default.  The area behind the <A href="asimagexml.html#text">text</A> will be filled
+         with this image.
+</DD><DT class="dense"><B>spacing</B></DT><DD class="dense">Optional.  Default 0.  Extra pixels to place between each glyph.
+</DD><DT class="dense"><B>type</B></DT><DD class="dense">Optional.  Default 0.  Valid values are from 0 to 7 and each 
+            represeend different 3d type.
+</DD></DL></LI><LI><p class="refsect_header"><B>NOTES</B></p><PRE>&lt;<A href="asimagexml.html#text">text</A>&gt; without bgcolor, fgcolor, fgimage, or bgimage will NOT
+produce visible output by itself.  See EXAMPLES below.
+</PRE></LI></UL>
+<A NAME="libAfterImage/asimagexml/composite"><UL><p class="sect_header"><B>libAfterImage/asimagexml/composite</B></p></A><LI><p class="refsect_header"><B>NAME</B></p>
+<A NAME="composite"></A><B>composite</B><P class="dense">- superimpose arbitrary number of images on top of each
+other.
+</P></LI><LI><p class="refsect_header"><B>SYNOPSIS</B></p><PRE>&lt;<A href="asimagexml.html#composite">composite</A> id=&quot;new_id&quot; op=&quot;op_desc&quot;
+           keep-transparency=&quot;0|1&quot; <A href="transform.html#merge_layers()">merge</A>=&quot;0|1&quot;&gt;
+</PRE></LI><LI><p class="refsect_header"><B>ATTRIBUTES</B></p><DL class="dense"><DT class="dense"><B>id</B></DT><DD class="dense">Optional. Image will be given this name for future reference.
+</DD><DT class="dense"><B>op</B></DT><DD class="dense">Optional. Default is &quot;<A href="blender.html#alphablend_scanlines()">alphablend</A>&quot;. The compositing operation.
+         Valid values are the standard AS blending ops: <A href="blender.html#add_scanlines()">add</A>, <A href="blender.html#alphablend_scanlines()">alphablend</A>,
+         <A href="blender.html#allanon_scanlines()">allanon</A>, <A href="blender.html#colorize_scanlines()">colorize</A>, <A href="blender.html#darken_scanlines()">darken</A>, <A href="blender.html#diff_scanlines()">diff</A>, <A href="blender.html#dissipate_scanlines()-">dissipate</A>, <A href="blender.html#hue_scanlines()">hue</A>, <A href="blender.html#lighten_scanlines()">lighten</A>,
+         <A href="blender.html#overlay_scanlines()">overlay</A>, <A href="blender.html#saturate_scanlines()">saturate</A>, <A href="blender.html#screen_scanlines()">screen</A>, <A href="blender.html#sub_scanlines()">sub</A>, <A href="blender.html#tint_scanlines()">tint</A>, <A href="blender.html#value_scanlines()">value</A>.
+</DD><DT class="dense"><B>merge</B></DT><DD class="dense">Optional. Default is &quot;expand&quot;. Valid values are &quot;clip&quot; and
+         &quot;expand&quot;. Determines whether final image will be expanded to
+         the maximum size of the layers, or clipped to the bottom
+         layer.
+</DD><DT class="dense"><B>keep-transparency</B></DT><DD class="dense">         Optional. Default is &quot;0&quot;. Valid values are &quot;0&quot; and &quot;1&quot;. If
+         <A href="asimagexml.html#set">set</A> to &quot;1&quot;, the transparency of the bottom layer will be
+         kept for the final image.
+</DD></DL></LI><LI><p class="refsect_header"><B>NOTES</B></p><PRE>All images surrounded by this tag will be composited with the given op.
+
+</PRE></LI><LI><p class="refsect_header"><B>ATTRIBUTES</B></p><PRE> All tags surrounded by this tag may have some of the common attributes
+ in addition to their normal ones.  Under no circumstances is there a 
+ conflict with the normal child attributes:
+
+</PRE><DL class="dense"><DT class="dense"><B>crefid</B></DT><DD class="dense">Optional. An image ID defined with the &quot;id&quot; parameter for
+         any previously created image. If <A href="asimagexml.html#set">set</A>, percentages in &quot;x&quot;
+         and &quot;y&quot; will be derived from the width and height of the
+         crefid image.
+</DD><DT class="dense"><B>x</B></DT><DD class="dense">Optional. Default is 0. Pixel coordinate of left edge.
+</DD><DT class="dense"><B>y</B></DT><DD class="dense">Optional. Default is 0. Pixel coordinate of top edge.
+</DD><DT class="dense"><B>align</B></DT><DD class="dense">Optional. Alternative to x - allowed values are right, center
+         and left.
+</DD><DT class="dense"><B>valign</B></DT><DD class="dense">Optional. Alternative to y - allowed values are top, middle
+         and bottom.
+</DD><DT class="dense"><B>clip_x</B></DT><DD class="dense">Optional. Default is 0. X Offset on infinite surface tiled
+         with this image, from which to cut portion of an image to be
+         used in composition.
+</DD><DT class="dense"><B>clip_y</B></DT><DD class="dense">Optional. Default is 0. Y Offset on infinite surface tiled
+         with this image, from which to cut portion of an image to be
+         used in composition.
+</DD><DT class="dense"><B>clip_width</B></DT><DD class="dense">         Optional. Default is image width. Tile image to this width
+         prior to superimposition.
+</DD><DT class="dense"><B>clip_height</B></DT><DD class="dense">         Optional. Default is image height. Tile image to this height
+         prior to superimposition.
+</DD><DT class="dense"><B>tile</B></DT><DD class="dense">Optional. Default is 0. If <A href="asimagexml.html#set">set</A> will cause image to be tiled
+         across entire composition, unless overridden by clip_width or
+         clip_height.
+</DD><DT class="dense"><B>tint</B></DT><DD class="dense">Optional. Additionally <A href="blender.html#tint_scanlines()">tint</A> an image to specified <A href="asimagexml.html#color">color</A>.
+         Tinting can both <A href="blender.html#lighten_scanlines()">lighten</A> and <A href="blender.html#darken_scanlines()">darken</A> an image. Tinting <A href="asimagexml.html#color">color</A>
+         0 or #7f7f7f7f yields no tinting. Tinting can be performed
+         on any channel, including alpha channel.
+</DD></DL></LI><LI><p class="refsect_header"><B>SEE ALSO</B></p><PRE><A href="afterimage.html#libAfterImage">libAfterImage</A>
+</PRE></LI></UL>
+<A NAME="libAfterImage/asimagexml/img"><UL><p class="sect_header"><B>libAfterImage/asimagexml/img</B></p></A><LI><p class="refsect_header"><B>NAME</B></p>
+<A NAME="img"></A><B>img</B><P class="dense">- load image from the file.
+</P></LI><LI><p class="refsect_header"><B>SYNOPSIS</B></p><PRE>&lt;<A href="asimagexml.html#img">img</A> id=&quot;new_img_id&quot; src=&quot;filename&quot;/&gt;
+</PRE></LI><LI><p class="refsect_header"><B>ATTRIBUTES</B></p><DL class="dense"><DT class="dense"><B>id</B></DT><DD class="dense">Optional.  Image will be given this name for future reference.
+</DD><DT class="dense"><B>src</B></DT><DD class="dense">Required.  The filename (NOT URL) of the image file to load.
+</DD></DL></LI><LI><p class="refsect_header"><B>NOTES</B></p><PRE>The special image src &quot;xroot:&quot; will <A href="import.html#import">import</A> the <A href="asimagexml.html#background">background</A> image
+of the root X window, <A href="asimagexml.html#if">if</A> any.  No attempt will be made to offset this
+image to fit the location of the resulting window, <A href="asimagexml.html#if">if</A> one is displayed.
+</PRE></LI></UL>
+<A NAME="libAfterImage/asimagexml/recall"><UL><p class="sect_header"><B>libAfterImage/asimagexml/recall</B></p></A><LI><p class="refsect_header"><B>NAME</B></p>
+<A NAME="recall"></A><B>recall</B><P class="dense">- <A href="asimagexml.html#recall">recall</A> previously generated and named image by its id.
+</P></LI><LI><p class="refsect_header"><B>SYNOPSIS</B></p><PRE>&lt;<A href="asimagexml.html#recall">recall</A> id=&quot;new_id&quot; srcid=&quot;image_id&quot; default_src=&quot;filename&quot;/&gt;
+</PRE></LI><LI><p class="refsect_header"><B>ATTRIBUTES</B></p><DL class="dense"><DT class="dense"><B>id</B></DT><DD class="dense">Optional.  Image will be given this name for future reference.
+</DD><DT class="dense"><B>srcid</B></DT><DD class="dense">Required.  An image ID defined with the &quot;id&quot; parameter for
+         any previously created image.
+</DD></DL></LI></UL>
+<A NAME="libAfterImage/asimagexml/release"><UL><p class="sect_header"><B>libAfterImage/asimagexml/release</B></p></A><LI><p class="refsect_header"><B>NAME</B></p>
+<A NAME="release"></A><B>release</B><P class="dense">- <A href="asimagexml.html#release">release</A> (destroy <A href="asimagexml.html#if">if</A> possible) previously generated and named image by its id.
+</P></LI><LI><p class="refsect_header"><B>SYNOPSIS</B></p><PRE>&lt;<A href="asimagexml.html#release">release</A> srcid=&quot;image_id&quot;/&gt;
+</PRE></LI><LI><p class="refsect_header"><B>ATTRIBUTES</B></p><DL class="dense"><DT class="dense"><B>srcid</B></DT><DD class="dense">Required.  An image ID defined with the &quot;id&quot; parameter for
+         any previously created image.
+</DD></DL></LI></UL>
+<A NAME="libAfterImage/asimagexml/color"><UL><p class="sect_header"><B>libAfterImage/asimagexml/color</B></p></A><LI><p class="refsect_header"><B>NAME</B></p>
+<A NAME="color"></A><B>color</B><P class="dense">- defines symbolic name for a <A href="asimagexml.html#color">color</A> and <A href="asimagexml.html#set">set</A> of variables.
+</P></LI><LI><p class="refsect_header"><B>SYNOPSIS</B></p><PRE>&lt;<A href="asimagexml.html#color">color</A> name=&quot;sym_name&quot; domain=&quot;var_domain&quot; argb=&quot;colorvalue&quot;/&gt;
+</PRE></LI><LI><p class="refsect_header"><B>ATTRIBUTES</B></p><DL class="dense"><DT class="dense"><B>name</B></DT><DD class="dense">Symbolic name for the <A href="asimagexml.html#color">color</A> <A href="blender.html#value_scanlines()">value</A>, to be used to refer to that <A href="asimagexml.html#color">color</A>.
+</DD><DT class="dense"><B>argb</B></DT><DD class="dense">8 characters hex definition of the <A href="asimagexml.html#color">color</A> or other symbolic <A href="asimagexml.html#color">color</A> name.
+</DD><DT class="dense"><B>domain</B></DT><DD class="dense">string to be used to prepend names of defined variables.
+</DD></DL></LI><LI><p class="refsect_header"><B>NOTES</B></p><PRE>In addition to defining symbolic name for the <A href="asimagexml.html#color">color</A> this tag will define
+7 other variables :     domain.sym_name.red, domain.sym_name.green, 
+                        domain.sym_name.blue, domain.sym_name.alpha, 
+                        domain.sym_name.<A href="blender.html#hue_scanlines()">hue</A>, domain.sym_name.saturation,
+                        domain.sym_name.<A href="blender.html#value_scanlines()">value</A>
+</PRE></LI>
+<A NAME="libAfterImage/asimagexml/color2alpha"><UL><p class="sect_header"><B>libAfterImage/asimagexml/color2alpha</B></p></A><LI><p class="refsect_header"><B>NAME</B></p>
+<A NAME="color2alpha"></A><B>color2alpha</B><P class="dense">- <A href="asimagexml.html#set">set</A> alpha channel based on <A href="asimagexml.html#color">color</A> closeness to specified <A href="asimagexml.html#color">color</A>
+</P></LI><LI><p class="refsect_header"><B>SYNOPSIS</B></p><PRE>&lt;<A href="asimagexml.html#color2alpha">color2alpha</A> id=&quot;new_id&quot; ref_id=&quot;other_imag&quot; width=&quot;pixels&quot; height=&quot;pixels&quot;
+       clip_x=&quot;clip_x&quot; clip_y=&quot;clip_y&quot;
+       <A href="asimagexml.html#color">color</A>=&quot;<A href="asimagexml.html#color">color</A>&quot;&gt;
+</PRE></LI><LI><p class="refsect_header"><B>ATTRIBUTES</B></p><DL class="dense"><DT class="dense"><B>id</B></DT><DD class="dense">Optional. Image will be given this name for future reference.
+</DD><DT class="dense"><B>refid</B></DT><DD class="dense">Optional.  An image ID defined with the &quot;id&quot; parameter for
+         any previously created image.  If <A href="asimagexml.html#set">set</A>, percentages in &quot;width&quot;
+         and &quot;height&quot; will be derived from the width and height of the
+         refid image.
+</DD><DT class="dense"><B>width</B></DT><DD class="dense">Required.  The image will be scaled to this width.
+</DD><DT class="dense"><B>height</B></DT><DD class="dense">Required.  The image will be scaled to this height.
+</DD><DT class="dense"><B>clip_x</B></DT><DD class="dense">Optional. Offset into original image.
+</DD><DT class="dense"><B>clip_y</B></DT><DD class="dense">Optional. Offset into original image.
+</DD><DT class="dense"><B>color</B></DT><DD class="dense">Required. Color to match against.
+</DD></DL></LI><LI><p class="refsect_header"><B>NOTES</B></p><PRE>This tag applies to the first image contained within the tag.  Any
+further images will be discarded.
+If you want to keep image proportions while resizing-use &quot;proportional&quot;
+instead of specific size for particular dimention.
+</PRE></LI></UL></UL>
+<A NAME="libAfterImage/asimagexml/printf"><UL><p class="sect_header"><B>libAfterImage/asimagexml/printf</B></p></A><LI><p class="refsect_header"><B>NAME</B></p>
+<A NAME="printf"></A><B>printf</B><P class="dense">- prints variable <A href="blender.html#value_scanlines()">value</A> to standard output.
+</P></LI><LI><p class="refsect_header"><B>SYNOPSIS</B></p><PRE>&lt;<A href="asimagexml.html#printf">printf</A> format=&quot;format_string&quot; var=&quot;variable_name&quot; val=&quot;expression&quot;/&gt;
+</PRE></LI><LI><p class="refsect_header"><B>ATTRIBUTES</B></p><DL class="dense"><DT class="dense"><B>format_string</B></DT><DD class="dense">Standard C format string with exactly 1 placeholder.
+</DD><DT class="dense"><B>var</B></DT><DD class="dense">Name of the variable, which <A href="blender.html#value_scanlines()">value</A> will be printed.
+</DD><DT class="dense"><B>val</B></DT><DD class="dense">math expression to be printed.
+</DD></DL></LI><LI><p class="refsect_header"><B>NOTES</B></p></LI></UL>
+<A NAME="libAfterImage/asimagexml/set"><UL><p class="sect_header"><B>libAfterImage/asimagexml/set</B></p></A><LI><p class="refsect_header"><B>NAME</B></p>
+<A NAME="set"></A><B>set</B><P class="dense">- declares variable, assigning it a numeric <A href="blender.html#value_scanlines()">value</A> of expression.
+</P></LI><LI><p class="refsect_header"><B>SYNOPSIS</B></p><PRE>&lt;<A href="asimagexml.html#set">set</A> var=&quot;variable_name&quot; domain=&quot;var_domain&quot; val=&quot;expression&quot;/&gt;
+</PRE></LI><LI><p class="refsect_header"><B>ATTRIBUTES</B></p><DL class="dense"><DT class="dense"><B>var</B></DT><DD class="dense">Name of the variable, which <A href="blender.html#value_scanlines()">value</A> will be <A href="asimagexml.html#set">set</A>.
+</DD><DT class="dense"><B>val</B></DT><DD class="dense">math expression to be evaluated.
+</DD><DT class="dense"><B>domain</B></DT><DD class="dense">(optional) variable's domain to be prepended to its name
+               using format var_domain.variable_name
+</DD></DL></LI></UL>
+<A NAME="libAfterImage/asimagexml/if"><UL><p class="sect_header"><B>libAfterImage/asimagexml/if</B></p></A><LI><p class="refsect_header"><B>NAME</B></p>
+<A NAME="if"></A><B>if</B><P class="dense">- evaluates logical expression and <A href="asimagexml.html#if">if</A> result evaluates to not true(or false 
+<A href="asimagexml.html#if">if</A> &lt;unless&gt; tag is used ), handles tags within.
+</P></LI><LI><p class="refsect_header"><B>SYNOPSIS</B></p><PRE>&lt;<A href="asimagexml.html#if">if</A> val1=&quot;expression&quot; [op=&quot;gt|lt|ge|le|eq|ne&quot; val2=&quot;expression&quot;]/&gt;
+    [&lt;then&gt;...&lt;/then&gt;&lt;else&gt;...&lt;/else&gt;]
+&lt;/<A href="asimagexml.html#if">if</A>&gt;
+&lt;unless val1=&quot;expression&quot; [op=&quot;gt|lt|ge|le|eq|ne&quot; val2=&quot;expression&quot;]/&gt;
+</PRE></LI><LI><p class="refsect_header"><B>ATTRIBUTES</B></p><DL class="dense"><DT class="dense"><B>val1</B></DT><DD class="dense">math expression to be evaluated.
+</DD><DT class="dense"><B>val2</B></DT><DD class="dense">math expression to be evaluated.
+</DD><DT class="dense"><B>op</B></DT><DD class="dense">(optional) comparison op to be applied to values
+</DD></DL></LI><LI><p class="refsect_header"><B>EXAMPLE</B></p><PRE>&lt;<A href="asimagexml.html#if">if</A> val1=&quot;$ascs.Base.<A href="blender.html#value_scanlines()">value</A>&quot; val2=&quot;50&quot; op=&quot;gt&quot;&gt;&lt;then&gt;...&lt;/then&gt;&lt;else&gt;...&lt;/else&gt;&lt;/<A href="asimagexml.html#if">if</A>&gt;
+</PRE></LI></UL>
+<A NAME="libAfterImage/asimagexml/gradient"><UL><p class="sect_header"><B>libAfterImage/asimagexml/gradient</B></p></A><LI><p class="refsect_header"><B>NAME</B></p>
+<A NAME="gradient"></A><B>gradient</B><P class="dense">- render multipoint <A href="asimagexml.html#gradient">gradient</A>.
+</P></LI><LI><p class="refsect_header"><B>SYNOPSIS</B></p><PRE>&lt;<A href="asimagexml.html#gradient">gradient</A> id=&quot;new_id&quot; angle=&quot;degrees&quot; 
+          refid=&quot;refid&quot; width=&quot;pixels&quot; height=&quot;pixels&quot;
+          colors =&quot;color1 color2 color3 [...]&quot;
+          offsets=&quot;fraction1 fraction2 fraction3 [...]&quot;/&gt;
+</PRE></LI><LI><p class="refsect_header"><B>ATTRIBUTES</B></p><DL class="dense"><DT class="dense"><B>id</B></DT><DD class="dense">Optional.  Image will be given this name for future reference.
+</DD><DT class="dense"><B>refid</B></DT><DD class="dense">Optional.  An image ID defined with the &quot;id&quot; parameter for
+         any previously created image.  If <A href="asimagexml.html#set">set</A>, percentages in &quot;width&quot;
+         and &quot;height&quot; will be derived from the width and height of the
+         refid image.
+</DD><DT class="dense"><B>width</B></DT><DD class="dense">Optional.  The result will have this width.
+</DD><DT class="dense"><B>height</B></DT><DD class="dense">Optional.  The result will have this height.
+</DD><DT class="dense"><B>colors</B></DT><DD class="dense">Required.  Whitespace-separated <A href="blender.html#list_scanline_merging()">list</A> of colors.  At least two
+         colors are required.  Each <A href="asimagexml.html#color">color</A> in this <A href="blender.html#list_scanline_merging()">list</A> will be visited
+         in turn, at the intervals given by the offsets attribute.
+</DD><DT class="dense"><B>offsets</B></DT><DD class="dense">Optional.  Whitespace-separated <A href="blender.html#list_scanline_merging()">list</A> of floating point values
+         ranging from 0.0 to 1.0.  The colors from the colors attribute
+         are given these offsets, and the final <A href="asimagexml.html#gradient">gradient</A> is rendered
+         from the combination of the two.  If both colors and offsets
+         are given but the number of colors and offsets do not match,
+         the minimum of the two will be used, and the other will be
+         truncated to match.  If offsets are not given, a smooth
+         stepping from 0.0 to 1.0 will be used.
+</DD><DT class="dense"><B>angle</B></DT><DD class="dense">Optional.  Given in degrees.  Default is 0.  This is the
+         direction of the <A href="asimagexml.html#gradient">gradient</A>.  Currently the only supported
+         values are 0, 45, 90, 135, 180, 225, 270, 315.  0 means left
+         to right, 90 means top to bottom, etc.
+</DD></DL></LI></UL>
+<A NAME="libAfterImage/asimagexml/solid"><UL><p class="sect_header"><B>libAfterImage/asimagexml/solid</B></p></A><LI><p class="refsect_header"><B>NAME</B></p>
+<A NAME="solid"></A><B>solid</B><P class="dense">- generate image of specified size and <A href="transform.html#fill_asimage()">fill</A> it with <A href="asimagexml.html#solid">solid</A> <A href="asimagexml.html#color">color</A>.
+</P></LI><LI><p class="refsect_header"><B>SYNOPSIS</B></p><PRE>&lt;<A href="asimagexml.html#solid">solid</A> id=&quot;new_id&quot; <A href="asimagexml.html#color">color</A>=&quot;<A href="asimagexml.html#color">color</A>&quot; opacity=&quot;opacity&quot; 
+    width=&quot;pixels&quot; height=&quot;pixels&quot;
+    refid=&quot;refid&quot; width=&quot;pixels&quot; height=&quot;pixels&quot;/&gt;
+
+</PRE></LI><LI><p class="refsect_header"><B>ATTRIBUTES</B></p><DL class="dense"><DT class="dense"><B>id</B></DT><DD class="dense">Optional. Image will be given this name for future reference.
+</DD><DT class="dense"><B>width</B></DT><DD class="dense">Optional.  The result will have this width.
+</DD><DT class="dense"><B>height</B></DT><DD class="dense">Optional.  The result will have this height.
+</DD><DT class="dense"><B>refid</B></DT><DD class="dense">Optional.  An image ID defined with the &quot;id&quot; parameter for
+         any previously created image.  If <A href="asimagexml.html#set">set</A>, percentages in &quot;width&quot;
+         and &quot;height&quot; will be derived from the width and height of the
+         refid image.
+</DD><DT class="dense"><B>color</B></DT><DD class="dense">Optional.  Default is &quot;#ffffffff&quot;.  An image will be created
+         and filled with this <A href="asimagexml.html#color">color</A>.
+</DD><DT class="dense"><B>width</B></DT><DD class="dense">Required.  The image will have this width.
+</DD><DT class="dense"><B>height</B></DT><DD class="dense">Required.  The image will have this height.
+</DD><DT class="dense"><B>opacity</B></DT><DD class="dense">Optional. Default is 100. Values from 0 to 100 represent the
+         opacity of resulting image with 100 being completely opaque.
+            Effectively overrides alpha component of the <A href="asimagexml.html#color">color</A> setting.
+</DD></DL></LI></UL>
+<A NAME="libAfterImage/asimagexml/save"><UL><p class="sect_header"><B>libAfterImage/asimagexml/save</B></p></A><LI><p class="refsect_header"><B>NAME</B></p>
+<A NAME="save"></A><B>save</B><P class="dense">- write generated/loaded image into the file of one of the
+       supported types
+</P></LI><LI><p class="refsect_header"><B>SYNOPSIS</B></p><PRE>&lt;<A href="asimagexml.html#save">save</A> id=&quot;new_id&quot; dst=&quot;filename&quot; format=&quot;format&quot; compress=&quot;<A href="blender.html#value_scanlines()">value</A>&quot;
+      opacity=&quot;<A href="blender.html#value_scanlines()">value</A>&quot; replace=&quot;0|1&quot; delay=&quot;mlsecs&quot;&gt;
+</PRE></LI><LI><p class="refsect_header"><B>ATTRIBUTES</B></p><DL class="dense"><DT class="dense"><B>id</B></DT><DD class="dense">Optional.  Image will be given this name for future reference.
+</DD><DT class="dense"><B>dst</B></DT><DD class="dense">Optional.  Name of file image will be saved to. If omitted
+         image will be dumped into stdout - usefull for CGI apps.
+</DD><DT class="dense"><B>format</B></DT><DD class="dense">Optional.  Ouput format of saved image.  Defaults to the
+         extension of the &quot;dst&quot; parameter.  Valid values are the
+         standard AS image file formats: xpm, jpg, png, gif, tiff.
+</DD><DT class="dense"><B>compress</B></DT><DD class="dense">Optional.  Compression level <A href="asimagexml.html#if">if</A> supported by output file
+         format. Valid values are in range of 0 - 100 and any of
+         &quot;deflate&quot;, &quot;jpeg&quot;, &quot;ojpeg&quot;, &quot;packbits&quot; for TIFF files.
+         Note that JPEG and GIF will produce images with deteriorated
+         quality when compress is greater then 0. For JPEG default is
+         25, for PNG default is 6 and for GIF it is 0.
+</DD><DT class="dense"><B>opacity</B></DT><DD class="dense">Optional. Level below which pixel is considered to be
+         transparent, while saving image as XPM or GIF. Valid values
+         are in range 0-255. Default is 127.
+</DD><DT class="dense"><B>replace</B></DT><DD class="dense">Optional. Causes <A href="asimagexml.html#ascompose">ascompose</A> to delete file <A href="asimagexml.html#if">if</A> the file with the
+         same name already exists. Valid values are 0 and 1. Default
+         is 1 - files are deleted before being saved. Disable this to
+         <A href="asimage.html#get_asimage_chanmask()">get</A> multimage animated gifs.
+</DD><DT class="dense"><B>delay</B></DT><DD class="dense">Optional. Delay to be stored in GIF image. This could be used
+         to <A href="asvisual.html#create_asvisual_for_id()">create</A> animated gifs. Note that you have to <A href="asimagexml.html#set">set</A> replace=&quot;0&quot;
+         and then write several images into the GIF file with the same
+         name.
+</DD></DL></LI><LI><p class="refsect_header"><B>NOTES</B></p><PRE>This tag applies to the first image contained within the tag.  Any
+further images will be discarded.
+</PRE></LI></UL>
+<A NAME="libAfterImage/asimagexml/background"><UL><p class="sect_header"><B>libAfterImage/asimagexml/background</B></p></A><LI><p class="refsect_header"><B>NAME</B></p>
+<A NAME="background"></A><B>background</B><P class="dense">- <A href="asimagexml.html#set">set</A> image's <A href="asimagexml.html#background">background</A> <A href="asimagexml.html#color">color</A>.
+</P></LI><LI><p class="refsect_header"><B>SYNOPSIS</B></p><PRE> &lt;<A href="asimagexml.html#background">background</A> id=&quot;new_id&quot; <A href="asimagexml.html#color">color</A>=&quot;<A href="asimagexml.html#color">color</A>&quot;&gt;
+</PRE></LI><LI><p class="refsect_header"><B>ATTRIBUTES</B></p><DL class="dense"><DT class="dense"><B>id</B></DT><DD class="dense">Optional. Image will be given this name for future reference.
+</DD><DT class="dense"><B>color</B></DT><DD class="dense">Required. Color to be used for <A href="asimagexml.html#background">background</A> - fills all the
+         spaces in image with missing pixels.
+</DD></DL></LI><LI><p class="refsect_header"><B>NOTES</B></p><PRE>This tag applies to the first image contained within the tag.  Any
+further images will be discarded.
+</PRE></LI></UL>
+<A NAME="libAfterImage/asimagexml/blur"><UL><p class="sect_header"><B>libAfterImage/asimagexml/blur</B></p></A><LI><p class="refsect_header"><B>NAME</B></p>
+<A NAME="blur"></A><B>blur</B><P class="dense">- perform a gaussian blurr on an image.
+</P></LI><LI><p class="refsect_header"><B>SYNOPSIS</B></p><PRE>&lt;<A href="asimagexml.html#blur">blur</A> id=&quot;new_id&quot; horz=&quot;radius&quot; vert=&quot;radius&quot; channels=&quot;argb&quot;&gt;
+</PRE></LI><LI><p class="refsect_header"><B>ATTRIBUTES</B></p><DL class="dense"><DT class="dense"><B>id</B></DT><DD class="dense">Optional. Image will be given this name for future reference.
+</DD><DT class="dense"><B>horz</B></DT><DD class="dense">Optional. Horizontal radius of the <A href="asimagexml.html#blur">blur</A> in pixels.
+</DD><DT class="dense"><B>vert</B></DT><DD class="dense">Optional. Vertical radius of the <A href="asimagexml.html#blur">blur</A> in pixels.
+</DD><DT class="dense"><B>channels</B></DT><DD class="dense">Optional. Applys <A href="asimagexml.html#blur">blur</A> only on listed <A href="asimagexml.html#color">color</A> channels:
+                      a - alpha,
+                      r - red,
+                      g - green,
+                      b - blue
+</DD></DL></LI><LI><p class="refsect_header"><B>NOTES</B></p><PRE>This tag applies to the first image contained within the tag.  Any
+further images will be discarded.
+</PRE></LI></UL>
+<A NAME="libAfterImage/asimagexml/bevel"><UL><p class="sect_header"><B>libAfterImage/asimagexml/bevel</B></p></A><LI><p class="refsect_header"><B>NAME</B></p>
+<A NAME="bevel"></A><B>bevel</B><P class="dense">- draws <A href="asimagexml.html#solid">solid</A> <A href="asimagexml.html#bevel">bevel</A> frame around the image.
+</P></LI><LI><p class="refsect_header"><B>SYNOPSIS</B></p><PRE>&lt;<A href="asimagexml.html#bevel">bevel</A> id=&quot;new_id&quot; colors=&quot;color1 color2&quot; 
+          width=&quot;pixels&quot; height=&quot;pixels&quot; refid=&quot;refid&quot;
+       border=&quot;left top right bottom&quot; <A href="asimagexml.html#solid">solid</A>=0|1 outline=0|1&gt;
+</PRE></LI><LI><p class="refsect_header"><B>ATTRIBUTES</B></p><DL class="dense"><DT class="dense"><B>id</B></DT><DD class="dense">Optional.  Image will be given this name for future reference.
+</DD><DT class="dense"><B>colors</B></DT><DD class="dense">Optional.  Whitespace-separated <A href="blender.html#list_scanline_merging()">list</A> of colors.  Exactly two
+         colors are required.  Default is &quot;#ffdddddd #ff555555&quot;.  The
+         first <A href="asimagexml.html#color">color</A> is the <A href="asimagexml.html#color">color</A> of the upper and left edges, and the
+         second is the <A href="asimagexml.html#color">color</A> of the lower and right edges.
+</DD><DT class="dense"><B>borders</B></DT><DD class="dense">Optional.  Whitespace-separated <A href="blender.html#list_scanline_merging()">list</A> of integer values.
+         Default is &quot;10 10 10 10&quot;.  The values represent the offsets
+         toward the center of the image of each border: left, top,
+         right, bottom.
+</DD><DT class="dense"><B>solid</B></DT><DD class="dense">Optional - default is 1. If <A href="asimagexml.html#set">set</A> to 0 will <A href="asfont.html#draw_text()">draw</A> <A href="asimagexml.html#bevel">bevel</A> gradually
+         fading into the image.
+</DD><DT class="dense"><B>outline</B></DT><DD class="dense">Optional - default is 0. If <A href="asimagexml.html#set">set</A> to 1 will <A href="asfont.html#draw_text()">draw</A> <A href="asimagexml.html#bevel">bevel</A> around the 
+            image vs. inside the image.
+</DD><DT class="dense"><B>width</B></DT><DD class="dense">Optional. The result will have this width.
+</DD><DT class="dense"><B>height</B></DT><DD class="dense">Optional. The result will have this height.
+</DD><DT class="dense"><B>refid</B></DT><DD class="dense">Optional.  An image ID defined with the &quot;id&quot; parameter for
+         any previously created image.  If <A href="asimagexml.html#set">set</A>, percentages in &quot;width&quot;
+         and &quot;height&quot; will be derived from the width and height of the
+         refid image.
+</DD></DL></LI><LI><p class="refsect_header"><B>NOTES</B></p><PRE>This tag applies to the first image contained within the tag.  Any
+further images will be discarded.
+</PRE></LI></UL>
+<A NAME="libAfterImage/asimagexml/mirror"><UL><p class="sect_header"><B>libAfterImage/asimagexml/mirror</B></p></A><LI><p class="refsect_header"><B>NAME</B></p>
+<A NAME="mirror"></A><B>mirror</B><P class="dense">- <A href="asvisual.html#create_asvisual_for_id()">create</A> new image as <A href="asimagexml.html#mirror">mirror</A> <A href="asimage.html#copy_asimage_channel()">copy</A> of an old one.
+</P></LI><LI><p class="refsect_header"><B>SYNOPSIS</B></p><PRE> &lt;<A href="asimagexml.html#mirror">mirror</A> id=&quot;new_id&quot; dir=&quot;direction&quot; 
+            width=&quot;pixels&quot; height=&quot;pixels&quot; refid=&quot;refid&quot;&gt;
+</PRE></LI><LI><p class="refsect_header"><B>ATTRIBUTES</B></p><DL class="dense"><DT class="dense"><B>id</B></DT><DD class="dense">Optional. Image will be given this name for future reference.
+</DD><DT class="dense"><B>dir</B></DT><DD class="dense">Required. Possible values are &quot;vertical&quot; and &quot;horizontal&quot;.
+         The image will be flipped over the x-axis <A href="asimagexml.html#if">if</A> dir is vertical,
+         and flipped over the y-axis <A href="asimagexml.html#if">if</A> dir is horizontal.
+</DD><DT class="dense"><B>width</B></DT><DD class="dense">Optional.  The result will have this width.
+</DD><DT class="dense"><B>height</B></DT><DD class="dense">Optional.  The result will have this height.
+</DD><DT class="dense"><B>refid</B></DT><DD class="dense">Optional.  An image ID defined with the &quot;id&quot; parameter for
+         any previously created image.  If <A href="asimagexml.html#set">set</A>, percentages in &quot;width&quot;
+         and &quot;height&quot; will be derived from the width and height of the
+         refid image.
+</DD></DL></LI><LI><p class="refsect_header"><B>NOTES</B></p><PRE>This tag applies to the first image contained within the tag.  Any
+further images will be discarded.
+</PRE></LI></UL>
+<A NAME="libAfterImage/asimagexml/rotate"><UL><p class="sect_header"><B>libAfterImage/asimagexml/rotate</B></p></A><LI><p class="refsect_header"><B>NAME</B></p>
+<A NAME="rotate"></A><B>rotate</B><P class="dense">- <A href="asimagexml.html#rotate">rotate</A> an image in 90 degree increments (flip).
+</P></LI><LI><p class="refsect_header"><B>SYNOPSIS</B></p><PRE> &lt;<A href="asimagexml.html#rotate">rotate</A> id=&quot;new_id&quot; angle=&quot;degrees&quot;
+            width=&quot;pixels&quot; height=&quot;pixels&quot; refid=&quot;refid&quot;&gt;
+* ATTRIBUTES
+id       Optional. Image will be given this name for future reference.
+angle    Required.  Given in degrees.  Possible values are currently
+         &quot;90&quot;, &quot;180&quot;, and &quot;270&quot;.  Rotates the image through the given
+         angle.
+width    Optional.  The result will have this width.
+height   Optional.  The result will have this height.
+refid    Optional.  An image ID defined with the &quot;id&quot; parameter for
+         any previously created image.  If <A href="asimagexml.html#set">set</A>, percentages in &quot;width&quot;
+         and &quot;height&quot; will be derived from the width and height of the
+         refid image.
+</PRE></LI><LI><p class="refsect_header"><B>NOTES</B></p><PRE>This tag applies to the first image contained within the tag.  Any
+further images will be discarded.
+</PRE></LI></UL>
+<A NAME="libAfterImage/asimagexml/scale"><UL><p class="sect_header"><B>libAfterImage/asimagexml/scale</B></p></A><LI><p class="refsect_header"><B>NAME</B></p>
+<A NAME="scale"></A><B>scale</B><P class="dense">- <A href="asimagexml.html#scale">scale</A> image to arbitrary size
+</P></LI><LI><p class="refsect_header"><B>SYNOPSIS</B></p><PRE>&lt;<A href="asimagexml.html#scale">scale</A> id=&quot;new_id&quot; refid=&quot;other_imag&quot; src_x=&quot;pixels&quot;  src_y=&quot;pixels&quot; 
+       src_width=&quot;pixels&quot; src_height=&quot;pixels&quot; 
+       width=&quot;pixels&quot; height=&quot;pixels&quot;&gt;
+</PRE></LI><LI><p class="refsect_header"><B>ATTRIBUTES</B></p><DL class="dense"><DT class="dense"><B>id</B></DT><DD class="dense">Optional. Image will be given this name for future reference.
+</DD><DT class="dense"><B>refid</B></DT><DD class="dense">Optional.  An image ID defined with the &quot;id&quot; parameter for
+         any previously created image.  If <A href="asimagexml.html#set">set</A>, percentages in &quot;width&quot;
+         and &quot;height&quot; will be derived from the width and height of the
+         refid image.
+</DD><DT class="dense"><B>width</B></DT><DD class="dense">Required.  The image will be scaled to this width.
+</DD><DT class="dense"><B>height</B></DT><DD class="dense">Required.  The image will be scaled to this height.
+</DD><DT class="dense"><B>src_x</B></DT><DD class="dense">Optional. Default is 0. X Offset on infinite surface tiled
+         with this image, from which to cut portion of an image to be
+         used in scaling.
+</DD><DT class="dense"><B>src_y</B></DT><DD class="dense">Optional. Default is 0. Y Offset on infinite surface tiled
+         with this image, from which to cut portion of an image to be
+         used in scaling.
+</DD><DT class="dense"><B>src_width</B></DT><DD class="dense">         Optional. Default is image width. Tile image to this width
+         prior to scaling.
+</DD><DT class="dense"><B>src_height</B></DT><DD class="dense">         Optional. Default is image height. Tile image to this height
+         prior to scaling.
+</DD><DT class="dense"><B>*</B></DT><DD class="dense">NOTES
+</DD><DT class="dense"><B>This</B></DT><DD class="dense">tag applies to the first image contained within the tag.  Any
+</DD><DT class="dense"><B>further</B></DT><DD class="dense">images will be discarded.
+</DD><DT class="dense"><B>If</B></DT><DD class="dense">you want to keep image proportions while scaling - use &quot;proportional&quot;
+</DD><DT class="dense"><B>instead</B></DT><DD class="dense">of specific size for particular dimention.
+</DD></DL></LI></UL>
+<A NAME="libAfterImage/asimagexml/slice"><UL><p class="sect_header"><B>libAfterImage/asimagexml/slice</B></p></A><LI><p class="refsect_header"><B>NAME</B></p>
+<A NAME="slice"></A><B>slice</B><P class="dense">- <A href="asimagexml.html#slice">slice</A> image to arbitrary size leaving corners unchanged
+</P></LI><LI><p class="refsect_header"><B>SYNOPSIS</B></p><PRE>&lt;<A href="asimagexml.html#slice">slice</A> id=&quot;new_id&quot; ref_id=&quot;other_imag&quot; width=&quot;pixels&quot; height=&quot;pixels&quot;
+       x_start=&quot;slice_x_start&quot; x_end=&quot;slice_x_end&quot;
+          y_start=&quot;slice_y_start&quot; y_end=&quot;slice_y_end&quot;
+          <A href="asimagexml.html#scale">scale</A>=&quot;0|1&quot;&gt;
+</PRE></LI><LI><p class="refsect_header"><B>ATTRIBUTES</B></p><DL class="dense"><DT class="dense"><B>id</B></DT><DD class="dense">Optional. Image will be given this name for future reference.
+</DD><DT class="dense"><B>refid</B></DT><DD class="dense">Optional.  An image ID defined with the &quot;id&quot; parameter for
+         any previously created image.  If <A href="asimagexml.html#set">set</A>, percentages in &quot;width&quot;
+         and &quot;height&quot; will be derived from the width and height of the
+         refid image.
+</DD><DT class="dense"><B>width</B></DT><DD class="dense">Required.  The image will be scaled to this width.
+</DD><DT class="dense"><B>height</B></DT><DD class="dense">Required.  The image will be scaled to this height.
+</DD><DT class="dense"><B>x_start</B></DT><DD class="dense">Optional. Position at which vertical image slicing begins. 
+            Corresponds to the right side of the left corners.
+</DD><DT class="dense"><B>x_end</B></DT><DD class="dense">Optional. Position at which vertical image slicing end.
+            Corresponds to the left side of the right corners.
+</DD><DT class="dense"><B>y_start</B></DT><DD class="dense">Optional. Position at which horisontal image slicing begins. 
+         Corresponds to the bottom side of the top corners.
+</DD><DT class="dense"><B>y_end</B></DT><DD class="dense">Optional. Position at which horisontal image slicing end.
+            Corresponds to the top side of the bottom corners.
+</DD><DT class="dense"><B>scale</B></DT><DD class="dense">Optional. If <A href="asimagexml.html#set">set</A> to 1 will cause middle portion of the 
+            image to be scaled instead of tiled.
+</DD></DL></LI><LI><p class="refsect_header"><B>NOTES</B></p><PRE>This tag applies to the first image contained within the tag.  Any
+further images will be discarded.
+Contents of the image between x_start and x_end will be tiled 
+horizontally. Contents of the image between y_start and y_end will be 
+tiled vertically. This is usefull to <A href="asimage.html#get_asimage_chanmask()">get</A> <A href="asimagexml.html#background">background</A> images to fit the 
+size of the <A href="asimagexml.html#text">text</A> or a widget, while preserving its borders undistorted, 
+which is the usuall result of simple scaling.
+If you want to keep image proportions while resizing-use &quot;proportional&quot;
+instead of specific size for particular dimention.
+</PRE></LI></UL>
+<A NAME="libAfterImage/asimagexml/pixelize"><UL><p class="sect_header"><B>libAfterImage/asimagexml/pixelize</B></p></A><LI><p class="refsect_header"><B>NAME</B></p>
+<A NAME="pixelize"></A><B>pixelize</B><P class="dense">- <A href="asimagexml.html#pixelize">pixelize</A> image using arbitrary pixel size
+</P></LI><LI><p class="refsect_header"><B>SYNOPSIS</B></p><PRE>&lt;<A href="asimagexml.html#pixelize">pixelize</A> id=&quot;new_id&quot; ref_id=&quot;other_imag&quot; width=&quot;pixels&quot; height=&quot;pixels&quot;
+       clip_x=&quot;clip_x&quot; clip_y=&quot;clip_y&quot;
+       pixel_width=&quot;pixel_width&quot; pixel_height=&quot;pixel_height&quot;&gt;
+</PRE></LI><LI><p class="refsect_header"><B>ATTRIBUTES</B></p><DL class="dense"><DT class="dense"><B>id</B></DT><DD class="dense">Optional. Image will be given this name for future reference.
+</DD><DT class="dense"><B>refid</B></DT><DD class="dense">Optional.  An image ID defined with the &quot;id&quot; parameter for
+         any previously created image.  If <A href="asimagexml.html#set">set</A>, percentages in &quot;width&quot;
+         and &quot;height&quot; will be derived from the width and height of the
+         refid image.
+</DD><DT class="dense"><B>width</B></DT><DD class="dense">Required.  The image will be scaled to this width.
+</DD><DT class="dense"><B>height</B></DT><DD class="dense">Required.  The image will be scaled to this height.
+</DD><DT class="dense"><B>clip_x</B></DT><DD class="dense">Optional. Offset into original image.
+</DD><DT class="dense"><B>clip_y</B></DT><DD class="dense">Optional. Offset into original image.
+</DD><DT class="dense"><B>pixel_width</B></DT><DD class="dense">Required. Horizontal pixelization step;
+</DD><DT class="dense"><B>pixel_height</B></DT><DD class="dense">Required. Vertical pixelization step;
+</DD></DL></LI><LI><p class="refsect_header"><B>NOTES</B></p><PRE>This tag applies to the first image contained within the tag.  Any
+further images will be discarded.
+If you want to keep image proportions while resizing-use &quot;proportional&quot;
+instead of specific size for particular dimention.
+</PRE></LI></UL>
+<A NAME="libAfterImage/asimagexml/crop"><UL><p class="sect_header"><B>libAfterImage/asimagexml/crop</B></p></A><LI><p class="refsect_header"><B>NAME</B></p>
+<A NAME="crop"></A><B>crop</B><P class="dense">- <A href="asimagexml.html#crop">crop</A> image to arbitrary area within it.
+</P></LI><LI><p class="refsect_header"><B>SYNOPSIS</B></p><PRE> &lt;<A href="asimagexml.html#crop">crop</A> id=&quot;new_id&quot; refid=&quot;other_image&quot; srcx=&quot;pixels&quot; srcy=&quot;pixels&quot;
+       width=&quot;pixels&quot; height=&quot;pixels&quot; <A href="blender.html#tint_scanlines()">tint</A>=&quot;<A href="asimagexml.html#color">color</A>&quot;&gt;
+</PRE></LI><LI><p class="refsect_header"><B>ATTRIBUTES</B></p><DL class="dense"><DT class="dense"><B>id</B></DT><DD class="dense">Optional. Image will be given this name for future reference.
+</DD><DT class="dense"><B>refid</B></DT><DD class="dense">Optional. An image ID defined with the &quot;id&quot; parameter for
+         any previously created image.  If <A href="asimagexml.html#set">set</A>, percentages in &quot;width&quot;
+         and &quot;height&quot; will be derived from the width and height of the
+         refid image.
+</DD><DT class="dense"><B>srcx</B></DT><DD class="dense">Optional. Default is &quot;0&quot;. Skip this many pixels from the left.
+</DD><DT class="dense"><B>srcy</B></DT><DD class="dense">Optional. Default is &quot;0&quot;. Skip this many pixels from the top.
+</DD><DT class="dense"><B>width</B></DT><DD class="dense">Optional. Default is &quot;100%&quot;.  Keep this many pixels wide.
+</DD><DT class="dense"><B>height</B></DT><DD class="dense">Optional. Default is &quot;100%&quot;.  Keep this many pixels tall.
+</DD><DT class="dense"><B>tint</B></DT><DD class="dense">Optional. Additionally <A href="blender.html#tint_scanlines()">tint</A> an image to specified <A href="asimagexml.html#color">color</A>.
+         Tinting can both <A href="blender.html#lighten_scanlines()">lighten</A> and <A href="blender.html#darken_scanlines()">darken</A> an image. Tinting <A href="asimagexml.html#color">color</A>
+         0 or #7f7f7f7f yeilds no tinting. Tinting can be performed on
+         any channel, including alpha channel.
+</DD></DL></LI><LI><p class="refsect_header"><B>NOTES</B></p><PRE>This tag applies to the first image contained within the tag.  Any
+further images will be discarded.
+</PRE></LI></UL>
+<A NAME="libAfterImage/asimagexml/tile"><UL><p class="sect_header"><B>libAfterImage/asimagexml/tile</B></p></A><LI><p class="refsect_header"><B>NAME</B></p>
+<A NAME="tile"></A><B>tile</B><P class="dense">- <A href="asimagexml.html#tile">tile</A> an image to specified area.
+</P></LI><LI><p class="refsect_header"><B>SYNOPSIS</B></p><PRE> &lt;<A href="asimagexml.html#tile">tile</A> id=&quot;new_id&quot; refid=&quot;other_image&quot; width=&quot;pixels&quot; height=&quot;pixels&quot;
+       x_origin=&quot;pixels&quot; y_origin=&quot;pixels&quot; <A href="blender.html#tint_scanlines()">tint</A>=&quot;<A href="asimagexml.html#color">color</A>&quot; complement=0|1&gt;
+</PRE></LI><LI><p class="refsect_header"><B>ATTRIBUTES</B></p><DL class="dense"><DT class="dense"><B>id</B></DT><DD class="dense">Optional. Image will be given this name for future reference.
+</DD><DT class="dense"><B>refid</B></DT><DD class="dense">Optional. An image ID defined with the &quot;id&quot; parameter for
+         any previously created image.  If <A href="asimagexml.html#set">set</A>, percentages in &quot;width&quot;
+         and &quot;height&quot; will be derived from the width and height of the
+         refid image.
+</DD><DT class="dense"><B>width</B></DT><DD class="dense">Optional. Default is &quot;100%&quot;. The image will be tiled to this
+         width.
+</DD><DT class="dense"><B>height</B></DT><DD class="dense">Optional. Default is &quot;100%&quot;. The image will be tiled to this
+         height.
+</DD><DT class="dense"><B>x_origin</B></DT><DD class="dense">Optional. Horizontal position on infinite surface, covered
+         with tiles of the image, from which to cut out resulting
+         image.
+</DD><DT class="dense"><B>y_origin</B></DT><DD class="dense">Optional. Vertical position on infinite surface, covered
+         with tiles of the image, from which to cut out resulting
+         image.
+</DD><DT class="dense"><B>tint</B></DT><DD class="dense">Optional. Additionally <A href="blender.html#tint_scanlines()">tint</A> an image to specified <A href="asimagexml.html#color">color</A>.
+         Tinting can both <A href="blender.html#lighten_scanlines()">lighten</A> and <A href="blender.html#darken_scanlines()">darken</A> an image. Tinting <A href="asimagexml.html#color">color</A>
+         0 or #7f7f7f7f yields no tinting. Tinting can be performed
+         on any channel, including alpha channel.
+</DD><DT class="dense"><B>complement</B></DT><DD class="dense">Optional. Will use <A href="asimagexml.html#color">color</A> that is the complement to <A href="blender.html#tint_scanlines()">tint</A> <A href="asimagexml.html#color">color</A>
+         for the tinting, <A href="asimagexml.html#if">if</A> <A href="asimagexml.html#set">set</A> to 1. Default is 0.
+
+</DD></DL></LI><LI><p class="refsect_header"><B>NOTES</B></p><PRE>This tag applies to the first image contained within the tag.  Any
+further images will be discarded.
+</PRE></LI></UL>
+<A NAME="libAfterImage/asimagexml/hsv"><UL><p class="sect_header"><B>libAfterImage/asimagexml/hsv</B></p></A><LI><p class="refsect_header"><B>NAME</B></p>
+<A NAME="hsv"></A><B>hsv</B><P class="dense">- <A href="transform.html#adjust_asimage_hsv()">adjust</A> Hue, Saturation and/or Value of an image and optionally
+<A href="asimagexml.html#tile">tile</A> an image to arbitrary area.
+</P></LI><LI><p class="refsect_header"><B>SYNOPSIS</B></p><PRE>&lt;<A href="asimagexml.html#hsv">hsv</A> id=&quot;new_id&quot; refid=&quot;other_image&quot;
+     x_origin=&quot;pixels&quot; y_origin=&quot;pixels&quot; width=&quot;pixels&quot; height=&quot;pixels&quot;
+     affected_hue=&quot;degrees|<A href="asimagexml.html#color">color</A>&quot; affected_radius=&quot;degrees&quot;
+     hue_offset=&quot;degrees&quot; saturation_offset=&quot;<A href="blender.html#value_scanlines()">value</A>&quot;
+     value_offset=&quot;<A href="blender.html#value_scanlines()">value</A>&quot;&gt;
+</PRE></LI><LI><p class="refsect_header"><B>ATTRIBUTES</B></p><DL class="dense"><DT class="dense"><B>id</B></DT><DD class="dense">Optional. Image will be given this name for future reference.
+</DD><DT class="dense"><B>refid</B></DT><DD class="dense">Optional. An image ID defined with the &quot;id&quot; parameter for
+         any previously created image.  If <A href="asimagexml.html#set">set</A>, percentages in &quot;width&quot;
+         and &quot;height&quot; will be derived from the width and height of the
+         refid image.
+</DD><DT class="dense"><B>width</B></DT><DD class="dense">Optional. Default is &quot;100%&quot;. The image will be tiled to this
+         width.
+</DD><DT class="dense"><B>height</B></DT><DD class="dense">Optional. Default is &quot;100%&quot;. The image will be tiled to this
+         height.
+</DD><DT class="dense"><B>x_origin</B></DT><DD class="dense">Optional. Horizontal position on infinite surface, covered
+         with tiles of the image, from which to cut out resulting
+         image.
+</DD><DT class="dense"><B>y_origin</B></DT><DD class="dense">Optional. Vertical position on infinite surface, covered
+         with tiles of the image, from which to cut out resulting
+         image.
+</DD><DT class="dense"><B>affected_hue</B></DT><DD class="dense">Optional. Limits effects to the renage of hues around
+         this <A href="blender.html#hue_scanlines()">hue</A>. If numeric <A href="blender.html#value_scanlines()">value</A> is specified - it is treated as
+         degrees on 360 degree circle, with :
+             red = 0,
+             yellow = 60,
+             green = 120,
+             cyan = 180,
+             blue = 240,
+             magenta = 300.
+         If colorname or <A href="blender.html#value_scanlines()">value</A> preceded with # is specified here - it
+         will be treated as RGB <A href="asimagexml.html#color">color</A> and converted into <A href="blender.html#hue_scanlines()">hue</A>
+         automagically.
+</DD><DT class="dense"><B>affected_radius</B></DT><DD class="dense">         Optional. Value in degrees to be used in order to
+         calculate the range of affected hues. Range is determined by
+         substracting and adding this <A href="blender.html#value_scanlines()">value</A> from/to affected_hue.
+</DD><DT class="dense"><B>hue_offset</B></DT><DD class="dense">         Optional. Value by which to <A href="transform.html#adjust_asimage_hsv()">adjust</A> the <A href="blender.html#hue_scanlines()">hue</A>.
+</DD><DT class="dense"><B>saturation_offset</B></DT><DD class="dense">         Optional. Value by which to <A href="transform.html#adjust_asimage_hsv()">adjust</A> the saturation.
+</DD><DT class="dense"><B>value_offset</B></DT><DD class="dense">         Optional. Value by which to <A href="transform.html#adjust_asimage_hsv()">adjust</A> the <A href="blender.html#value_scanlines()">value</A>.
+</DD></DL></LI><LI><p class="refsect_header"><B>NOTES</B></p><PRE>One of the Offsets must be not 0, in order for operation to be
+performed.
+
+This tag applies to the first image contained within the tag.  Any
+further images will be discarded.
+</PRE></LI></UL>
+<A NAME="libAfterImage/asimagexml/pad"><UL><p class="sect_header"><B>libAfterImage/asimagexml/pad</B></p></A><LI><p class="refsect_header"><B>NAME</B></p>
+<A NAME="pad"></A><B>pad</B><P class="dense">- <A href="asimagexml.html#pad">pad</A> an image with <A href="asimagexml.html#solid">solid</A> <A href="asimagexml.html#color">color</A> rectangles.
+</P></LI><LI><p class="refsect_header"><B>SYNOPSIS</B></p><PRE>&lt;<A href="asimagexml.html#pad">pad</A> id=&quot;new_id&quot; left=&quot;pixels&quot; top=&quot;pixels&quot;
+     right=&quot;pixels&quot; bottom=&quot;pixels&quot; <A href="asimagexml.html#color">color</A>=&quot;<A href="asimagexml.html#color">color</A>&quot;
+        refid=&quot;refid&quot; width=&quot;pixels&quot; height=&quot;pixels&quot;&gt;
+</PRE></LI><LI><p class="refsect_header"><B>ATTRIBUTES</B></p><DL class="dense"><DT class="dense"><B>id</B></DT><DD class="dense">Optional. Image will be given this name for future reference.
+</DD><DT class="dense"><B>width</B></DT><DD class="dense">Optional.  The result will have this width.
+</DD><DT class="dense"><B>height</B></DT><DD class="dense">Optional.  The result will have this height.
+</DD><DT class="dense"><B>refid</B></DT><DD class="dense">Optional.  An image ID defined with the &quot;id&quot; parameter for
+         any previously created image.  If <A href="asimagexml.html#set">set</A>, percentages in &quot;width&quot;
+         and &quot;height&quot; will be derived from the width and height of the
+         refid image.
+</DD><DT class="dense"><B>left</B></DT><DD class="dense">Optional. Size to <A href="blender.html#add_scanlines()">add</A> to the left of the image.
+</DD><DT class="dense"><B>top</B></DT><DD class="dense">Optional. Size to <A href="blender.html#add_scanlines()">add</A> to the top of the image.
+</DD><DT class="dense"><B>right</B></DT><DD class="dense">Optional. Size to <A href="blender.html#add_scanlines()">add</A> to the right of the image.
+</DD><DT class="dense"><B>bottom</B></DT><DD class="dense">Optional. Size to <A href="blender.html#add_scanlines()">add</A> to the bottom of the image.
+</DD><DT class="dense"><B>color</B></DT><DD class="dense">Optional. Color <A href="blender.html#value_scanlines()">value</A> to <A href="transform.html#fill_asimage()">fill</A> added areas with. It could be
+         transparent of course. Default is #FF000000 - totally black.
+</DD></DL></LI><LI><p class="refsect_header"><B>NOTES</B></p><PRE>This tag applies to the first image contained within the tag.  Any
+further images will be discarded.
+</PRE></LI></UL></UL>
+<p><A href="preface.html">Preface</A>&nbsp;&nbsp;<A href="visualselect.html">Introduction</A>&nbsp;&nbsp;<A href="index.html">Topic index</A>&nbsp;&nbsp;<A href="Glossary.html">Glossary</A>&nbsp;&nbsp;<A href="#page_top">Back to Top</A>
+<hr>
+<p><FONT face="Verdana, Arial, Helvetica, sans-serif" size="-2">AfterStep version 2.2.11</a></FONT>
+</body>
+</html>

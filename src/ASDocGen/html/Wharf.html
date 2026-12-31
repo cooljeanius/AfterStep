@@ -1,0 +1,514 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head><meta http-equiv="content-type" content="text/html; charset=ISO-8859-1">
+<title>Module:Wharf</title>
+<style type="text/css">
+	<!--
+
+	body {
+        	margin-top: 5px;
+		background-repeat: repeat;
+	}
+
+	.copy {
+		margin-top: 10px;
+        	margin-left: 4%;
+        	margin-right: 4%;
+	}
+
+	.copy a:link, .copy a:visited {
+        	color:#0FF;
+        	text-decoration:none
+	}
+
+	.copy a:active, .copy a:hover {
+        	color:#FC3;
+        	text-decoration:underline
+	}
+
+	.copy2 {
+		margin-top: 10px;
+        	margin-left: 0;
+        	margin-right: 0;
+	}
+
+	.copy2 a:link, .copy a:visited {
+        	color:#0FF;
+        	text-decoration:none
+	}
+
+	.copy2 a:active, .copy a:hover {
+        	color:#FC3;
+        	text-decoration:underline
+	}
+
+	p.codeBlock {
+		background: #444444;
+		padding: 1em;
+		margin-left: 4em;
+		font-family:Tahoma, Arial, Verdana, Helvetica;
+		font-size:14px;
+	}
+	.container {
+		padding: -1em;
+		margin-left: 0em;
+		margin-right: 1em;
+		width: 100%;
+		background: #ccc;
+		border: 1px solid #000;
+		font-size:13px;
+	}
+	p.dense {
+		text-align: justify;
+		margin-top: 0em;
+		padding: 0em;
+		line-height: 110%;
+	}			       
+	p.sect_header
+	{
+    		background-color: #dddddd;
+    		color: #000000;
+    		text-align: right;
+    		font-size: 11pt;
+	}
+	p.refsect_header
+	{
+    		text-align: left;
+    		font-size: 14px;
+		line-height: 90%;
+	}
+	dl.dense {
+		padding: 0;
+		margin: 0;
+		font-size:14px;
+	}
+	ul.dense {
+	}
+	li.dense {
+		line-height: 110%;
+	}
+	dt.dense {
+		line-height: 110%;
+		text-align: bottom;
+	}
+	dd.dense {
+		font-size:14px;
+	}
+	-->
+</style>
+
+</head>
+<body>
+<A name="page_top"></A>
+<A href="preface.html">Preface</A>&nbsp;&nbsp;<A href="visualselect.html">Introduction</A>&nbsp;&nbsp;<A href="index.html">Topic index</A>&nbsp;&nbsp;<A href="Glossary.html">Glossary</A><p>
+<h1>Module:Wharf</h1><font size=4>AfterStep module for launching or docking applications aka button bar</font><hr>
+
+<A NAME="related"><UL>
+ Module:Wharf
+ </A>
+<A href="WharfSounds.html">sound definition</A>
+</UL>
+
+<A NAME="synopsis"><UL>
+<LI><h3>SYNOPSIS</h3></A>
+<B>Wharf</B> [
+<A href="AfterStep.html#standard_options_list">standard options</A>] 
+</LI>
+</UL>
+
+
+<A NAME="mystyles"><UL>
+</A>
+<A NAME="MyStyles"><LI>
+<p class="refsect_header"><B>MyStyle DEFINITIONS</B></p></A>
+<DL class="dense">
+
+  <DT class="dense"><B><A href="MyStyle.html#options.MyStyle">MyStyle</A> &quot;*WharfTile&quot;</B></DT>
+  <DD class="dense">
+<P class="dense">Specifies the style of the wharf button tiles, including <A href="asimagexml.html#background">background</A> <A href="asimagexml.html#color">color</A>, 
+<A href="asimagexml.html#background">background</A> pixmap (which may be transparent), and <A href="asimagexml.html#background">background</A> <A href="asimagexml.html#gradient">gradient</A>. 
+This method of specifying the <A href="asimagexml.html#background">background</A> is preferred over the BgColor, 
+MaxColors, Pixmap, TextureColor, and TextureType options, although those 
+(older) options do still work. See <I>MyStyle</I> format
+for details.</P>
+
+  </DD>
+  
+
+
+  <DT class="dense"><B><A href="MyStyle.html#options.MyStyle">MyStyle</A> &quot;*WharfOddTile&quot;</B></DT>
+  <DD class="dense">
+<P class="dense">Specifies the style of every odd wharf button <A href="asimagexml.html#tile">tile</A>.
+See <I>MyStyle</I> format
+for details.</P>
+
+  </DD>
+  
+
+
+
+  <DT class="dense"><B><A href="MyStyle.html#options.MyStyle">MyStyle</A> &quot;*WharfFocusedTile&quot;</B></DT>
+  <DD class="dense">
+<P class="dense">Specifies the style of the wharf button <A href="asimagexml.html#tile">tile</A> under the mouse pointer,
+including <A href="asimagexml.html#background">background</A> <A href="asimagexml.html#color">color</A>, <A href="asimagexml.html#background">background</A> pixmap (which may be transparent), and <A href="asimagexml.html#background">background</A> <A href="asimagexml.html#gradient">gradient</A>.
+See <I>MyStyle</I> format
+for details.</P>
+
+  </DD>
+  
+
+
+  <DT class="dense"><B><A href="MyStyle.html#options.MyStyle">MyStyle</A> &quot;*WharfOddFocusedTile&quot;</B></DT>
+  <DD class="dense">
+<P class="dense">Specifies the style of every odd wharf button <A href="asimagexml.html#tile">tile</A> under the mouse pointer.
+See <I>MyStyle</I> format
+for details.</P>
+
+  </DD>
+  
+
+
+</DL>
+</LI>
+</UL>
+<p><A href="preface">Preface</A>&nbsp;&nbsp;<A href="viusalselect.html">Introduction</A>&nbsp;&nbsp;<A href="index.html">Topic index</A>&nbsp;&nbsp;<A href="Glossary.html">Glossary</A>&nbsp;&nbsp;<A href="#page_top">Back to Top</A><hr>
+
+<UL><LI><A NAME="options"></A><h3>CONFIGURATION OPTIONS :</h3>
+<DL>
+
+<A NAME="options.AlignContents">
+	</A><DT class="dense"><B><A href="Wharf.html#options.AlignContents">AlignContents</A> <I><A href="Align.html#options.Left">Left</A>,<A href="Align.html#options.Top">Top</A>,<A href="Align.html#options.Right">Right</A>,<A href="Align.html#options.Bottom">Bottom</A>,<A href="Align.html#options.HTiled">HTiled</A>,<A href="Align.html#options.VTiled">VTiled</A>,<A href="Align.html#options.HScaled">HScaled</A>,<A href="Align.html#options.VScaled">VScaled</A>,<A href="Align.html#options.HCenter">HCenter</A>,VCenter</I></B></DT>
+	<DD class="dense">
+		<P class="dense">That will force contents of each Wharf's button to be aligned to either
+        side of the button, when <A href="Wharf.html#options.FitContents">FitContents</A> is not used.</P>
+		<P class="dense">See Also: 
+<A href="Align.html#synopsis">Alignment flags</A> for further details.</P>
+	</DD>
+
+
+<A NAME="options.Animate">
+	</A><DT class="dense"><B>Animate</B></DT>
+	<DD class="dense">
+		<P class="dense">If specified, the opening and closing of Folders  will  be  animated,
+		rather than simply drawn in one frame.
+		</P>
+	</DD>
+
+
+<A NAME="options.AnimateDelay">
+	</A><DT class="dense"><B>AnimateDelay</B></DT>
+	<DD class="dense">
+		<P class="dense">Specifies the <I>delay</I> in milliseconds that the animation will pause
+		between each move when opening or closing a folder.</P>
+	</DD>
+
+
+<A NAME="options.AnimateMain">
+	</A><DT class="dense"><B>AnimateMain</B></DT>
+	<DD class="dense">
+		<P class="dense">Designates that full-length <B>Wharf</B> withdraws will be animated.</P>
+	</DD>
+
+
+<A NAME="options.AnimateSteps">
+	</A><DT class="dense"><B>AnimateSteps</B></DT>
+	<DD class="dense">
+	    <P class="dense">Specifies the <I>steps</I> a <A href="Functions.html#options.Folder">Folder</A> takes in animating while opening or
+	    closing.  This translates into the <A href="Functions.html#options.Folder">Folder</A> button moving
+	    button-size/<I>steps</I> pixels each step.</P>
+	</DD>
+
+
+<A NAME="options.AnimateStepsMain">
+	</A><DT class="dense"><B>AnimateStepsMain</B></DT>
+	<DD class="dense">
+<P class="dense">Specifies the <I>steps</I> the main Wharf takes in iconification or
+de-iconification upon mouse button 3 being pressed. This translates into
+the main Wharf moving &lt;button-size&gt;/<I>steps</I> pixels each step.
+		</P>
+	</DD>
+
+
+<A NAME="options.BalloonBorderHilite">
+	</A><DT class="dense"><B>BalloonBorderHilite</B></DT>
+	<DD class="dense">
+		<P class="dense">Defines <A href="asimagexml.html#bevel">bevel</A> to be drawn around balloons - replaces the
+		<A href="ASDatabaseEntry.html#options.BorderWidth">BorderWidth</A> setting.</P>
+		<P class="dense">See Also: 
+<A href="Bevel.html#synopsis">Bevel flags</A> for further details.</P>
+	</DD>
+
+
+<A NAME="options.BalloonCloseDelay">
+	</A><DT class="dense"><B><A href="Pager.html#options.BalloonCloseDelay">BalloonCloseDelay</A> <I>number</I></B></DT>
+	<DD class="dense">
+		<P class="dense">Specifies the period in milliseconds to delay the disappearance  of
+		the balloon when leaving window with the mouse.</P>
+	</DD>
+
+
+<A NAME="options.BalloonDelay">
+	</A><DT class="dense"><B><A href="Pager.html#options.BalloonDelay">BalloonDelay</A> <I>number</I></B></DT>
+	<DD class="dense">
+		<P class="dense">Specifies the period in milliseconds to delay the appearance  of
+		the balloon.</P>
+	</DD>
+
+
+<A NAME="options.BalloonStyle">
+	</A><DT class="dense"><B><A href="Pager.html#options.BalloonStyle">BalloonStyle</A> <I>MyStyle</I></B></DT>
+	<DD class="dense">
+		<P class="dense"><A href="MyStyle.html#options.MyStyle">MyStyle</A> to be used to draw balloon. Note that balloons could be
+		shaped (BackPixmap 125 and 126).</P>
+	</DD>
+
+
+<A NAME="options.BalloonTextPaddingX">
+	</A><DT class="dense"><B><A href="Pager.html#options.BalloonTextPaddingX">BalloonTextPaddingX</A> size</B></DT>
+	<DD class="dense">
+		<P class="dense">width of the border around the <A href="asimagexml.html#text">text</A> in balloons.</P>
+	</DD>
+
+
+<A NAME="options.BalloonTextPaddingY">
+	</A><DT class="dense"><B><A href="Pager.html#options.BalloonTextPaddingY">BalloonTextPaddingY</A> size</B></DT>
+	<DD class="dense">
+		<P class="dense">height of the border around the <A href="asimagexml.html#text">text</A> in balloons.</P>
+	</DD>
+
+
+<A NAME="options.BalloonXOffset">
+	</A><DT class="dense"><B>BalloonXOffset</B></DT>
+	<DD class="dense">
+<P class="dense">The balloon window is positioned to be horizontally centered against
+the <B>Wharf</B> window it is describing. The horizontal position may be
+<A href="asimagexml.html#set">set</A> as an offset. Negative offsets of <B>-N</B> are placed <I>N</I>
+pixels left of the <B>Wharf</B> window, positive offsets of <I>+N</I> are 
+placed <I>N</I> pixels right of the window. Defaults to +2.</P>
+	</DD>
+
+
+<A NAME="options.BalloonYOffset">
+	</A><DT class="dense"><B>BalloonYOffset</B></DT>
+	<DD class="dense">
+		<P class="dense">The balloon window is positioned to be horizontally centered against
+		the <B>Wharf</B> window it is describing. The vertical position may be
+		<A href="asimagexml.html#set">set</A> as an offset. Negative offsets of <B>-N</B> are placed <I>N</I>
+		pixels above the <B>Wharf</B> window, positive offsets of <I>+N</I> are 
+		placed <I>N</I> pixels below. Defaults to +2.</P>
+	</DD>
+
+
+<A NAME="options.Balloons">
+	</A><DT class="dense"><B>Balloons</B></DT>
+	<DD class="dense">
+		<P class="dense">Turns on the balloon feature. A &quot;balloon&quot; is displayed showing the name 
+		of the button the pointer is resting on in the <B>Wharf</B>. The balloon 
+		<A href="asimagexml.html#background">background</A> and <A href="asimagexml.html#text">text</A> are configured with the <A href="MyStyle.html#options.MyStyle">MyStyle</A> &quot;*WharfBalloon&quot;.
+		See <I>afterstep(1x)</I> for more information on MyStyles.</P>
+	</DD>
+
+
+<A NAME="options.Bevel">
+	</A><DT class="dense"><B><A href="Wharf.html#options.Bevel">Bevel</A> <I><A href="Align.html#options.None">None</A>|[<A href="Align.html#options.Left">Left</A>,<A href="Align.html#options.Top">Top</A>,<A href="Align.html#options.Right">Right</A>,<A href="Align.html#options.Bottom">Bottom</A>,<A href="Bevel.html#options.Extra">Extra</A>,<A href="Bevel.html#options.NoOutline">NoOutline</A>]</I></B></DT>
+	<DD class="dense">
+		<P class="dense">Determines exact size and shape of the 3D <A href="asimagexml.html#bevel">bevel</A> drawn around each
+        button. This option is somewhat synonymous to <A href="MyFrame.html#options.NoBorder">NoBorder</A>. If <A href="MyFrame.html#options.NoBorder">NoBorder</A> is
+        encountered after <A href="Wharf.html#options.Bevel">Bevel</A> - then it will override <A href="Wharf.html#options.Bevel">Bevel</A>, otherwise <A href="Wharf.html#options.Bevel">Bevel</A>
+        will override <A href="MyFrame.html#options.NoBorder">NoBorder</A>.</P>
+		<P class="dense">See Also: 
+<A href="Bevel.html#synopsis">Bevel flags</A> for further details.</P>
+	</DD>
+
+
+
+<A NAME="options.Columns">
+	</A><DT class="dense"><B>Columns</B></DT>
+	<DD class="dense">
+		<P class="dense">Specifies the number of <I>columns</I> of buttons to be created. This will 
+		give your <B>Wharf</B> a vertical layout, with the number of columns equal 
+		to the number specificed in <I>columns</I>. If unspecified, the number of 
+		columns will be <A href="asimagexml.html#set">set</A> to 1.  If the <I>columns</I> are <A href="asimagexml.html#set">set</A> to a number 
+		greater than 1, then there will be that number of columns with enough 
+		rows to satisfy the requested number of buttons.  Only one of 
+		<I>*WharfRows</I> or <I>*WharfColumns</I> should be specified.</P>
+	</DD>
+
+
+<A NAME="options.CompositionMethod">
+	</A><DT class="dense"><B><A href="Wharf.html#options.CompositionMethod">CompositionMethod</A> <I>testure_type</I></B></DT>
+	<DD class="dense">
+		<P class="dense">Determines algorithm used to blend all the icons and
+		Wharf <A href="asimagexml.html#background">background</A> to form the button's image. Valid es are
+		130-145 ( see MyStyles section ). The default value is 131
+		( <A href="ColorScheme.html#color_values.alpha">alpha</A>-blending )</P>
+	</DD>
+
+
+<A NAME="options.FitContents">
+	</A><DT class="dense"><B>FitContents</B></DT>
+	<DD class="dense">
+		<P class="dense">Wharf will draw each button so that it fits its contents perfectly
+		(icon or swallowed app ). That will cause some of the Wharf's buttons to
+		differ in size from others. <A href="MyBackground.html#options.Use">Use</A> in conjunction with <A href="Wharf.html#options.ShapeToContents">ShapeToContents</A>.</P>
+	</DD>
+
+
+<A NAME="options.FlipLabel">
+	</A><DT class="dense"><B>FlipLabel</B></DT>
+	<DD class="dense">
+		<P class="dense">Will cause Wharf to draw vertical label <A href="asimagexml.html#text">text</A>.</P>
+	</DD>
+
+
+<A NAME="options.FolderOffset">
+	</A><DT class="dense"><B><A href="Wharf.html#options.FolderOffset">FolderOffset</A> <I>size</I></B></DT>
+	<DD class="dense">
+		<P class="dense">sets the distance between opened folder and its parent.</P>
+	</DD>
+
+
+<A NAME="options.ForceSize">
+	</A><DT class="dense"><B><A href="Wharf.html#options.ForceSize">ForceSize</A> <I>Size</I></B></DT>
+	<DD class="dense">
+		<P class="dense">If specified, will force pixmaps to <A href="Functions.html#options.Size">Size</A> instead of the default
+		of 64x64. This has no effect on the <A href="Functions.html#options.Size">Size</A> of the displayed icons (they will be croped <A href="asimagexml.html#if">if</A> larger).</P>
+	</DD>
+
+
+
+<A NAME="options.Geometry">
+	</A><DT class="dense"><B>Geometry</B></DT>
+	<DD class="dense">
+		<P class="dense">Specifies the <B>Wharf</B> window location and/or size.  If the size is 
+		not specified, Wharf will auto-size itself in a reasonable manner. The 
+		<I>geometry</I> is a standard X11 window geometry specification; see 
+		<I>XParseGeometry(3x)</I>, and <I>EXAMPLES</I> (below) for further details.</P>
+	</DD>
+
+
+<A NAME="options.LabelLocation">
+	</A><DT class="dense"><B><A href="Wharf.html#options.LabelLocation">LabelLocation</A> <I>number</I></B></DT>
+	<DD class="dense">
+		<P class="dense">Specifies the location of the label. Correct values are
+		integers from 0-32. label could be drawn on each side of
+		the button and just on top of icon. It could also be aligned to
+		different sides.</P>
+	</DD>
+
+
+<A NAME="options.MyStyle">
+	</A><DT class="dense"><B>MyStyle</B></DT>
+	<DD class="dense">
+		<P class="dense">Specifies the style of the wharf button tiles, including <A href="asimagexml.html#background">background</A> <A href="asimagexml.html#color">color</A>, 
+		<A href="asimagexml.html#background">background</A> pixmap (which may be transparent), and <A href="asimagexml.html#background">background</A> <A href="asimagexml.html#gradient">gradient</A>. 
+		This method of specifying the <A href="asimagexml.html#background">background</A> is preferred over the BgColor, 
+		MaxColors, Pixmap, TextureColor, and TextureType options, although those 
+		(older) options do still work.</P>
+		<P class="dense">See Also: 
+<A href="MyStyle.html#synopsis">MyStyle definition</A> for further details.</P>
+	</DD>
+
+
+<A NAME="options.NoBalloons">
+	</A><DT class="dense"><B>NoBalloons</B></DT>
+	<DD class="dense">
+		<P class="dense">FIXME: add proper description here.</P>
+	</DD>
+
+
+
+
+
+<A NAME="options.OrthogonalFolderOffset">
+	</A><DT class="dense"><B><A href="Wharf.html#options.OrthogonalFolderOffset">OrthogonalFolderOffset</A> <I>size</I></B></DT>
+	<DD class="dense">
+		<P class="dense">sets the offset of an opened folder relative to its parent orthogonal to the opening direction. In
+		other words this can be used to move the opened folder parallel to its parent</P>
+	</DD>
+
+
+
+<A NAME="options.Rows">
+	</A><DT class="dense"><B>Rows</B></DT>
+	<DD class="dense">
+		<P class="dense">Specifies the number of <I>rows</I> of buttons to be created. This will 
+		give your <B>Wharf</B> a horizontal layout, with the number of rows equal 
+		to the number specified in <I>rows</I>. If unspecified, the number of rows 
+		will be <A href="asimagexml.html#set">set</A> to 1.  If the <I>rows</I> are <A href="asimagexml.html#set">set</A> to a number greater than 1, 
+		then there will be that number of rows with enough columns to satisfy the 
+		requested number of buttons.  Only one of <I>*WharfRows</I> or 
+		<I>*WharfColumns</I> should be specified.</P>
+	</DD>
+
+
+<A NAME="options.ShapeToContents">
+	</A><DT class="dense"><B>ShapeToContents</B></DT>
+	<DD class="dense">
+		<P class="dense">Will cause Wharf to use X Shaped extentions and have a window of
+		non-rectangular shape. Shape is composed from the overall geometry of
+		buttons ( see <A href="Wharf.html#options.FitContents">FitContents</A> ), shape of the <A href="MyStyle.html#options.MyStyle">MyStyle</A> used to draw Wharf
+		<A href="asimagexml.html#background">background</A> ( <A href="asimagexml.html#if">if</A> <A href="MyStyle.html#options.BackPixmap">BackPixmap</A> 126 or 125 is used ), contents of each
+		button - such as swallowed app's shape, label and icons.</P>
+	</DD>
+
+
+<A NAME="options.ShowHints">
+	</A><DT class="dense"><B>ShowHints</B></DT>
+	<DD class="dense">
+		<P class="dense">FIXME: add proper description here.</P>
+		<P class="dense">See Also: 
+<A href="Balloon Contents.html#synopsis">Balloon Contents flags</A> for further details.</P>
+	</DD>
+
+
+<A NAME="options.ShowLabel">
+	</A><DT class="dense"><B>ShowLabel</B></DT>
+	<DD class="dense">
+		<P class="dense">Tells Wharf to render a label on each
+		of its buttons, effectively immitating the behaviour of
+		the discontinued Zharf module.</P>
+	</DD>
+
+
+<A NAME="options.Sound">
+	</A><DT class="dense"><B>Sound</B></DT>
+	<DD class="dense">
+		<P class="dense">FIXME: add proper description here.</P>
+		<P class="dense">See Also: 
+<A href="WharfSounds.html#synopsis">Wharf sound definition</A> for further details.</P>
+	</DD>
+
+
+<A NAME="options.StretchBackground">
+	</A><DT class="dense"><B>StretchBackground</B></DT>
+	<DD class="dense">
+		<P class="dense">This should allow for all kinds of skins where each button
+		      is just a part of large shaped figure.</P>
+	</DD>
+
+
+
+
+<A NAME="options.WithdrawStyle">
+	</A><DT class="dense"><B>WithdrawStyle</B></DT>
+	<DD class="dense">
+		<P class="dense">Specifies the circumstances under which button  3  should  cause
+		the  Wharf to withdraw to a corner. If style is 0, button 3 will
+		do nothing. If style is 1 (the default), a click on  any  button
+		in  the toplevel bar will cause Wharf to withdraw to the nearest
+		corner. If style is 2, a click on either the first or  the  last
+		button in the toplevel bar will cause the withdrawal.</P>
+	</DD>
+
+
+</DL></P></LI>
+</UL>
+
+
+
+<p><A href="preface.html">Preface</A>&nbsp;&nbsp;<A href="visualselect.html">Introduction</A>&nbsp;&nbsp;<A href="index.html">Topic index</A>&nbsp;&nbsp;<A href="Glossary.html">Glossary</A>&nbsp;&nbsp;<A href="#page_top">Back to Top</A>
+<hr>
+<p><FONT face="Verdana, Arial, Helvetica, sans-serif" size="-2">AfterStep version 2.2.11</a></FONT>
+</body>
+</html>

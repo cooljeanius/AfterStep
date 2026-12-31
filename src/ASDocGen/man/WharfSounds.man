@@ -1,0 +1,45 @@
+.\" t
+.\" @(#)WharfSounds.1		12/31/2026
+.TH WharfSounds 1 "AfterStep v.2.2.11" "Dec 31 2026" "AfterStep X11 window manager"
+.UC
+.SH NAME
+\fBWharfSounds\fP\ - types of events for which sound could be played by Wharf
+ Module:Wharf sound definition
+
+
+
+
+.SH CONFIGURATION OPTIONS
+
+.IP "close_folder"
+
+FIXME: add proper description here.
+
+
+.IP "close_main"
+
+FIXME: add proper description here.
+
+
+.IP "drop"
+
+FIXME: add proper description here.
+
+
+.IP "open_folder"
+
+FIXME: add proper description here.
+
+
+.IP "open_main"
+
+FIXME: add proper description here.
+
+
+.IP "push"
+
+FIXME: add proper description here.
+
+
+
+

@@ -1,0 +1,47 @@
+.\" t
+.\" @(#)AnimateTypes.1		12/31/2026
+.TH AnimateTypes 1 "AfterStep v.2.2.11" "Dec 31 2026" "AfterStep X11 window manager"
+.UC
+.SH NAME
+\fBAnimateTypes\fP\ - animation modes used in the Animate module's config
+ Animate Resize type
+
+
+
+
+.SH CONFIGURATION OPTIONS
+
+.IP "Flip"
+
+When iconified, windows will turn-over from top to bottom while shrinking.
+
+
+.IP "Random"
+
+When iconified, windows will shrink using a randomly selected animation type of either Flip, Turn, Twist, Zoom, or Zoom3D.
+
+
+.IP "Turn"
+
+When iconified, windows will revolve from left to right while shrinking.
+
+
+.IP "Twist"
+
+When iconified, windows will rotate counter-clockwise while shrinking.
+
+Note: The above mode "Twist" should not be confused with the Animate configuration option "AnimateTwist".
+
+
+.IP "Zoom"
+
+Windows will only shrink when iconified.
+
+
+.IP "Zoom3D"
+
+When iconified, windows will shrink with a 3D tunnel-effect.
+
+
+
+

@@ -1,0 +1,585 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head><meta http-equiv="content-type" content="text/html; charset=ISO-8859-1">
+<title>Custom Color Scheme</title>
+<style type="text/css">
+	<!--
+
+	body {
+        	margin-top: 5px;
+		background-repeat: repeat;
+	}
+
+	.copy {
+		margin-top: 10px;
+        	margin-left: 4%;
+        	margin-right: 4%;
+	}
+
+	.copy a:link, .copy a:visited {
+        	color:#0FF;
+        	text-decoration:none
+	}
+
+	.copy a:active, .copy a:hover {
+        	color:#FC3;
+        	text-decoration:underline
+	}
+
+	.copy2 {
+		margin-top: 10px;
+        	margin-left: 0;
+        	margin-right: 0;
+	}
+
+	.copy2 a:link, .copy a:visited {
+        	color:#0FF;
+        	text-decoration:none
+	}
+
+	.copy2 a:active, .copy a:hover {
+        	color:#FC3;
+        	text-decoration:underline
+	}
+
+	p.codeBlock {
+		background: #444444;
+		padding: 1em;
+		margin-left: 4em;
+		font-family:Tahoma, Arial, Verdana, Helvetica;
+		font-size:14px;
+	}
+	.container {
+		padding: -1em;
+		margin-left: 0em;
+		margin-right: 1em;
+		width: 100%;
+		background: #ccc;
+		border: 1px solid #000;
+		font-size:13px;
+	}
+	p.dense {
+		text-align: justify;
+		margin-top: 0em;
+		padding: 0em;
+		line-height: 110%;
+	}			       
+	p.sect_header
+	{
+    		background-color: #dddddd;
+    		color: #000000;
+    		text-align: right;
+    		font-size: 11pt;
+	}
+	p.refsect_header
+	{
+    		text-align: left;
+    		font-size: 14px;
+		line-height: 90%;
+	}
+	dl.dense {
+		padding: 0;
+		margin: 0;
+		font-size:14px;
+	}
+	ul.dense {
+	}
+	li.dense {
+		line-height: 110%;
+	}
+	dt.dense {
+		line-height: 110%;
+		text-align: bottom;
+	}
+	dd.dense {
+		font-size:14px;
+	}
+	-->
+</style>
+
+</head>
+<body>
+<A name="page_top"></A>
+<A href="preface.html">Preface</A>&nbsp;&nbsp;<A href="visualselect.html">Introduction</A>&nbsp;&nbsp;<A href="index.html">Topic index</A>&nbsp;&nbsp;<A href="Glossary.html">Glossary</A><p>
+<h1>Custom Color Scheme</h1><font size=4>defines color values for standard set of internal color names, to be used in other configuration files</font><hr>
+
+
+
+
+
+<UL><LI><A NAME="options"></A><h3>CONFIGURATION OPTIONS :</h3>
+<DL>
+
+<A NAME="options.Active">
+	</A><DT class="dense"><B>Active</B></DT>
+	<DD class="dense">
+		<P class="dense">Color that will be used for <A href="asimagexml.html#background">background</A> of different focused elemets, 
+such as focused window's titlebar, selected menu item, etc. This <A href="asimagexml.html#color">color</A> should be contrasting with <A href="ColorScheme.html#options.Base">Base</A>, <A href="ColorScheme.html#options.Inactive1">Inactive1</A> and <A href="ColorScheme.html#options.Inactive2">Inactive2</A> in <A href="ColorScheme.html#image_hues.hue_rotation">hue</A>, but similar in saturation.</P>
+	</DD>
+
+
+<A NAME="options.ActiveDark">
+	</A><DT class="dense"><B>ActiveDark</B></DT>
+	<DD class="dense">
+		<P class="dense">This <A href="asimagexml.html#color">color</A> should have slightly lesser value then <A href="ColorScheme.html#options.Active">Active</A> (be 5-10% darker).
+This is usefull when <A href="asimagexml.html#background">background</A> of focused titlebar is a <A href="asimagexml.html#gradient">gradient</A>.</P>
+	</DD>
+
+
+<A NAME="options.ActiveLight">
+	</A><DT class="dense"><B>ActiveLight</B></DT>
+	<DD class="dense">
+		<P class="dense">This <A href="asimagexml.html#color">color</A> should have slightly higher value then <A href="ColorScheme.html#options.Active">Active</A> (be 5-10% lighter).
+This is usefull when <A href="asimagexml.html#background">background</A> of focused titlebar is a <A href="asimagexml.html#gradient">gradient</A>.</P>
+	</DD>
+
+
+<A NAME="options.ActiveText">
+	</A><DT class="dense"><B>ActiveText</B></DT>
+	<DD class="dense">
+		<P class="dense">Color of the <A href="asimagexml.html#text">text</A> on focused titlebars. It should be in high value contrast with <A href="ColorScheme.html#options.Active">Active</A> <A href="asimagexml.html#color">color</A>.</P>
+	</DD>
+
+
+<A NAME="options.Angle">
+	</A><DT class="dense"><B>Angle</B></DT>
+	<DD class="dense">
+		<P class="dense">Defines angle on the <A href="ColorScheme.html#image_hues.hue_rotation">hue</A> circle between <A href="ColorScheme.html#options.Inactive1">Inactive1</A>, <A href="ColorScheme.html#options.Base">Base</A> and <A href="ColorScheme.html#options.Inactive2">Inactive2</A> colors in <A href="asimagexml.html#color">color</A> schemes, that are automagically calculated by AfterStep.
+Default angle is 30 degrees. <A href="MyBackground.html#options.Use">Use</A> smaller angle to make Inactive and <A href="ColorScheme.html#options.Base">Base</A> colors more similar.</P>
+	</DD>
+
+
+<A NAME="options.Base">
+	</A><DT class="dense"><B>Base</B></DT>
+	<DD class="dense">
+		<P class="dense">This <A href="asimagexml.html#color">color</A> is defining <A href="asimagexml.html#color">color</A> of the <A href="asimagexml.html#color">color</A> scheme. It will be used for desktop <A href="asimagexml.html#background">background</A>.
+When AfterStep is allowed to calculate <A href="asimagexml.html#color">color</A> scheme automagically - it will use this <A href="asimagexml.html#color">color</A> in conjunction with the <A href="ColorScheme.html#options.Angle">Angle</A> value as base of calculations.</P>
+	</DD>
+
+
+<A NAME="options.BaseDark">
+	</A><DT class="dense"><B>BaseDark</B></DT>
+	<DD class="dense">
+		<P class="dense">Color that should be about 10% darker then the <A href="ColorScheme.html#options.Base">Base</A> <A href="asimagexml.html#color">color</A>, but have similar <A href="ColorScheme.html#image_hues.hue_rotation">hue</A> and saturation.
+Usefull for drawing gradiented desktop <A href="asimagexml.html#background">background</A>.</P>
+	</DD>
+
+
+<A NAME="options.BaseLight">
+	</A><DT class="dense"><B>BaseLight</B></DT>
+	<DD class="dense">
+		<P class="dense">Color that should be about 10% lighter then the <A href="ColorScheme.html#options.Base">Base</A> <A href="asimagexml.html#color">color</A>, but have similar <A href="ColorScheme.html#image_hues.hue_rotation">hue</A> and saturation.
+Usefull for drawing gradiented desktop <A href="asimagexml.html#background">background</A>.</P>
+	</DD>
+
+
+<A NAME="options.Cursor">
+	</A><DT class="dense"><B>Cursor</B></DT>
+	<DD class="dense">
+		<P class="dense">This <A href="asimagexml.html#color">color</A> will be used for pmouse pointer, and it should be in high contrast with all the other colors.</P>
+	</DD>
+
+
+<A NAME="options.DisabledText">
+	</A><DT class="dense"><B>DisabledText</B></DT>
+	<DD class="dense">
+		<P class="dense">Color of the <A href="asimagexml.html#text">text</A> of disabled menu items. Should be very similar to menu item's <A href="asimagexml.html#background">background</A> <A href="asimagexml.html#color">color</A>.</P>
+	</DD>
+
+
+<A NAME="options.HighActive">
+	</A><DT class="dense"><B>HighActive</B></DT>
+	<DD class="dense">
+		<P class="dense">Used for focused menus. Should be similar to <A href="ColorScheme.html#options.Active">Active</A> <A href="asimagexml.html#color">color</A>, but somewhat lighter.</P>
+	</DD>
+
+
+<A NAME="options.HighActiveBack">
+	</A><DT class="dense"><B>HighActiveBack</B></DT>
+	<DD class="dense">
+		<P class="dense">Used for current menu item's <A href="asimagexml.html#background">background</A>. Should be similar, but somewhat brighter them <A href="ColorScheme.html#options.Active">Active</A> <A href="asimagexml.html#color">color</A>.</P>
+	</DD>
+
+
+<A NAME="options.HighActiveBackDark">
+	</A><DT class="dense"><B>HighActiveBackDark</B></DT>
+	<DD class="dense">
+		<P class="dense">Should be 10% darker then <A href="ColorScheme.html#options.HighActiveBack">HighActiveBack</A> <A href="asimagexml.html#color">color</A>. Usefull for gradiented <A href="asimagexml.html#background">background</A> of selected menu item.</P>
+	</DD>
+
+
+<A NAME="options.HighActiveBackLight">
+	</A><DT class="dense"><B>HighActiveBackLight</B></DT>
+	<DD class="dense">
+		<P class="dense">Should be 10% lighter then <A href="ColorScheme.html#options.HighActiveBack">HighActiveBack</A> <A href="asimagexml.html#color">color</A>. Usefull for gradiented <A href="asimagexml.html#background">background</A> of selected menu item.</P>
+	</DD>
+
+
+<A NAME="options.HighActiveDark">
+	</A><DT class="dense"><B>HighActiveDark</B></DT>
+	<DD class="dense">
+		<P class="dense">Should be 10% darker then <A href="ColorScheme.html#options.HighActive">HighActive</A> <A href="asimagexml.html#color">color</A>. Usefull for gradiented <A href="asimagexml.html#background">background</A> of focused menu titlebar.</P>
+	</DD>
+
+
+<A NAME="options.HighActiveLight">
+	</A><DT class="dense"><B>HighActiveLight</B></DT>
+	<DD class="dense">
+		<P class="dense">Should be 10% lighter then <A href="ColorScheme.html#options.HighActive">HighActive</A> <A href="asimagexml.html#color">color</A>. Usefull for gradiented <A href="asimagexml.html#background">background</A> of focused menu titlebar.</P>
+	</DD>
+
+
+<A NAME="options.HighActiveText">
+	</A><DT class="dense"><B>HighActiveText</B></DT>
+	<DD class="dense">
+		<P class="dense">Color to be used for drawing <A href="asimagexml.html#text">text</A> on focused menu titlebar. Should be in high contrast with <A href="ColorScheme.html#options.HighActive">HighActive</A> <A href="asimagexml.html#color">color</A>.</P>
+	</DD>
+
+
+<A NAME="options.HighInactive">
+	</A><DT class="dense"><B>HighInactive</B></DT>
+	<DD class="dense">
+		<P class="dense">Used for unfocused menus. Should be similar to <A href="ColorScheme.html#options.Inactive1">Inactive1</A> <A href="asimagexml.html#color">color</A>, but somewhat lighter.</P>
+	</DD>
+
+
+<A NAME="options.HighInactiveBack">
+	</A><DT class="dense"><B>HighInactiveBack</B></DT>
+	<DD class="dense">
+		<P class="dense">Used for inactive menu item's <A href="asimagexml.html#background">background</A>. Should be similar, but somewhat brighter them <A href="ColorScheme.html#options.HighInactive">HighInactive</A> <A href="asimagexml.html#color">color</A>.</P>
+	</DD>
+
+
+<A NAME="options.HighInactiveBackDark">
+	</A><DT class="dense"><B>HighInactiveBackDark</B></DT>
+	<DD class="dense">
+		<P class="dense">Should be 10% darker then <A href="ColorScheme.html#options.HighInactiveBack">HighInactiveBack</A> <A href="asimagexml.html#color">color</A>. Usefull for gradiented <A href="asimagexml.html#background">background</A> of inactive menu item.</P>
+	</DD>
+
+
+<A NAME="options.HighInactiveBackLight">
+	</A><DT class="dense"><B>HighInactiveBackLight</B></DT>
+	<DD class="dense">
+		<P class="dense">Should be 10% lighter then <A href="ColorScheme.html#options.HighInactiveBack">HighInactiveBack</A> <A href="asimagexml.html#color">color</A>. Usefull for gradiented <A href="asimagexml.html#background">background</A> of inactive menu item.</P>
+	</DD>
+
+
+<A NAME="options.HighInactiveDark">
+	</A><DT class="dense"><B>HighInactiveDark</B></DT>
+	<DD class="dense">
+		<P class="dense">Should be 10% darker then <A href="ColorScheme.html#options.HighInactive">HighInactive</A> <A href="asimagexml.html#color">color</A>. Usefull for gradiented <A href="asimagexml.html#background">background</A> of inactive menu titlebars.</P>
+	</DD>
+
+
+<A NAME="options.HighInactiveLight">
+	</A><DT class="dense"><B>HighInactiveLight</B></DT>
+	<DD class="dense">
+		<P class="dense">Should be 10% lighter then <A href="ColorScheme.html#options.HighInactive">HighInactive</A> <A href="asimagexml.html#color">color</A>. Usefull for gradiented <A href="asimagexml.html#background">background</A> of inactive menu titlebars.</P>
+	</DD>
+
+
+<A NAME="options.HighInactiveText">
+	</A><DT class="dense"><B>HighInactiveText</B></DT>
+	<DD class="dense">
+		<P class="dense">Color of the <A href="asimagexml.html#text">text</A> on unfocused menu titlebar. Should be highly contrasting with <A href="ColorScheme.html#options.HighInactive">HighInactive</A> <A href="asimagexml.html#color">color</A>.</P>
+	</DD>
+
+
+<A NAME="options.Inactive1">
+	</A><DT class="dense"><B>Inactive1</B></DT>
+	<DD class="dense">
+		<P class="dense">Primary <A href="asimagexml.html#color">color</A> used for unfocused window titlebar's <A href="asimagexml.html#background">background</A>.</P>
+	</DD>
+
+
+<A NAME="options.Inactive1Dark">
+	</A><DT class="dense"><B>Inactive1Dark</B></DT>
+	<DD class="dense">
+		<P class="dense">Should be 10% darker then <A href="ColorScheme.html#options.Inactive1">Inactive1</A>. Usefull for gradiented <A href="asimagexml.html#background">background</A> of unfocused windows.</P>
+	</DD>
+
+
+<A NAME="options.Inactive1Light">
+	</A><DT class="dense"><B>Inactive1Light</B></DT>
+	<DD class="dense">
+		<P class="dense">Should be 10% lighter then <A href="ColorScheme.html#options.Inactive1">Inactive1</A>. Usefull for gradiented <A href="asimagexml.html#background">background</A> of unfocused windows.</P>
+	</DD>
+
+
+<A NAME="options.Inactive2">
+	</A><DT class="dense"><B>Inactive2</B></DT>
+	<DD class="dense">
+		<P class="dense">Secondary <A href="asimagexml.html#color">color</A> used for unfocused window titlebar's <A href="asimagexml.html#background">background</A>. Should be used for unfocused sticky windows.</P>
+	</DD>
+
+
+<A NAME="options.Inactive2Dark">
+	</A><DT class="dense"><B>Inactive2Dark</B></DT>
+	<DD class="dense">
+		<P class="dense">Should be 10% darker then <A href="ColorScheme.html#options.Inactive2">Inactive2</A>. Usefull for gradiented <A href="asimagexml.html#background">background</A> of sticky windows.</P>
+	</DD>
+
+
+<A NAME="options.Inactive2Light">
+	</A><DT class="dense"><B>Inactive2Light</B></DT>
+	<DD class="dense">
+		<P class="dense">Should be 10% lighter then <A href="ColorScheme.html#options.Inactive2">Inactive2</A>. Usefull for gradiented <A href="asimagexml.html#background">background</A> of sticky windows.</P>
+	</DD>
+
+
+<A NAME="options.InactiveText1">
+	</A><DT class="dense"><B>InactiveText1</B></DT>
+	<DD class="dense">
+		<P class="dense">Color of the <A href="asimagexml.html#text">text</A> on unfocused titlebars. Should be highly contrasting with <A href="ColorScheme.html#options.Inactive1">Inactive1</A>.</P>
+	</DD>
+
+
+<A NAME="options.InactiveText2">
+	</A><DT class="dense"><B>InactiveText2</B></DT>
+	<DD class="dense">
+		<P class="dense">Color of the <A href="asimagexml.html#text">text</A> on sticky titlebars. Should be highly contrasting with <A href="ColorScheme.html#options.Inactive2">Inactive2</A>.</P>
+	</DD>
+
+
+</DL></P></LI>
+</UL>
+
+<A NAME="overview"><UL>
+</A>
+<A NAME="description"><LI><p class="refsect_header"><B>DESCRIPTION</B></p></A>
+<P class="dense">AfterStep <A href="asimagexml.html#color">color</A> schemes are supposed to ease the pain of assembling <A href="asimagexml.html#set">set</A> of colors that go well with each other,
+while providing additional flexibility while designing custom looks/themes. 
+</P><P class="dense">
+AfterStep Colorscheme is a standard <A href="asimagexml.html#set">set</A> of <A href="asimagexml.html#color">color</A> names, that may have different <A href="asimagexml.html#color">color</A> values assigned to them.
+This <A href="asimagexml.html#color">color</A> names are used in defining Look and in XML images. 
+By assigning different <A href="asimagexml.html#color">color</A> values to teh same <A href="asimagexml.html#color">color</A> names it is possible to instantly change colors throughout entire Look, 
+without altering any images or configuration files.
+</P><P class="dense">
+Not all of the Colorscheme colors have to be explicitely defined. Only the <A href="ColorScheme.html#options.Base">Base</A> <A href="asimagexml.html#color">color</A> is important. 
+AfterStep is capable of autogeneration of good-looking colorscheme, from this single <A href="asimagexml.html#color">color</A>.
+Explicit <A href="asimagexml.html#color">color</A> definition in colorscheme file will override any automatic choice. 
+Example of this is the NeXTish colorscheme, where all of the colors are customized.
+If grayscale <A href="asimagexml.html#color">color</A> is choosen for <A href="ColorScheme.html#options.Base">Base</A> - it will generate grayscale colorscheme, where different shades of gray 
+are used for different colors.
+</P><P class="dense">
+Selected colorscheme file is loaded by all modules and afterstep proper. 
+Whenever new colorscheme is selected - it triggers reloading of the Look file and all image files.
+</P><P class="dense">
+All of the supplied Look files had been written to take advantage of the AfterStep colorschemes.
+</P><P class="dense">
+Please read below for more details on how colorschemes are generated and other <A href="asimagexml.html#color">color</A>-related topics :
+</P><P class="dense">
+</P>
+
+<A NAME="harmonious_colors"><UL><p class="refsect_header"><B>HARMONIOUS COLORS</B></p></A>
+<P class="dense">
+Task of selecting a <A href="asimagexml.html#set">set</A> of matching colors is a serious matter, and it was studied by artists and designers for centuries.
+AS the result there are certain rules developed to simplify this task. 
+</P>
+<P class="dense">Firstly, instead of selecting colors in Red/Green/Blue colorspace, matching colors should be selected using 
+Hue/Saturation/Value (HSV) colorspace. Color hues are the most important characteristic of the <A href="asimagexml.html#color">color</A>,
+and is measured in degrees from 0(red hue) to 60(yellow hue) to 120(green hue) to 180(cyan hue) to 240(blue hue) to 300(purple hue) and then to 360 which is the same <A href="ColorScheme.html#image_hues.hue_rotation">hue</A> as 0 - <A href="ColorScheme.html#color_values.red">red</A>.
+Hues could be placed on a so called <A href="asimagexml.html#color">color</A> circle, making it easier to choose matching colors.
+</P>
+<P class="dense">There are two main approaches to selecting <A href="asimagexml.html#color">color</A> scheme - single <A href="ColorScheme.html#image_hues.hue_rotation">hue</A>, or several hues. 
+</P>
+<P class="dense">Single <A href="ColorScheme.html#image_hues.hue_rotation">hue</A> colors differ in its saturation, and usually allow for a soothing, simple theme. 
+Such theme could be pleasant to look at, but it lacks in excitement, and makes it difficult to distinguish between different elements.
+</P>
+<P class="dense">Using several hues makes theme a bit more exciting, and adds more visual cues to the screen, providing for 
+easier operation, and allowing user to relax eye muscles, resulting in better ergonomics.
+Accordingly this is the approach that should be used for user interface colors. 
+Now how to select hues that compose harmonious theme? 
+The rule of the thumb is that hues that are <A href="WharfSounds.html#options.close_folder">close</A> to each other on <A href="asimagexml.html#color">color</A> circle go well with each other, while those, located
+on opposing sides of the circle, create contrasting effect. 
+</P>
+<P class="dense">AfterStep addresses the task of selecting harmonious colors, 
+by generating a <A href="asimagexml.html#set">set</A> of colors from a single <A href="asimagexml.html#color">color</A> using designer rules.
+</P>
+</UL>
+
+
+<A NAME="image_hues"><UL><p class="refsect_header"><B>IMAGE HUES</B></p></A>
+<P class="dense">Look of the screen (aka Theme), includes numerous images, such as icons, backgrounds, bars, etc. 
+Each such image may have one or several dominating hues, which brings us back to the task of matching hues, in order to 
+achieve harmonious look.
+</P>
+<P class="dense">The rule of the thumb to follow here is that, each image on any particular interface element, such as titlebar, should have at least one dominating <A href="ColorScheme.html#image_hues.hue_rotation">hue</A> to be the same as
+the <A href="ColorScheme.html#image_hues.hue_rotation">hue</A> of the <A href="asimagexml.html#background">background</A> of this element.
+</P>
+<P class="dense">There are several way to make sure that <A href="ColorScheme.html#image_hues.hue_rotation">hue</A> of the image matches that of the <A href="asimagexml.html#background">background</A> : 
+</P>
+<DL class="dense">
+
+<A NAME="image_hues.tinting">
+</A><DT class="dense"><B>tinting</B></DT><DD class="dense">
+If an image has single dominating <A href="ColorScheme.html#image_hues.hue_rotation">hue</A>, it could be converted to grayscale and then tinted with the <A href="asimagexml.html#color">color</A> of the <A href="asimagexml.html#background">background</A>.
+</DD>
+
+<A NAME="image_hues.hue_rotation">
+</A><DT class="dense"><B><A href="ColorScheme.html#image_hues.hue_rotation">hue</A> rotation</B></DT><DD class="dense">
+If an image has several hues, or a <A href="ColorScheme.html#image_hues.hue_rotation">hue</A> and some grayscale parts - its hues could be rotated, by converting image into HSV colorspace,
+changing range of hues, and then converting image back into <A href="ColorScheme.html#color_values.rgb">RGB</A> colorspace.
+</DD>
+
+<A NAME="image_hues.superimposition">
+</A><DT class="dense"><B>superimposition</B></DT><DD class="dense">
+Also image hues may be altered by superimposing it over the <A href="asimagexml.html#background">background</A> image using allanon composition method, 
+where each pixel is substituted with the average of image's pixel value and <A href="asimagexml.html#background">background</A>'s pixel value.
+</DD> 
+</DL>
+<P class="dense">AfterStep addresses the task of changing hues of images using XML image scripting.
+See 
+<A href="asimagexml.html">asimagexml</A> for more on that.
+</P>
+</UL>
+
+
+<A NAME="color_names"><UL><p class="refsect_header"><B>COLOR NAMES</B></p></A>
+<P class="dense">
+AfterStep Colorscheme <A href="asimagexml.html#color">color</A> names could be separated in several categories : 
+</P>
+<DL class="dense">
+
+<A NAME="color_names.fore_back">
+</A><DT class="dense"><B><A href="ColorScheme.html#color_names.fore_back">Foreground</A> and Background</B></DT><DD class="dense">
+<A href="ColorScheme.html#color_names.fore_back">Foreground</A> colors are used to render <A href="asimagexml.html#text">text</A>, while <A href="asimagexml.html#background">background</A> colors make up a backdrop for that <A href="asimagexml.html#text">text</A>.
+Now there are several constraints on foreground colors - they should be contrasting with backgrounds, 
+and it is always better to constrain foreground colors to black and white, as colored <A href="asimagexml.html#text">text</A> tends to &quot;bleed&quot; ontop <A href="asimagexml.html#background">background</A>, 
+making it less eligible. Another problem with foreground being colorfull is that it increases strain on user's eyes, 
+forcing them to adapt to too many different contrasting colors.
+</DD>
+
+<A NAME="color_names.active_inactive">
+</A><DT class="dense"><B><A href="ColorScheme.html#options.Base">Base</A>, <A href="ColorScheme.html#options.Active">Active</A> and Inactive</B></DT><DD class="dense">
+General <A href="asimagexml.html#color">color</A> theme of the screen is determined by <A href="asimagexml.html#background">background</A>. 
+Accordingly we term it a <A href="ColorScheme.html#options.Base">Base</A> <A href="asimagexml.html#color">color</A>, and determine the rest of the colors as relation to it.
+Now at any given time there could be one element that is focused and active, while other are off focus and should 
+assume lower visibility. We define <A href="ColorScheme.html#options.Active">Active</A> colors to be used with focused items (should be contrasting with the <A href="ColorScheme.html#options.Base">Base</A> color). 
+We also define Inactive colors to be used with off-focus items (its a good idea to make them analogues to the <A href="ColorScheme.html#options.Base">Base</A> color). 
+Now as we may have 2 kinds of off-focus windows (sticky and non-sticky ), we actually define 2 Inactive colors: <A href="ColorScheme.html#options.Inactive1">Inactive1</A> and <A href="ColorScheme.html#options.Inactive2">Inactive2</A>.
+</DD>
+
+<A NAME="color_names.grads">
+</A><DT class="dense"><B><A href="ColorScheme.html#color_names.grads">Gradient</A> colors</B></DT><DD class="dense">
+Gradients create very appealing look when used to <A href="asimagexml.html#color">color</A> titlebars and other interface elements. 
+Generally its a good idea to use colors of the same <A href="ColorScheme.html#image_hues.hue_rotation">hue</A>, but having different intensity. 
+To denote colors designated for gradients we add Dark/Light postfix to <A href="asimagexml.html#color">color</A> names.
+</DD>
+</DL>
+</UL>
+
+
+<A NAME="color_values"><UL><p class="refsect_header"><B>COLOR VALUES</B></p></A>
+<P class="dense">
+AfterStep supports extremely flexible and extensive ways to define <A href="asimagexml.html#color">color</A> value. 
+Standard approach is to use #RRGGBB notation. 
+In addition to that, AfterStep supports the following notations :  
+</P>
+
+<DL class="dense">
+
+<A NAME="color_values.rgb">
+</A><DT class="dense"><B>#RGB</B></DT><DD class="dense">
+Same as #RRGGBB, only using 4bit values for components. For example #F84 is the same as #F08040.
+</DD>
+
+<A NAME="color_values.argb">
+</A><DT class="dense"><B>#ARGB</B></DT><DD class="dense">
+This is the same as #<A href="ColorScheme.html#color_values.rgb">RGB</A> plus Alpha value is added (Alpha value defines opacity of the color).
+</DD>
+
+<A NAME="color_values.aarrggbb">
+</A><DT class="dense"><B>#AARRGGBB</B></DT><DD class="dense">
+This is the same as #RRGGBB plus 8-bit Alpha value is added.
+</DD>
+
+<A NAME="color_values.hsv_func">
+</A><DT class="dense"><B>hsv(hue,saturation,value)</B></DT><DD class="dense">
+Defines <A href="asimagexml.html#color">color</A> using HSV colorspace <A href="ColorScheme.html#image_hues.hue_rotation">hue</A> is measured from 0 to 360 degrees, saturation and value are measured from 0 to 100.
+</DD>
+
+<A NAME="color_values.rgb_func">
+</A><DT class="dense"><B>rgb(red,<A href="ColorScheme.html#color_values.green">green</A>,blue)</B></DT><DD class="dense">
+Defines <A href="asimagexml.html#color">color</A> in <A href="ColorScheme.html#color_values.rgb">RGB</A> colorspace. Similar to #RRGGBB form, but values are not in hex, but in decimals (from 0 to 255). 
+It also allows for nested expressions, such as : rgb(128,128,blue(Base)). 
+</DD>
+
+<A NAME="color_values.ahsv_func">
+</A><DT class="dense"><B>ahsv(alpha,<A href="ColorScheme.html#image_hues.hue_rotation">hue</A>,saturation,value)</B></DT><DD class="dense">
+Same as hsv(), but also adds Alpha channel.
+</DD>
+
+<A NAME="color_values.argb_func">
+</A><DT class="dense"><B>argb(alpha,<A href="ColorScheme.html#color_values.red">red</A>,<A href="ColorScheme.html#color_values.green">green</A>,blue)</B></DT><DD class="dense">
+Same as argb(), but also adds Alpha channel.
+</DD>
+
+<A NAME="color_values.hue">
+</A><DT class="dense"><B>hue(hue,color)</B></DT><DD class="dense">
+Alters <A href="ColorScheme.html#image_hues.hue_rotation">hue</A> of the given predefined <A href="asimagexml.html#color">color</A>, preserving its saturation and value.
+</DD>
+
+<A NAME="color_values.sat">
+</A><DT class="dense"><B>sat(saturation,color)</B></DT><DD class="dense">
+Alters saturation of the given predefined <A href="asimagexml.html#color">color</A>.
+</DD>
+
+<A NAME="color_values.val">
+</A><DT class="dense"><B>val(value,color)</B></DT><DD class="dense">
+Alters value of the given predefined <A href="asimagexml.html#color">color</A>.
+</DD>
+
+<A NAME="color_values.alpha">
+</A><DT class="dense"><B>alpha(alpha,color)</B></DT><DD class="dense">
+Alters <A href="ColorScheme.html#color_values.alpha">alpha</A> of the given predefined <A href="asimagexml.html#color">color</A>. This is usefull to make colors from colorscheme semi-transparent.
+</DD>
+
+<A NAME="color_values.red">
+</A><DT class="dense"><B>red(red,color)</B></DT><DD class="dense">
+Alters <A href="ColorScheme.html#color_values.red">red</A> channel value of the given predefined <A href="asimagexml.html#color">color</A>.
+</DD>
+
+<A NAME="color_values.green">
+</A><DT class="dense"><B>green(green,color)</B></DT><DD class="dense">
+Alters <A href="ColorScheme.html#color_values.green">green</A> channel value of the given predefined <A href="asimagexml.html#color">color</A>.
+</DD>
+
+<A NAME="color_values.blue">
+</A><DT class="dense"><B>blue(blue,color)</B></DT><DD class="dense">
+Alters <A href="ColorScheme.html#color_values.blue">blue</A> channel value of the given predefined <A href="asimagexml.html#color">color</A>.
+</DD>
+</DL>
+<P class="dense">
+</P>
+<P class="dense"> <B>Example : </B> <div class="container">
+<PRE>
+#This could be used in colorscheme definition : 
+
+<A href="ColorScheme.html#options.Inactive1">Inactive1</A> #FF5C5B66  		# or ahsv(255,245,10,40) or argb(255,92,91,102)
+
+#This could be used in <A href="MyStyle.html#options.MyStyle">MyStyle</A> definition in the look. 
+#That makes Sticky window's titlebar semi-transparent: 
+
+<A href="MyStyle.html#options.BackMultiGradient">BackMultiGradient</A>   6 alpha(50,Inactive2Dark) 0.0 alpha(50,Inactive2Light) 1.0</PRE>
+</div><br></p>
+</UL>
+</LI>
+
+</UL>
+
+
+<A NAME="footnotes"><UL>
+</A><P class="dense">Actuall usage of colors is defined in AfterStep look file, in <A href="MyStyle.html#options.MyStyle">MyStyle</A> definitions. 
+Also all ColorScheme colors could be used in AfterStep XML images, similarly to standard X <A href="asimagexml.html#color">color</A> aliases.
+It is also possible to use different aspects of each <A href="asimagexml.html#color">color</A>  - <A href="ColorScheme.html#color_values.red">red</A>, <A href="ColorScheme.html#color_values.green">green</A>, <A href="ColorScheme.html#color_values.blue">blue</A> and <A href="ColorScheme.html#color_values.alpha">alpha</A>, <A href="ColorScheme.html#image_hues.hue_rotation">hue</A>, saturation and value individualy.
+For each <A href="asimagexml.html#color">color</A> there are 6 variables defined using following sytax: $ascs.colorname.component . 
+For example $ascs.<A href="ColorScheme.html#options.Active">Active</A>.<A href="ColorScheme.html#image_hues.hue_rotation">hue</A> represents <A href="ColorScheme.html#image_hues.hue_rotation">hue</A> of the <A href="ColorScheme.html#options.Active">Active</A> <A href="asimagexml.html#color">color</A>. This is usefull while doing transformations (tinting, <A href="asimagexml.html#hsv">hsv</A>, etc ) in 
+AfterStep XML images.</P>
+  
+</UL>
+<p><A href="preface.html">Preface</A>&nbsp;&nbsp;<A href="visualselect.html">Introduction</A>&nbsp;&nbsp;<A href="index.html">Topic index</A>&nbsp;&nbsp;<A href="Glossary.html">Glossary</A>&nbsp;&nbsp;<A href="#page_top">Back to Top</A>
+<hr>
+<p><FONT face="Verdana, Arial, Helvetica, sans-serif" size="-2">AfterStep version 2.2.11</a></FONT>
+</body>
+</html>
