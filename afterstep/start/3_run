@@ -1,2 +1,2 @@
-Exec "Run ..." ASRun --myname "Run command using AfterStep" &
+ExecInTerm "Run ..." -n "Run Command" &
 SmallMiniPixmap "normal/Run"

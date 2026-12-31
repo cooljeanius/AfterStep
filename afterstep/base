@@ -8,7 +8,7 @@
 ##########################################################################
 # Directories
 #
-ModulePath		/opt/local/bin
+ModulePath		/usr/local/bin
 IconPath		/opt/local/include/X11/bitmaps/
 FontPath                $HOME/.afterstep/desktop/fonts/:${prefix}/share/afterstep/desktop/fonts/:/usr/share/fonts/default/TrueType/:/usr/share/fonts/truetype/freefont/:/opt/local/lib/X11/fonts/TTF
 PixmapPath		$HOME/.afterstep/desktop/icons/:${prefix}/share/afterstep/desktop/icons/:$HOME/.afterstep/desktop/:${prefix}/share/afterstep/desktop/:$HOME/.afterstep/desktop/buttons/:${prefix}/share/afterstep/desktop/buttons/:$HOME/.afterstep/backgrounds/:${prefix}/share/afterstep/backgrounds/:/opt/local/include/X11/pixmaps/:/usr/share/pixmaps/:/usr/share/icons/hicolor/48x48/apps/

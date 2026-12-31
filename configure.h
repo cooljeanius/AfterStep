@@ -41,11 +41,11 @@
 #define DEFAULT_WINDOW_WAIT_TIMEOUT		1000  /* mlsec */
 
 #define VERSION					"2.2.11"
-#define CANONICAL_BUILD			"x86_64-apple-darwin11.4.2"
-#define CANONICAL_BUILD_OS		"darwin11.4.2"
+#define CANONICAL_BUILD			"x86_64-apple-darwin25.6.0"
+#define CANONICAL_BUILD_OS		"darwin25.6.0"
 #define CANONICAL_BUILD_CPU		"x86_64"
 #define CANONICAL_BUILD_VENDOR	"apple"
-#define AFTER_BIN_DIR	"/opt/local/bin"
+#define AFTER_BIN_DIR	"/usr/local/bin"
 #define AFTER_MAN_DIR	"${prefix}/share/man/man1"
 #define AFTER_DOC_DIR	"${prefix}/share/afterstep/doc"
 #define DEFAULT_ICON_DIR "/opt/local/include/X11/bitmaps"
