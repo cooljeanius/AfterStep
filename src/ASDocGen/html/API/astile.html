@@ -1,0 +1,332 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head><meta http-equiv="content-type" content="text/html; charset=ISO-8859-1">
+<title>AFTERImage example 3: Image tiling/croping</title>
+<style type="text/css">
+	<!--
+
+	body {
+        	margin-top: 5px;
+		background-repeat: repeat;
+	}
+
+	.copy {
+		margin-top: 10px;
+        	margin-left: 4%;
+        	margin-right: 4%;
+	}
+
+	.copy a:link, .copy a:visited {
+        	color:#0FF;
+        	text-decoration:none
+	}
+
+	.copy a:active, .copy a:hover {
+        	color:#FC3;
+        	text-decoration:underline
+	}
+
+	.copy2 {
+		margin-top: 10px;
+        	margin-left: 0;
+        	margin-right: 0;
+	}
+
+	.copy2 a:link, .copy a:visited {
+        	color:#0FF;
+        	text-decoration:none
+	}
+
+	.copy2 a:active, .copy a:hover {
+        	color:#FC3;
+        	text-decoration:underline
+	}
+
+	p.codeBlock {
+		background: #444444;
+		padding: 1em;
+		margin-left: 4em;
+		font-family:Tahoma, Arial, Verdana, Helvetica;
+		font-size:14px;
+	}
+	.container {
+		padding: -1em;
+		margin-left: 0em;
+		margin-right: 1em;
+		width: 100%;
+		background: #ccc;
+		border: 1px solid #000;
+		font-size:13px;
+	}
+	p.dense {
+		text-align: justify;
+		margin-top: 0em;
+		padding: 0em;
+		line-height: 110%;
+	}			       
+	p.sect_header
+	{
+    		background-color: #dddddd;
+    		color: #000000;
+    		text-align: right;
+    		font-size: 11pt;
+	}
+	p.refsect_header
+	{
+    		text-align: left;
+    		font-size: 14px;
+		line-height: 90%;
+	}
+	dl.dense {
+		padding: 0;
+		margin: 0;
+		font-size:14px;
+	}
+	ul.dense {
+	}
+	li.dense {
+		line-height: 110%;
+	}
+	dt.dense {
+		line-height: 110%;
+		text-align: bottom;
+	}
+	dd.dense {
+		font-size:14px;
+	}
+	-->
+</style>
+
+</head>
+<body>
+<A name="page_top"></A>
+<A href="../preface.html">Preface</A>&nbsp;&nbsp;<A href="../visualselect.html">Introduction</A>&nbsp;&nbsp;<A href="../index.html">Main index</A>&nbsp;&nbsp;<A href="index.html">API Topic index</A>&nbsp;&nbsp;<A href="Glossary.html">API Glossary</A><p>
+<h1>AFTERImage example 3: Image tiling/croping</h1><font size=4>demonstrates image tiling/cropping and tinting</font><hr>
+
+<A NAME="libAfterImage/tutorials/ASTile"><UL><p class="sect_header"><B>libAfterImage/tutorials/ASTile</B></p></A><LI><p class="refsect_header"><B>NAME</B></p>
+<A NAME="ASTile"></A><B>ASTile</B><P class="dense"></P></LI><LI><p class="refsect_header"><B>SYNOPSIS</B></p><PRE>Simple program based on <A href="afterimage.html#libAfterImage">libAfterImage</A> to <A href="asimagexml.html#tile">tile</A> and <A href="blender.html#tint_scanlines()">tint</A> image.
+</PRE></LI><LI><p class="refsect_header"><B>DESCRIPTION</B></p><PRE>All we want to do here is to <A href="asimage.html#get_asimage_chanmask()">get</A> image filename, <A href="blender.html#tint_scanlines()">tint</A> <A href="asimagexml.html#color">color</A> and
+desired geometry from the command line. We then load this image, and
+proceed on to tiling it based on parameters. Tiling geometry
+specifies rectangular shape on limitless plane on which original
+image is tiled. While we are at tiling the image we also <A href="blender.html#tint_scanlines()">tint</A> it to
+specified <A href="asimagexml.html#color">color</A>, or to some random <A href="blender.html#value_scanlines()">value</A> derived from the current
+time in seconds elapsed since 1971.
+We then display the result in simple window.
+After that we would want to <A href="common.html#wait_closedown()">wait</A>, until user closes our window.
+
+In this tutorial we will only explain new steps, not described in
+previous tutorial. New steps described in this tutorial are :
+<A href="astile.html#ASTile">ASTile</A>.1. Parsing <A href="asvisual.html#ARGB32">ARGB32</A> tinting <A href="asimagexml.html#color">color</A>.
+<A href="astile.html#ASTile">ASTile</A>.2. Parsing geometry spec.
+<A href="astile.html#ASTile">ASTile</A>.3. Tiling and tinting <A href="asimage.html#ASImage">ASImage</A>.
+</PRE></LI><LI><p class="refsect_header"><B>SEE ALSO</B></p><PRE><A href="asview.html#ASView">ASView</A> - explanation of basic steps needed to use <A href="afterimage.html#libAfterImage">libAfterImage</A> and
+         some other simple things.
+</PRE></LI><LI><p class="refsect_header"><B>SOURCE</B></p><P class="dense"><div class="container"><PRE>
+
+#include &quot;../afterbase.h&quot;
+#include &quot;../afterimage.h&quot;
+#include &quot;common.h&quot;
+
+void usage()
+{
+    printf( &quot;Usage: astile [-h]|[[-g geometry][-t tint_color] image]\n&quot;);
+    printf( &quot;Where: image    - source image filename.\n&quot;);
+    printf( &quot;       geometry - width and height of the resulting image,\n&quot;);
+    printf( &quot;                  and x, y of the origin of the tiling on &quot;
+            &quot;source image.\n&quot;);
+    printf( &quot;       tint_color - <A href="asimagexml.html#color">color</A> to <A href="blender.html#tint_scanlines()">tint</A> image with.( defaults to &quot;
+            &quot;current time :)\n&quot;);
+}
+
+int main(int argc, char* argv[])
+{
+    Window w ;
+    Display *dpy = NULL;
+    <A href="asvisual.html#ASVisual">ASVisual</A> *asv ;
+    int <A href="blender.html#screen_scanlines()">screen</A> = 0, depth = 0;
+    char *image_file = &quot;rose512.jpg&quot; ;
+    <A href="asvisual.html#ARGB32">ARGB32</A> tint_color = time(NULL);
+    int tile_x, tile_y, geom_flags = 0;
+    unsigned int tile_width, tile_height ;
+    <A href="asimage.html#ASImage">ASImage</A> *im ;
+
+    /* see <A href="asview.html#ASView">ASView</A>.1 : */
+    set_application_name( argv[0] );
+
+#ifndef X_DISPLAY_MISSING
+    /* parse_argb_color can only be used after display is <A href="asfont.html#open_freetype_font()">open</A>,
+       otherwise we are limited to colors defined as ARGB values : */
+    dpy = XOpenDisplay(NULL);
+    _XA_WM_DELETE_WINDOW = XInternAtom( dpy, &quot;WM_DELETE_WINDOW&quot;, False);
+    <A href="blender.html#screen_scanlines()">screen</A> = DefaultScreen(dpy);
+    depth = DefaultDepth( dpy, <A href="blender.html#screen_scanlines()">screen</A> );
+#endif
+
+    if( argc &gt; 1 )
+    {
+        int i ;
+
+        if( strncmp( argv[1], &quot;-h&quot;, 2 ) == 0 )
+        {
+            usage();
+            return 0;
+        }
+
+        for( i = 1 ; i &lt; argc ; i++ )
+        {
+            if( argv[i][0] == '-' &amp;&amp; i &lt; argc-1 )
+            {
+                switch(argv[i][1])
+                {
+                    case 't' :          /* see <A href="astile.html#ASTile">ASTile</A>.1 : */
+                        if( parse_argb_color( argv[i+1], &amp;tint_color ) ==
+                            argv[i+1] )
+                            show_warning( &quot;unable to parse <A href="blender.html#tint_scanlines()">tint</A> <A href="asimagexml.html#color">color</A> - &quot;
+                                          &quot;default used: #%8.8lX&quot;,
+                                          (unsigned long)tint_color );
+                        break ;
+                    case 'g' :          /* see <A href="astile.html#ASTile">ASTile</A>.2 : */
+                        geom_flags = XParseGeometry( argv[i+1],
+                                                     &amp;tile_x, &amp;tile_y,
+                                                     &amp;tile_width,
+                                                     &amp;tile_height );
+                        break ;
+                }
+                ++i ;
+            }else
+                image_file = argv[i] ;
+        }
+    }else
+    {
+        show_warning( &quot;no image file or <A href="blender.html#tint_scanlines()">tint</A> <A href="asimagexml.html#color">color</A> specified - &quot;
+                      &quot;defaults used: \&quot;%s\&quot; #%8.8lX&quot;,
+                      image_file, (unsigned long)tint_color );
+        usage();
+    }
+
+    /* see <A href="asview.html#ASView">ASView</A>.2 : */
+    im = file2ASImage( image_file, 0xFFFFFFFF, SCREEN_GAMMA, 0, getenv(&quot;IMAGE_PATH&quot;), NULL );
+
+    /* Making sure tiling geometry is sane : */
+    if( !get_flags(geom_flags, XValue ) )
+        tile_x = im-&gt;width/2 ;
+    if( !get_flags(geom_flags, YValue ) )
+        tile_y = im-&gt;height/2 ;
+    if( !get_flags(geom_flags, WidthValue ) )
+        tile_width = im-&gt;width*2 ;
+    if( !get_flags(geom_flags, HeightValue ) )
+        tile_height = im-&gt;height*2;
+    printf( &quot;%s: tiling image \&quot;%s\&quot; to &quot;
+            &quot;%dx%d%+d%+d tinting with #%8.8lX\n&quot;,
+            get_application_name(), image_file, tile_width, tile_height,
+            tile_x, tile_y, (unsigned long)tint_color );
+
+    if( im != NULL )
+    {
+        /* see <A href="asview.html#ASView">ASView</A>.3 : */
+        asv = create_asvisual( dpy, <A href="blender.html#screen_scanlines()">screen</A>, depth, NULL );
+        w = None ;
+#ifndef X_DISPLAY_MISSING
+        /* see <A href="asview.html#ASView">ASView</A>.4 : */
+        w = create_top_level_window( asv, DefaultRootWindow(dpy), 32, 32,
+                                     tile_width, tile_height, 1, 0, NULL,
+                                     &quot;<A href="astile.html#ASTile">ASTile</A>&quot;, image_file );
+        if( w != None )
+        {
+            Pixmap p ;
+            <A href="asimage.html#ASImage">ASImage</A> *tinted_im ;
+
+            XMapRaised   (dpy, w);
+            /* see <A href="astile.html#ASTile">ASTile</A>.3 : */
+            tinted_im = tile_asimage( asv, im, tile_x, tile_y,
+                                      tile_width, tile_height,
+                                      tint_color, ASA_XImage, 0,
+                                      ASIMAGE_QUALITY_TOP );
+            destroy_asimage( &amp;im );
+            /* see <A href="asview.html#ASView">ASView</A>.5 : */
+            p = asimage2pixmap( asv, DefaultRootWindow(dpy), tinted_im,
+                                NULL, True );
+            destroy_asimage( &amp;tinted_im );
+            /* see common.c: set_window_background_and_free() : */
+            p = set_window_background_and_free( w, p );
+        }
+        /* see common.c: wait_closedown() : */
+        wait_closedown(w);
+        dpy = NULL;     
+#else
+        {
+            <A href="asimage.html#ASImage">ASImage</A> *tinted_im ;
+            /* see <A href="astile.html#ASTile">ASTile</A>.3 : */
+            tinted_im = tile_asimage( asv, im, tile_x, tile_y,
+                                      tile_width, tile_height,
+                                      tint_color, ASA_ASImage, 0,
+                                      ASIMAGE_QUALITY_TOP );
+            destroy_asimage( &amp;im );
+            /* writing result into the file */
+            ASImage2file( tinted_im, NULL, &quot;astile.jpg&quot;, ASIT_Jpeg, NULL );
+            destroy_asimage( &amp;tinted_im );
+        }
+#endif
+    }
+    return 0 ;
+}
+</PRE></div><br></p></LI>
+<A NAME="libAfterImage/tutorials/ASTile.1 [3.1]"><UL><p class="sect_header"><B>libAfterImage/tutorials/ASTile.1 [3.1]</B></p></A><LI><p class="refsect_header"><B>SYNOPSIS</B></p><PRE>Step 1. Color parsing.
+</PRE></LI><LI><p class="refsect_header"><B>DESCRIPTION</B></p><PRE><A href="afterimage.html#libAfterImage">libAfterImage</A> utilizes function provided by libAfterBase for <A href="asimagexml.html#color">color</A>
+parsing. In case libAfterBase is unavailable - <A href="afterimage.html#libAfterImage">libAfterImage</A>
+includes its own <A href="asimage.html#copy_asimage_channel()">copy</A> of that function. This function differs from
+standard XParseColor in a way that it allows for parsing of alpha
+channel in addition to red, green and blue. It autodetects <A href="asimagexml.html#if">if</A> <A href="blender.html#value_scanlines()">value</A>
+include alpha channel or not, using the following logic:
+If number of hex digits in <A href="asimagexml.html#color">color</A> spec is divisible by 4 and is not
+equal to 12 then first digits are treated as alpha channel.
+In case named <A href="asimagexml.html#color">color</A> is specified or now apha channel is specified
+alpha <A href="blender.html#value_scanlines()">value</A> of 0xFF will be used, marking this <A href="asimagexml.html#color">color</A> as <A href="asimagexml.html#solid">solid</A>.
+</PRE></LI><LI><p class="refsect_header"><B>EXAMPLE</B></p><PRE>    if( parse_argb_color( argv[i+1], &amp;tint_color ) == argv[i+1] )
+           show_warning( &quot;unable to parse <A href="blender.html#tint_scanlines()">tint</A> <A href="asimagexml.html#color">color</A> - default used: #%8.8X&quot;,
+                       tint_color );
+</PRE></LI><LI><p class="refsect_header"><B>NOTES</B></p><PRE>On success parse_argb_color returns pointer to the character
+immidiately following <A href="asimagexml.html#color">color</A> specification in original string.
+Therefore test for returned <A href="blender.html#value_scanlines()">value</A> to be equal to original string will
+can be used to detect error.
+</PRE></LI><LI><p class="refsect_header"><B>SEE ALSO</B></p><PRE>libAfterBase, parse_argb_color(), <A href="asvisual.html#ARGB32">ARGB32</A>
+</PRE></LI></UL>
+<A NAME="libAfterImage/tutorials/ASTile.2 [3.2]"><UL><p class="sect_header"><B>libAfterImage/tutorials/ASTile.2 [3.2]</B></p></A><LI><p class="refsect_header"><B>SYNOPSIS</B></p><PRE>Step 2. Parsing the geometry.
+</PRE></LI><LI><p class="refsect_header"><B>DESCRIPTION</B></p><PRE>Geometry can be specified in WIDTHxHEIGHT+X+Y format. Accordingly we
+use standard X function to parse it: XParseGeometry. Returned flags
+tell us what values has been specified. We only have to <A href="transform.html#fill_asimage()">fill</A> the rest
+with some sensible defaults. Default x is width/2, y is height/2, and
+default size is same as image's width.
+</PRE></LI><LI><p class="refsect_header"><B>EXAMPLE</B></p><PRE>    geom_flags = XParseGeometry ( argv[i+1], &amp;tile_x, &amp;tile_y,
+                                  &amp;tile_width, &amp;tile_height );
+</PRE></LI><LI><p class="refsect_header"><B>SEE ALSO</B></p><PRE><A href="asscale.html#ASScale">ASScale</A>.1
+</PRE></LI></UL>
+<A NAME="libAfterImage/tutorials/ASTile.3 [3.3]"><UL><p class="sect_header"><B>libAfterImage/tutorials/ASTile.3 [3.3]</B></p></A><LI><p class="refsect_header"><B>SYNOPSIS</B></p><PRE>Step 3. Actuall tiling of the image.
+</PRE></LI><LI><p class="refsect_header"><B>DESCRIPTION</B></p><PRE>Actuall tiling is quite simple - just call tile_asimage and it will
+generate new <A href="asimage.html#ASImage">ASImage</A> containing tiled and tinted image. For the sake
+of example we <A href="asimagexml.html#set">set</A> quality to TOP, but normally GOOD quality is quite
+sufficient, and is a default. Again, compression is <A href="asimagexml.html#set">set</A> to 0 since we
+do not intend to <A href="asimage.html#store_asimage()">store</A> image for long time. Even better we don't need
+to <A href="asimage.html#store_asimage()">store</A> it at all - all we need is XImage, so we can transfer it to
+the server easily. That is why to_xim argument is <A href="asimagexml.html#set">set</A> to ASA_XImage.
+As the result obtained <A href="asimage.html#ASImage">ASImage</A> will not have any data in its buffers,
+but it will have <A href="ximage.html#ximage">ximage</A> member <A href="asimagexml.html#set">set</A> to point to valid XImage.
+Subsequently we enjoy that convinience, by setting use_cached to True
+in call to asimage2pixmap(). That ought to <A href="asimagexml.html#save">save</A> us alot of processing.
+
+Tinting works in both directions - it can increase intensity of the
+<A href="asimagexml.html#color">color</A> or decrease it. If any particular channel of the tint_color is
+greater then 127 then intensity is increased, otherwise its decreased.
+</PRE></LI><LI><p class="refsect_header"><B>EXAMPLE</B></p><PRE>tinted_im = tile_asimage( asv, im, tile_x, tile_y,
+                        tile_width, tile_height,
+                        tint_color,
+                        ASA_XImage, 0, ASIMAGE_QUALITY_TOP );
+destroy_asimage( &amp;im );
+</PRE></LI><LI><p class="refsect_header"><B>NOTES</B></p></LI><LI><p class="refsect_header"><B>SEE ALSO</B></p><PRE>tile_asimage().
+</PRE></LI></UL></UL>
+<p><A href="preface.html">Preface</A>&nbsp;&nbsp;<A href="visualselect.html">Introduction</A>&nbsp;&nbsp;<A href="index.html">Topic index</A>&nbsp;&nbsp;<A href="Glossary.html">Glossary</A>&nbsp;&nbsp;<A href="#page_top">Back to Top</A>
+<hr>
+<p><FONT face="Verdana, Arial, Helvetica, sans-serif" size="-2">AfterStep version 2.2.11</a></FONT>
+</body>
+</html>

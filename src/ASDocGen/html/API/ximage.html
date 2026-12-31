@@ -1,0 +1,345 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head><meta http-equiv="content-type" content="text/html; charset=ISO-8859-1">
+<title>XImage</title>
+<style type="text/css">
+	<!--
+
+	body {
+        	margin-top: 5px;
+		background-repeat: repeat;
+	}
+
+	.copy {
+		margin-top: 10px;
+        	margin-left: 4%;
+        	margin-right: 4%;
+	}
+
+	.copy a:link, .copy a:visited {
+        	color:#0FF;
+        	text-decoration:none
+	}
+
+	.copy a:active, .copy a:hover {
+        	color:#FC3;
+        	text-decoration:underline
+	}
+
+	.copy2 {
+		margin-top: 10px;
+        	margin-left: 0;
+        	margin-right: 0;
+	}
+
+	.copy2 a:link, .copy a:visited {
+        	color:#0FF;
+        	text-decoration:none
+	}
+
+	.copy2 a:active, .copy a:hover {
+        	color:#FC3;
+        	text-decoration:underline
+	}
+
+	p.codeBlock {
+		background: #444444;
+		padding: 1em;
+		margin-left: 4em;
+		font-family:Tahoma, Arial, Verdana, Helvetica;
+		font-size:14px;
+	}
+	.container {
+		padding: -1em;
+		margin-left: 0em;
+		margin-right: 1em;
+		width: 100%;
+		background: #ccc;
+		border: 1px solid #000;
+		font-size:13px;
+	}
+	p.dense {
+		text-align: justify;
+		margin-top: 0em;
+		padding: 0em;
+		line-height: 110%;
+	}			       
+	p.sect_header
+	{
+    		background-color: #dddddd;
+    		color: #000000;
+    		text-align: right;
+    		font-size: 11pt;
+	}
+	p.refsect_header
+	{
+    		text-align: left;
+    		font-size: 14px;
+		line-height: 90%;
+	}
+	dl.dense {
+		padding: 0;
+		margin: 0;
+		font-size:14px;
+	}
+	ul.dense {
+	}
+	li.dense {
+		line-height: 110%;
+	}
+	dt.dense {
+		line-height: 110%;
+		text-align: bottom;
+	}
+	dd.dense {
+		font-size:14px;
+	}
+	-->
+</style>
+
+</head>
+<body>
+<A name="page_top"></A>
+<A href="../preface.html">Preface</A>&nbsp;&nbsp;<A href="../visualselect.html">Introduction</A>&nbsp;&nbsp;<A href="../index.html">Main index</A>&nbsp;&nbsp;<A href="index.html">API Topic index</A>&nbsp;&nbsp;<A href="Glossary.html">API Glossary</A><p>
+<h1>XImage</h1><font size=4>functionality for displaying ASImages on X display</font><hr>
+
+<A NAME="libAfterImage/ximage.h"><UL><p class="sect_header"><B>libAfterImage/ximage.h</B></p></A><LI><p class="refsect_header"><B>NAME</B></p>
+<A NAME="ximage"></A><B>ximage</B><P class="dense">- Defines conversion to and from XImages and Pixmaps.
+</P></LI><LI><p class="refsect_header"><B>DESCRIPTION</B></p><PRE>ximage2asimage()    - convert XImage structure into <A href="asimage.html#ASImage">ASImage</A>
+pixmap2asimage()    - convert X11 pixmap into <A href="asimage.html#ASImage">ASImage</A>
+asimage2ximage()    - convert <A href="asimage.html#ASImage">ASImage</A> into XImage
+asimage2mask_ximage() - convert alpha channel of <A href="asimage.html#ASImage">ASImage</A> into XImage
+asimage2pixmap()    - convert <A href="asimage.html#ASImage">ASImage</A> into Pixmap ( possibly using
+                      precreated XImage )
+asimage2mask()  - convert alpha channel of <A href="asimage.html#ASImage">ASImage</A> into 1 bit
+                      mask Pixmap.
+</PRE></LI><LI><p class="refsect_header"><B>SEE ALSO</B></p><PRE>Other <A href="afterimage.html#libAfterImage">libAfterImage</A> modules :
+         <A href="ascmap.html#ascmap">ascmap</A>.h <A href="asfont.html#asfont">asfont</A>.h <A href="asimage.html#asimage">asimage</A>.h <A href="asvisual.html#asvisual">asvisual</A>.h <A href="blender.html#blender">blender</A>.h <A href="export.html#export">export</A>.h
+         <A href="import.html#import">import</A>.h <A href="transform.html#transform">transform</A>.h <A href="ximage.html#ximage">ximage</A>.h
+</PRE></LI><LI><p class="refsect_header"><B>AUTHOR</B></p><PRE>Sasha Vasko &lt;sasha at aftercode dot net&gt;
+</PRE></LI></UL>
+<A NAME="libAfterImage/picture_ximage2asimage()"><UL><p class="sect_header"><B>libAfterImage/picture_ximage2asimage()</B></p></A><LI><p class="refsect_header"><B>NAME</B></p>
+<A NAME="picture_ximage2asimage()"></A><B>picture_ximage2asimage()</B><P class="dense"></P></LI><LI><p class="refsect_header"><B>SYNOPSIS</B></p><PRE><A href="asimage.html#ASImage">ASImage</A> *picture_ximage2asimage ( struct <A href="asvisual.html#ASVisual">ASVisual</A> *asv,
+                                  XImage * xim, XImage *alpha_xim,
+                                  unsigned int compression );
+</PRE></LI><LI><p class="refsect_header"><B>INPUTS</B></p><DL class="dense"><DT class="dense"><B>asv</B></DT><DD class="dense">- pointer to valid <A href="asvisual.html#ASVisual">ASVisual</A> structure
+</DD><DT class="dense"><B>xim</B></DT><DD class="dense">- source XImage
+</DD><DT class="dense"><B>alpha_xim</B></DT><DD class="dense">- source XImage for Alpha channel
+</DD><DT class="dense"><B>compression</B></DT><DD class="dense">- degree of compression of resulting <A href="asimage.html#ASImage">ASImage</A>.
+</DD></DL></LI><LI><p class="refsect_header"><B>RETURN VALUE</B></p><PRE>pointer to newly allocated <A href="asimage.html#ASImage">ASImage</A>, containing encoded data, on
+success. NULL on failure.
+</PRE></LI><LI><p class="refsect_header"><B>DESCRIPTION</B></p><PRE>picture_ximage2asimage will attempt to <A href="asvisual.html#create_asvisual_for_id()">create</A> new <A href="asimage.html#ASImage">ASImage</A> with the same
+dimensions as supplied XImage. If both XImages are supplied - they must
+have same dimentions. XImage will be decoded based on
+supplied <A href="asvisual.html#ASVisual">ASVisual</A>, and resulting scanlines will be encoded into
+<A href="asimage.html#ASImage">ASImage</A>.
+</PRE></LI></UL>
+<A NAME="libAfterImage/ximage2asimage()"><UL><p class="sect_header"><B>libAfterImage/ximage2asimage()</B></p></A><LI><p class="refsect_header"><B>NAME</B></p>
+<A NAME="ximage2asimage()"></A><B>ximage2asimage()</B><P class="dense">- same as picture_ximage2asimage with alpha_ximage 
+<A href="asimagexml.html#set">set</A> to NULL. Supplied for compatibility with older versions and for 
+convinience.
+</P></LI><LI><p class="refsect_header"><B>SYNOPSIS</B></p><PRE><A href="asimage.html#ASImage">ASImage</A> *<A href="ximage.html#ximage2asimage()">ximage2asimage</A> ( struct <A href="asvisual.html#ASVisual">ASVisual</A> *asv, XImage * xim,
+                          unsigned int compression );
+</PRE></LI><LI><p class="refsect_header"><B>INPUTS</B></p><DL class="dense"><DT class="dense"><B>asv</B></DT><DD class="dense">- pointer to valid <A href="asvisual.html#ASVisual">ASVisual</A> structure
+</DD><DT class="dense"><B>xim</B></DT><DD class="dense">- source XImage
+</DD><DT class="dense"><B>compression</B></DT><DD class="dense">- degree of compression of resulting <A href="asimage.html#ASImage">ASImage</A>.
+</DD></DL></LI><LI><p class="refsect_header"><B>RETURN VALUE</B></p><PRE>pointer to newly allocated <A href="asimage.html#ASImage">ASImage</A>, containing encoded data, on
+success. NULL on failure.
+</PRE></LI><LI><p class="refsect_header"><B>DESCRIPTION</B></p></LI></UL>
+<A NAME="libAfterImage/pixmap2asimage()"><UL><p class="sect_header"><B>libAfterImage/pixmap2asimage()</B></p></A><LI><p class="refsect_header"><B>NAME</B></p>
+<A NAME="pixmap2asimage()"></A><B>pixmap2asimage()</B><P class="dense"></P></LI><LI><p class="refsect_header"><B>SYNOPSIS</B></p><PRE><A href="asimage.html#ASImage">ASImage</A> *pixmap2ximage( <A href="asvisual.html#ASVisual">ASVisual</A> *asv, Pixmap p, int x, int y,
+                        unsigned int width, unsigned int height,
+                           unsigned long plane_mask,
+                        unsigned int compression);
+</PRE></LI><LI><p class="refsect_header"><B>INPUTS</B></p><DL class="dense"><DT class="dense"><B>asv</B></DT><DD class="dense">- pointer to valid <A href="asvisual.html#ASVisual">ASVisual</A> structure
+</DD><DT class="dense"><B>p</B></DT><DD class="dense">- source Pixmap
+</DD><DT class="dense"><B>x,</B></DT><DD class="dense">y,
+</DD><DT class="dense"><B>width,</B></DT><DD class="dense">height- rectangle on Pixmap to be encoded into <A href="asimage.html#ASImage">ASImage</A>.
+</DD><DT class="dense"><B>plane_mask</B></DT><DD class="dense">- limits <A href="asimagexml.html#color">color</A> planes to be copied from Pixmap.
+</DD><DT class="dense"><B>keep_cache</B></DT><DD class="dense">- indicates <A href="asimagexml.html#if">if</A> we should keep XImage, used to <A href="asimage.html#copy_asimage_channel()">copy</A>
+               image data from the X server, and attached it to 
+                  <A href="ximage.html#ximage">ximage</A> member of resulting <A href="asimage.html#ASImage">ASImage</A>.
+</DD><DT class="dense"><B>compression</B></DT><DD class="dense">- degree of compression of resulting <A href="asimage.html#ASImage">ASImage</A>.
+</DD></DL></LI><LI><p class="refsect_header"><B>RETURN VALUE</B></p><PRE>pointer to newly allocated <A href="asimage.html#ASImage">ASImage</A>, containing data in XImage format, 
+on success. NULL on failure.
+</PRE></LI><LI><p class="refsect_header"><B>DESCRIPTION</B></p><PRE>pixmap2ximage will obtain XImage of the requested area of the
+X Pixmap, and it will attach it to newly created <A href="asimage.html#ASImage">ASImage</A> using 
+alt.<A href="ximage.html#ximage">ximage</A> member. After that newly created <A href="asimage.html#ASImage">ASImage</A> could be used 
+in any transformations.
+</PRE></LI>
+<A NAME="libAfterImage/pixmap2asimage()"><UL><p class="sect_header"><B>libAfterImage/pixmap2asimage()</B></p></A><LI><p class="refsect_header"><B>NAME</B></p>
+<A NAME="pixmap2asimage()"></A><B>pixmap2asimage()</B><P class="dense"></P></LI><LI><p class="refsect_header"><B>SYNOPSIS</B></p><PRE><A href="asimage.html#ASImage">ASImage</A> *<A href="ximage.html#pixmap2asimage()">pixmap2asimage</A> ( struct <A href="asvisual.html#ASVisual">ASVisual</A> *asv, Pixmap p,
+                          int x, int y,
+                          unsigned int width,
+                          unsigned int height,
+                          unsigned long plane_mask,
+                          Bool keep_cache,
+                          unsigned int compression );
+</PRE></LI><LI><p class="refsect_header"><B>INPUTS</B></p><DL class="dense"><DT class="dense"><B>asv</B></DT><DD class="dense">- pointer to valid <A href="asvisual.html#ASVisual">ASVisual</A> structure
+</DD><DT class="dense"><B>p</B></DT><DD class="dense">- source Pixmap
+</DD><DT class="dense"><B>x,</B></DT><DD class="dense">y,
+</DD><DT class="dense"><B>width,</B></DT><DD class="dense">height- rectangle on Pixmap to be encoded into <A href="asimage.html#ASImage">ASImage</A>.
+</DD><DT class="dense"><B>plane_mask</B></DT><DD class="dense">- limits <A href="asimagexml.html#color">color</A> planes to be copied from Pixmap.
+</DD><DT class="dense"><B>keep_cache</B></DT><DD class="dense">- indicates <A href="asimagexml.html#if">if</A> we should keep XImage, used to <A href="asimage.html#copy_asimage_channel()">copy</A>
+               image data from the X server, and attached it to 
+               <A href="ximage.html#ximage">ximage</A> member of resulting <A href="asimage.html#ASImage">ASImage</A>.
+</DD><DT class="dense"><B>compression</B></DT><DD class="dense">- degree of compression of resulting <A href="asimage.html#ASImage">ASImage</A>.
+</DD></DL></LI><LI><p class="refsect_header"><B>RETURN VALUE</B></p><PRE>pointer to newly allocated <A href="asimage.html#ASImage">ASImage</A>, containing encoded data, on
+success. NULL on failure.
+</PRE></LI><LI><p class="refsect_header"><B>DESCRIPTION</B></p><PRE>same as picture2asimage() with alpha pixmap <A href="asimagexml.html#set">set</A> to None. Supplied for
+compatibility and convinience.
+</PRE></LI></UL></UL>
+<A NAME="libAfterImage/picture2asimage()"><UL><p class="sect_header"><B>libAfterImage/picture2asimage()</B></p></A><LI><p class="refsect_header"><B>NAME</B></p>
+<A NAME="picture2asimage()"></A><B>picture2asimage()</B><P class="dense"></P></LI><LI><p class="refsect_header"><B>SYNOPSIS</B></p><PRE><A href="asimage.html#ASImage">ASImage</A> *<A href="ximage.html#picture2asimage()">picture2asimage</A> (struct <A href="asvisual.html#ASVisual">ASVisual</A> *asv,
+                          Pixmap rgb, Pixmap a,
+                          int x, int y,
+                          unsigned int width,
+                          unsigned int height,
+                          unsigned long plane_mask,
+                          Bool keep_cache,
+                          unsigned int compression );
+</PRE></LI><LI><p class="refsect_header"><B>INPUTS</B></p><DL class="dense"><DT class="dense"><B>asv</B></DT><DD class="dense">- pointer to valid <A href="asvisual.html#ASVisual">ASVisual</A> structure
+</DD><DT class="dense"><B>rgb</B></DT><DD class="dense">- source Pixmap for red, green and blue channels
+</DD><DT class="dense"><B>a</B></DT><DD class="dense">- source Pixmap for the alpha channel
+</DD><DT class="dense"><B>x,</B></DT><DD class="dense">y,
+</DD><DT class="dense"><B>width,</B></DT><DD class="dense">height- rectangle on Pixmap to be encoded into <A href="asimage.html#ASImage">ASImage</A>.
+</DD><DT class="dense"><B>plane_mask</B></DT><DD class="dense">- limits <A href="asimagexml.html#color">color</A> planes to be copied from Pixmap.
+</DD><DT class="dense"><B>keep_cache</B></DT><DD class="dense">- indicates <A href="asimagexml.html#if">if</A> we should keep XImage, used to <A href="asimage.html#copy_asimage_channel()">copy</A>
+               image data from the X server, and attached it to 
+                  <A href="ximage.html#ximage">ximage</A> member of resulting <A href="asimage.html#ASImage">ASImage</A>.
+</DD><DT class="dense"><B>compression</B></DT><DD class="dense">- degree of compression of resulting <A href="asimage.html#ASImage">ASImage</A>.
+</DD></DL></LI><LI><p class="refsect_header"><B>RETURN VALUE</B></p><PRE>pointer to newly allocated <A href="asimage.html#ASImage">ASImage</A>, containing encoded data, on
+success. NULL on failure.
+</PRE></LI><LI><p class="refsect_header"><B>DESCRIPTION</B></p><PRE><A href="ximage.html#picture2asimage()">picture2asimage</A> will obtain XImage of the requested area of the
+X Pixmap, If alpha channel pixmap is supplied - it will be used to 
+encode <A href="asimage.html#ASImage">ASImage</A>'s alpha channel. Alpha channel pixmap must be either
+8 or 1 bit deep, and it must have the same dimentions as main Pixmap.
+</PRE></LI></UL>
+<A NAME="libAfterImage/asimage2ximage()"><UL><p class="sect_header"><B>libAfterImage/asimage2ximage()</B></p></A><LI><p class="refsect_header"><B>NAME</B></p>
+<A NAME="asimage2ximage()"></A><B>asimage2ximage()</B><P class="dense"></P></LI><LI><p class="refsect_header"><B>SYNOPSIS</B></p><PRE>XImage  *<A href="ximage.html#asimage2ximage()">asimage2ximage</A>  (struct <A href="asvisual.html#ASVisual">ASVisual</A> *asv, <A href="asimage.html#ASImage">ASImage</A> *im);
+</PRE></LI><LI><p class="refsect_header"><B>INPUTS</B></p><DL class="dense"><DT class="dense"><B>asv</B></DT><DD class="dense">- pointer to valid <A href="asvisual.html#ASVisual">ASVisual</A> structure
+</DD><DT class="dense"><B>im</B></DT><DD class="dense">- source <A href="asimage.html#ASImage">ASImage</A>
+</DD></DL></LI><LI><p class="refsect_header"><B>RETURN VALUE</B></p><PRE>On success returns newly created and encoded XImage of the same
+colordepth as the supplied <A href="asvisual.html#ASVisual">ASVisual</A>. NULL on failure.
+</PRE></LI><LI><p class="refsect_header"><B>DESCRIPTION</B></p><PRE>asimage2ximage() creates new XImage of the exact same size as
+supplied <A href="asimage.html#ASImage">ASImage</A>, and depth of supplied <A href="asvisual.html#ASVisual">ASVisual</A>. REd, Green and
+Blue channels of <A href="asimage.html#ASImage">ASImage</A> then gets decoded, and encoded into XImage.
+Missing scanlines <A href="asimage.html#get_asimage_chanmask()">get</A> filled with black <A href="asimagexml.html#color">color</A>.
+</PRE></LI><LI><p class="refsect_header"><B>NOTES</B></p><PRE>Returned pointer to XImage will also be stored in im-&gt;alt.<A href="ximage.html#ximage">ximage</A>,
+and It will be destroyed when XImage is destroyed, or reused in any
+subsequent calls to asimage2ximage(). If any other behaviour is
+desired - <A href="transform.html#make_gradient()">make</A> sure you <A href="asimagexml.html#set">set</A> im-&gt;alt.<A href="ximage.html#ximage">ximage</A> to NULL, to dissociate
+XImage object from <A href="asimage.html#ASImage">ASImage</A>.
+</PRE></LI><LI><p class="refsect_header"><B>SEE ALSO</B></p><PRE>create_visual_ximage()
+</PRE></LI></UL>
+<A NAME="libAfterImage/asimage2alpha_ximage()"><UL><p class="sect_header"><B>libAfterImage/asimage2alpha_ximage()</B></p></A><LI><p class="refsect_header"><B>NAME</B></p>
+<A NAME="asimage2alpha_ximage()"></A><B>asimage2alpha_ximage()</B><P class="dense"></P></LI><LI><p class="refsect_header"><B>SYNOPSIS</B></p><PRE>XImage  *asimage2alpha_ximage (struct <A href="asvisual.html#ASVisual">ASVisual</A> *asv, 
+                               <A href="asimage.html#ASImage">ASImage</A> *im, Bool bitmap);
+</PRE></LI><LI><p class="refsect_header"><B>INPUTS</B></p><DL class="dense"><DT class="dense"><B>asv</B></DT><DD class="dense">- pointer to valid <A href="asvisual.html#ASVisual">ASVisual</A> structure
+</DD><DT class="dense"><B>im</B></DT><DD class="dense">- source <A href="asimage.html#ASImage">ASImage</A>
+</DD><DT class="dense"><B>bitmap</B></DT><DD class="dense">- <A href="asimagexml.html#if">if</A> True resulting XImage will have depth of 1 bit -
+               traditional X mask; otherwise it will have depth of 8
+               (usefull for XFree86 RENDER extension)
+</DD></DL></LI><LI><p class="refsect_header"><B>RETURN VALUE</B></p><PRE>On success returns newly created and encoded XImage of the depth 1 or 8.
+NULL on failure.
+</PRE></LI><LI><p class="refsect_header"><B>DESCRIPTION</B></p><PRE>asimage2alpha_ximage() creates new XImage of the exact same size as
+supplied <A href="asimage.html#ASImage">ASImage</A>, and depth 1 or 8. Alpha channels of <A href="asimage.html#ASImage">ASImage</A> then gets
+decoded, and encoded into XImage. In case requested depth is 1 then
+alpha channel is interpreted like so: 127 or greater is encoded as 1,
+otherwise as 0.
+Missing scanlines <A href="asimage.html#get_asimage_chanmask()">get</A> filled with 1s as they signify absence of mask.
+</PRE></LI><LI><p class="refsect_header"><B>NOTES</B></p><PRE>Returned pointer to XImage will also be stored in im-&gt;alt.mask_ximage,
+and It will be destroyed when XImage is destroyed, or reused in any
+subsequent calls to asimage2mask_ximage(). If any other behaviour is
+desired - <A href="transform.html#make_gradient()">make</A> sure you <A href="asimagexml.html#set">set</A> im-&gt;alt.mask_ximage to NULL, to dissociate
+XImage object from <A href="asimage.html#ASImage">ASImage</A>.
+</PRE></LI></UL>
+<A NAME="libAfterImage/asimage2mask_ximage()"><UL><p class="sect_header"><B>libAfterImage/asimage2mask_ximage()</B></p></A><LI><p class="refsect_header"><B>NAME</B></p>
+<A NAME="asimage2mask_ximage()"></A><B>asimage2mask_ximage()</B><P class="dense">- same as asimage2alpha_ximage(). Supplied for 
+convinience and compatibility with older versions.
+</P></LI><LI><p class="refsect_header"><B>SYNOPSIS</B></p><PRE>XImage  *asimage2mask_ximage (struct <A href="asvisual.html#ASVisual">ASVisual</A> *asv, <A href="asimage.html#ASImage">ASImage</A> *im);
+</PRE></LI><LI><p class="refsect_header"><B>INPUTS</B></p><DL class="dense"><DT class="dense"><B>asv</B></DT><DD class="dense">- pointer to valid <A href="asvisual.html#ASVisual">ASVisual</A> structure
+</DD><DT class="dense"><B>im</B></DT><DD class="dense">- source <A href="asimage.html#ASImage">ASImage</A>
+</DD></DL></LI><LI><p class="refsect_header"><B>RETURN VALUE</B></p><PRE>On success returns newly created and encoded XImage of the depth 1.
+NULL on failure.
+</PRE></LI></UL>
+<A NAME="libAfterImage/asimage2pixmap()"><UL><p class="sect_header"><B>libAfterImage/asimage2pixmap()</B></p></A><LI><p class="refsect_header"><B>NAME</B></p>
+<A NAME="asimage2pixmap()"></A><B>asimage2pixmap()</B><P class="dense"></P></LI><LI><p class="refsect_header"><B>SYNOPSIS</B></p><PRE>Bool     asimage2drawable( struct <A href="asvisual.html#ASVisual">ASVisual</A> *asv, Drawable d, <A href="asimage.html#ASImage">ASImage</A> *im,
+                        GC gc,
+                       int src_x, int src_y, int dest_x, int dest_y,
+                       unsigned int width, unsigned int height,
+                           Bool use_cached);
+</PRE></LI><LI><p class="refsect_header"><B>INPUTS</B></p><DL class="dense"><DT class="dense"><B>asv</B></DT><DD class="dense">- pointer to valid <A href="asvisual.html#ASVisual">ASVisual</A> structure
+</DD><DT class="dense"><B>d</B></DT><DD class="dense">- destination drawable - Pixmap or Window
+</DD><DT class="dense"><B>im</B></DT><DD class="dense">- source <A href="asimage.html#ASImage">ASImage</A>
+</DD><DT class="dense"><B>gc</B></DT><DD class="dense">- precreated GC to use for XImage transfer. If NULL,
+              asimage2drawable() will use DefaultGC.
+</DD><DT class="dense"><B>src_x</B></DT><DD class="dense">- Specifies the offset in X from the left edge of the image
+               defined by the <A href="asimage.html#ASImage">ASImage</A> structure.
+</DD><DT class="dense"><B>src_y</B></DT><DD class="dense">- Specifies the offset in Y from the top edge of the image
+               defined by the <A href="asimage.html#ASImage">ASImage</A> structure.
+</DD><DT class="dense"><B>dest_x,dest_y-</B></DT><DD class="dense">Specify the x and y coordinates, which are relative to
+               the origin of the drawable and are the coordinates of
+               the subimage.
+</DD><DT class="dense"><B>width,height</B></DT><DD class="dense">- Specify the width and height of the subimage, which
+               define the dimensions of the rectangle.
+</DD><DT class="dense"><B>use_cached</B></DT><DD class="dense">- If True will <A href="transform.html#make_gradient()">make</A> asimage2pixmap() to use XImage
+              attached to <A href="asimage.html#ASImage">ASImage</A>, instead of creating new one. Only
+              works <A href="asimagexml.html#if">if</A> <A href="asimage.html#ASImage">ASImage</A>-&gt;<A href="ximage.html#ximage">ximage</A> data member is not NULL.
+</DD></DL></LI><LI><p class="refsect_header"><B>RETURN VALUE</B></p><PRE>On success returns True.
+</PRE></LI><LI><p class="refsect_header"><B>DESCRIPTION</B></p><PRE>asimage2drawable() creates will <A href="asimage.html#copy_asimage_channel()">copy</A> portion of <A href="asimage.html#ASImage">ASImage</A> onto the X
+Drawable. It checks <A href="asimagexml.html#if">if</A> it needs to encode XImage
+from <A href="asimage.html#ASImage">ASImage</A> data, and calls asimage2ximage() <A href="asimagexml.html#if">if</A> yes, it has to.
+It then supplied gc or DefaultGC of the <A href="blender.html#screen_scanlines()">screen</A> to transfer
+XImage to the server.
+Missing scanlines <A href="asimage.html#get_asimage_chanmask()">get</A> filled with black <A href="asimagexml.html#color">color</A>.
+</PRE></LI><LI><p class="refsect_header"><B>SEE ALSO</B></p><PRE>asimage2ximage()
+asimage2pixmap()
+create_visual_pixmap()
+</PRE></LI>
+<A NAME="libAfterImage/asimage2pixmap()"><UL><p class="sect_header"><B>libAfterImage/asimage2pixmap()</B></p></A><LI><p class="refsect_header"><B>NAME</B></p>
+<A NAME="asimage2pixmap()"></A><B>asimage2pixmap()</B><P class="dense"></P></LI><LI><p class="refsect_header"><B>SYNOPSIS</B></p><PRE>Pixmap   <A href="ximage.html#asimage2pixmap()">asimage2pixmap</A>  ( struct <A href="asvisual.html#ASVisual">ASVisual</A> *asv, Window root,
+                           <A href="asimage.html#ASImage">ASImage</A> *im, GC gc, Bool use_cached);
+</PRE></LI><LI><p class="refsect_header"><B>INPUTS</B></p><DL class="dense"><DT class="dense"><B>asv</B></DT><DD class="dense">- pointer to valid <A href="asvisual.html#ASVisual">ASVisual</A> structure
+</DD><DT class="dense"><B>root</B></DT><DD class="dense">- root window of destination <A href="blender.html#screen_scanlines()">screen</A>
+</DD><DT class="dense"><B>im</B></DT><DD class="dense">- source <A href="asimage.html#ASImage">ASImage</A>
+</DD><DT class="dense"><B>gc</B></DT><DD class="dense">- precreated GC to use for XImage transfer. If NULL,
+              asimage2pixmap() will use DefaultGC.
+</DD><DT class="dense"><B>use_cached</B></DT><DD class="dense">- If True will <A href="transform.html#make_gradient()">make</A> asimage2pixmap() to use XImage
+              attached to <A href="asimage.html#ASImage">ASImage</A>, instead of creating new one. Only
+              works <A href="asimagexml.html#if">if</A> <A href="asimage.html#ASImage">ASImage</A>-&gt;<A href="ximage.html#ximage">ximage</A> data member is not NULL.
+</DD></DL></LI><LI><p class="refsect_header"><B>RETURN VALUE</B></p><PRE>On success returns newly pixmap of the same colordepth as <A href="asvisual.html#ASVisual">ASVisual</A>.
+None on failure.
+</PRE></LI><LI><p class="refsect_header"><B>DESCRIPTION</B></p><PRE>asimage2pixmap() creates new pixmap of exactly same size as
+supplied <A href="asimage.html#ASImage">ASImage</A>. It then calls asimage2drawable to <A href="asimage.html#copy_asimage_channel()">copy</A> entire content
+of the <A href="asimage.html#ASImage">ASImage</A> onto that created pixmap.
+</PRE></LI><LI><p class="refsect_header"><B>EXAMPLE</B></p><PRE>asview.c: <A href="asview.html#ASView">ASView</A>.5
+</PRE></LI><LI><p class="refsect_header"><B>SEE ALSO</B></p><PRE>asimage2ximage()
+asimage2drawable()
+create_visual_pixmap()
+</PRE></LI></UL></UL>
+<A NAME="libAfterImage/asimage2mask()"><UL><p class="sect_header"><B>libAfterImage/asimage2mask()</B></p></A><LI><p class="refsect_header"><B>NAME</B></p>
+<A NAME="asimage2mask()"></A><B>asimage2mask()</B><P class="dense"></P></LI><LI><p class="refsect_header"><B>SYNOPSIS</B></p><PRE>Pixmap   <A href="ximage.html#asimage2mask_ximage()">asimage2mask</A> ( struct <A href="asvisual.html#ASVisual">ASVisual</A> *asv, Window root,
+                        <A href="asimage.html#ASImage">ASImage</A> *im, GC gc, Bool use_cached);
+asv        - pointer to valid <A href="asvisual.html#ASVisual">ASVisual</A> structure
+root       - root window of destination <A href="blender.html#screen_scanlines()">screen</A>
+im         - source <A href="asimage.html#ASImage">ASImage</A>
+gc         - precreated GC for 1 bit deep drawables to use for
+             XImage transfer. If NULL, asimage2mask() will <A href="asvisual.html#create_asvisual_for_id()">create</A> one.
+use_cached - If True will <A href="transform.html#make_gradient()">make</A> asimage2mask() to use mask XImage
+            attached to <A href="asimage.html#ASImage">ASImage</A>, instead of creating new one. Only
+            works <A href="asimagexml.html#if">if</A> <A href="asimage.html#ASImage">ASImage</A>-&gt;alt.mask_ximage data member is not NULL.
+</PRE></LI><LI><p class="refsect_header"><B>RETURN VALUE</B></p><PRE>On success returns newly created pixmap of the colordepth 1.
+None on failure.
+</PRE></LI><LI><p class="refsect_header"><B>DESCRIPTION</B></p><PRE>asimage2mask() creates new pixmap of exactly same size as
+supplied <A href="asimage.html#ASImage">ASImage</A>. It then calls asimage2mask_ximage().
+It then uses supplied gc, or creates new gc, to transfer
+XImage to the server and put it on Pixmap.
+Missing scanlines <A href="asimage.html#get_asimage_chanmask()">get</A> filled with 1s.
+</PRE></LI><LI><p class="refsect_header"><B>SEE ALSO</B></p><PRE>asimage2mask_ximage()
+</PRE></LI></UL>
+<p><A href="preface.html">Preface</A>&nbsp;&nbsp;<A href="visualselect.html">Introduction</A>&nbsp;&nbsp;<A href="index.html">Topic index</A>&nbsp;&nbsp;<A href="Glossary.html">Glossary</A>&nbsp;&nbsp;<A href="#page_top">Back to Top</A>
+<hr>
+<p><FONT face="Verdana, Arial, Helvetica, sans-serif" size="-2">AfterStep version 2.2.11</a></FONT>
+</body>
+</html>

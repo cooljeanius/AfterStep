@@ -1,0 +1,36 @@
+.\" t
+.\" @(#)SoundEvents.1		12/31/2026
+.TH SoundEvents 1 "AfterStep v.2.2.11" "Dec 31 2026" "AfterStep X11 window manager"
+.UC
+.SH NAME
+\fBSoundEvents\fP\ - names for different windowing events
+
+
+
+
+
+.SH CONFIGURATION OPTIONS
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

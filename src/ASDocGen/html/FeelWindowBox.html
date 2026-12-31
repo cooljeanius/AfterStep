@@ -1,0 +1,280 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head><meta http-equiv="content-type" content="text/html; charset=ISO-8859-1">
+<title>Feel WindowBox definition</title>
+<style type="text/css">
+	<!--
+
+	body {
+        	margin-top: 5px;
+		background-repeat: repeat;
+	}
+
+	.copy {
+		margin-top: 10px;
+        	margin-left: 4%;
+        	margin-right: 4%;
+	}
+
+	.copy a:link, .copy a:visited {
+        	color:#0FF;
+        	text-decoration:none
+	}
+
+	.copy a:active, .copy a:hover {
+        	color:#FC3;
+        	text-decoration:underline
+	}
+
+	.copy2 {
+		margin-top: 10px;
+        	margin-left: 0;
+        	margin-right: 0;
+	}
+
+	.copy2 a:link, .copy a:visited {
+        	color:#0FF;
+        	text-decoration:none
+	}
+
+	.copy2 a:active, .copy a:hover {
+        	color:#FC3;
+        	text-decoration:underline
+	}
+
+	p.codeBlock {
+		background: #444444;
+		padding: 1em;
+		margin-left: 4em;
+		font-family:Tahoma, Arial, Verdana, Helvetica;
+		font-size:14px;
+	}
+	.container {
+		padding: -1em;
+		margin-left: 0em;
+		margin-right: 1em;
+		width: 100%;
+		background: #ccc;
+		border: 1px solid #000;
+		font-size:13px;
+	}
+	p.dense {
+		text-align: justify;
+		margin-top: 0em;
+		padding: 0em;
+		line-height: 110%;
+	}			       
+	p.sect_header
+	{
+    		background-color: #dddddd;
+    		color: #000000;
+    		text-align: right;
+    		font-size: 11pt;
+	}
+	p.refsect_header
+	{
+    		text-align: left;
+    		font-size: 14px;
+		line-height: 90%;
+	}
+	dl.dense {
+		padding: 0;
+		margin: 0;
+		font-size:14px;
+	}
+	ul.dense {
+	}
+	li.dense {
+		line-height: 110%;
+	}
+	dt.dense {
+		line-height: 110%;
+		text-align: bottom;
+	}
+	dd.dense {
+		font-size:14px;
+	}
+	-->
+</style>
+
+</head>
+<body>
+<A name="page_top"></A>
+<A href="preface.html">Preface</A>&nbsp;&nbsp;<A href="visualselect.html">Introduction</A>&nbsp;&nbsp;<A href="index.html">Topic index</A>&nbsp;&nbsp;<A href="Glossary.html">Glossary</A><p>
+<h1>Feel WindowBox definition</h1><font size=4>defines placement policy for certain type of windows, based on desk, window attributes, window size, etc. Usefull for xinerama configurations, where windows should not be placed in between screens.</font><hr>
+
+
+
+
+
+<UL><LI><A NAME="options"></A><h3>CONFIGURATION OPTIONS :</h3>
+<DL>
+
+<A NAME="options.Area">
+	</A><DT class="dense"><B><A href="FeelWindowBox.html#options.Area">Area</A> <I>WxH+X+Y</I></B></DT>
+	<DD class="dense">
+		<P class="dense">This defines the confining region of a <A href="FeelWindowBox.html#options.WindowBox">WindowBox</A>.</P>
+	</DD>
+
+
+<A NAME="options.Desk">
+	</A><DT class="dense"><B><A href="Functions.html#options.Desk">Desk</A> <I>desk</I></B></DT>
+	<DD class="dense">
+		<P class="dense">Limits the effects of this <A href="FeelWindowBox.html#options.WindowBox">WindowBox</A> to the specified desk.</P>
+	</DD>
+
+
+<A NAME="options.FirstTry">
+	</A><DT class="dense"><B><A href="FeelWindowBox.html#options.FirstTry">FirstTry</A> <I><A href="Feel.html#options.SmartPlacement">SmartPlacement</A>|<A href="Feel.html#options.RandomPlacement">RandomPlacement</A>|Tile</I></B></DT>
+	<DD class="dense">
+		<P class="dense">strategy to use while placing window. The <A href="FeelWindowBox.html#options.FirstTry">FirstTry</A> strategy
+        will attempt to place window in empty space only.</P>
+		<P class="dense">See Also: 
+<A href="Placement.html#synopsis">Window Placement types</A> for further details.</P>
+	</DD>
+
+
+<A NAME="options.MaxHeight">
+	</A><DT class="dense"><B><A href="FeelWindowBox.html#options.MaxHeight">MaxHeight</A> <I>height</I></B></DT>
+	<DD class="dense">
+		<P class="dense">places restrains on what size window could be placed in this area.</P>
+	</DD>
+
+
+<A NAME="options.MaxLayer">
+	</A><DT class="dense"><B><A href="FeelWindowBox.html#options.MaxLayer">MaxLayer</A> <I>max_layer</I></B></DT>
+	<DD class="dense">
+		<P class="dense">Limits effects of the <A href="FeelWindowBox.html#options.WindowBox">WindowBox</A> to windows with
+        layer value that falls in range.</P>
+	</DD>
+
+
+<A NAME="options.MaxWidth">
+	</A><DT class="dense"><B><A href="FeelWindowBox.html#options.MaxWidth">MaxWidth</A> <I>width</I></B></DT>
+	<DD class="dense">
+		<P class="dense">Places restrains on what size window could be placed in this area.</P>
+	</DD>
+
+
+<A NAME="options.MinHeight">
+	</A><DT class="dense"><B><A href="FeelWindowBox.html#options.MinHeight">MinHeight</A> <I>height</I></B></DT>
+	<DD class="dense">
+		<P class="dense">places restrains on what size window could be placed in this area.</P>
+	</DD>
+
+
+<A NAME="options.MinLayer">
+	</A><DT class="dense"><B><A href="FeelWindowBox.html#options.MinLayer">MinLayer</A> <I>min_layer</I></B></DT>
+	<DD class="dense">
+		<P class="dense">limits the effects of the <A href="FeelWindowBox.html#options.WindowBox">WindowBox</A> to windows with
+        layer value that falls in range.</P>
+	</DD>
+
+
+<A NAME="options.MinWidth">
+	</A><DT class="dense"><B><A href="FeelWindowBox.html#options.MinWidth">MinWidth</A> <I>width</I></B></DT>
+	<DD class="dense">
+		<P class="dense">places restrains on what size window could be placed in this area.</P>
+	</DD>
+
+
+<A NAME="options.ReverseOrder">
+	</A><DT class="dense"><B>ReverseOrder</B></DT>
+	<DD class="dense">
+		<P class="dense">This will reverse order in which <A href="Placement.html#options.Cascade">Cascade</A> and <A href="Placement.html#options.Tile">Tile</A> strategies are applied, making it <A href="Align.html#options.Right">Right</A>-to-left, bottom-to-top.</P>
+	</DD>
+
+
+<A NAME="options.ReverseOrderHorizontal">
+	</A><DT class="dense"><B>ReverseOrderHorizontal</B></DT>
+	<DD class="dense">
+		<P class="dense">FIXME: add proper description here.</P>
+	</DD>
+
+
+<A NAME="options.ReverseOrderVertical">
+	</A><DT class="dense"><B>ReverseOrderVertical</B></DT>
+	<DD class="dense">
+		<P class="dense">FIXME: add proper description here.</P>
+	</DD>
+
+
+<A NAME="options.ThenTry">
+	</A><DT class="dense"><B><A href="FeelWindowBox.html#options.ThenTry">ThenTry</A> <I><A href="Feel.html#options.RandomPlacement">RandomPlacement</A>|<A href="Placement.html#options.Cascade">Cascade</A>|Manual</I></B></DT>
+	<DD class="dense">
+		<P class="dense">backup strategy to use when there is no suitable empty
+        space.</P>
+		<P class="dense">See Also: 
+<A href="Placement.html#synopsis">Window Placement types</A> for further details.</P>
+	</DD>
+
+
+<A NAME="options.VerticalPriority">
+	</A><DT class="dense"><B>VerticalPriority</B></DT>
+	<DD class="dense">
+		<P class="dense">Cascading and Tiling will be done in Vertical direction first.</P>
+	</DD>
+
+
+<A NAME="options.Virtual">
+	</A><DT class="dense"><B>Virtual</B></DT>
+	<DD class="dense">
+		<P class="dense">Defines that area is in virtual coordinates.</P>
+	</DD>
+
+
+<A NAME="options.WindowBox">
+	</A><DT class="dense"><B><A href="FeelWindowBox.html#options.WindowBox">WindowBox</A> <I>&quot;windowbox_name&quot;</I></B></DT>
+	<DD class="dense">
+		<P class="dense">Starts a <A href="FeelWindowBox.html#options.WindowBox">WindowBox</A> definition. ~<A href="FeelWindowBox.html#options.WindowBox">WindowBox</A> ends it.</P>
+	</DD>
+
+
+<A NAME="options.XSpacing">
+	</A><DT class="dense"><B>XSpacing</B></DT>
+	<DD class="dense">
+		<P class="dense">FIXME: add proper description here.</P>
+	</DD>
+
+
+<A NAME="options.YSpacing">
+	</A><DT class="dense"><B>YSpacing</B></DT>
+	<DD class="dense">
+		<P class="dense">FIXME: add proper description here.</P>
+	</DD>
+
+
+</DL></P></LI>
+</UL>
+
+<A NAME="overview"><UL>
+
+</A><P class="dense">This is a whole new thing to allow better window placement policy :</P>
+
+<PRE><A href="FeelWindowBox.html#options.WindowBox">WindowBox</A>   &quot;some_name&quot;
+    <A href="FeelWindowBox.html#options.Area">Area</A>   WxH+X+Y
+    <A href="FeelWindowBox.html#options.Virtual">Virtual</A>
+    <A href="FeelWindowBox.html#options.MinWidth">MinWidth</A>        width
+    <A href="FeelWindowBox.html#options.MinHeight">MinHeight</A>       height
+    <A href="FeelWindowBox.html#options.MaxWidth">MaxWidth</A>        width
+    <A href="FeelWindowBox.html#options.MaxHeight">MaxHeight</A>       height
+    <A href="FeelWindowBox.html#options.FirstTry">FirstTry</A>        <A href="Feel.html#options.SmartPlacement">SmartPlacement</A>|<A href="Feel.html#options.RandomPlacement">RandomPlacement</A>|<A href="Placement.html#options.Tile">Tile</A>
+    <A href="FeelWindowBox.html#options.ThenTry">ThenTry</A>         <A href="Feel.html#options.RandomPlacement">RandomPlacement</A>|<A href="Placement.html#options.Cascade">Cascade</A>|<A href="Placement.html#options.Manual">Manual</A>
+    <A href="FeelWindowBox.html#options.VerticalPriority">VerticalPriority</A>
+    <A href="FeelWindowBox.html#options.ReverseOrder">ReverseOrder</A>
+    <A href="Functions.html#options.Desk">Desk</A>        desk
+    <A href="FeelWindowBox.html#options.MinLayer">MinLayer</A>    min_layer
+    <A href="FeelWindowBox.html#options.MaxLayer">MaxLayer</A>    max_layer
+~<A href="FeelWindowBox.html#options.WindowBox">WindowBox</A>  </PRE>
+
+<P class="dense">Note that old <A href="Feel.html#options.SmartPlacement">SmartPlacement</A>/<A href="Feel.html#options.RandomPlacement">RandomPlacement</A> has been coopted to be
+used for Default windowbox.</P>
+
+</UL>
+
+
+<p><A href="preface.html">Preface</A>&nbsp;&nbsp;<A href="visualselect.html">Introduction</A>&nbsp;&nbsp;<A href="index.html">Topic index</A>&nbsp;&nbsp;<A href="Glossary.html">Glossary</A>&nbsp;&nbsp;<A href="#page_top">Back to Top</A>
+<hr>
+<p><FONT face="Verdana, Arial, Helvetica, sans-serif" size="-2">AfterStep version 2.2.11</a></FONT>
+</body>
+</html>

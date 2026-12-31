@@ -1,0 +1,363 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head><meta http-equiv="content-type" content="text/html; charset=ISO-8859-1">
+<title>AFTERImage example 1: Image viewer</title>
+<style type="text/css">
+	<!--
+
+	body {
+        	margin-top: 5px;
+		background-repeat: repeat;
+	}
+
+	.copy {
+		margin-top: 10px;
+        	margin-left: 4%;
+        	margin-right: 4%;
+	}
+
+	.copy a:link, .copy a:visited {
+        	color:#0FF;
+        	text-decoration:none
+	}
+
+	.copy a:active, .copy a:hover {
+        	color:#FC3;
+        	text-decoration:underline
+	}
+
+	.copy2 {
+		margin-top: 10px;
+        	margin-left: 0;
+        	margin-right: 0;
+	}
+
+	.copy2 a:link, .copy a:visited {
+        	color:#0FF;
+        	text-decoration:none
+	}
+
+	.copy2 a:active, .copy a:hover {
+        	color:#FC3;
+        	text-decoration:underline
+	}
+
+	p.codeBlock {
+		background: #444444;
+		padding: 1em;
+		margin-left: 4em;
+		font-family:Tahoma, Arial, Verdana, Helvetica;
+		font-size:14px;
+	}
+	.container {
+		padding: -1em;
+		margin-left: 0em;
+		margin-right: 1em;
+		width: 100%;
+		background: #ccc;
+		border: 1px solid #000;
+		font-size:13px;
+	}
+	p.dense {
+		text-align: justify;
+		margin-top: 0em;
+		padding: 0em;
+		line-height: 110%;
+	}			       
+	p.sect_header
+	{
+    		background-color: #dddddd;
+    		color: #000000;
+    		text-align: right;
+    		font-size: 11pt;
+	}
+	p.refsect_header
+	{
+    		text-align: left;
+    		font-size: 14px;
+		line-height: 90%;
+	}
+	dl.dense {
+		padding: 0;
+		margin: 0;
+		font-size:14px;
+	}
+	ul.dense {
+	}
+	li.dense {
+		line-height: 110%;
+	}
+	dt.dense {
+		line-height: 110%;
+		text-align: bottom;
+	}
+	dd.dense {
+		font-size:14px;
+	}
+	-->
+</style>
+
+</head>
+<body>
+<A name="page_top"></A>
+<A href="../preface.html">Preface</A>&nbsp;&nbsp;<A href="../visualselect.html">Introduction</A>&nbsp;&nbsp;<A href="../index.html">Main index</A>&nbsp;&nbsp;<A href="index.html">API Topic index</A>&nbsp;&nbsp;<A href="Glossary.html">API Glossary</A><p>
+<h1>AFTERImage example 1: Image viewer</h1><font size=4>demonstrates loading and displaying of images</font><hr>
+
+<A NAME="libAfterImage/tutorials/ASView"><UL><p class="sect_header"><B>libAfterImage/tutorials/ASView</B></p></A><LI><p class="refsect_header"><B>NAME</B></p>
+<A NAME="ASView"></A><B>ASView</B><P class="dense"></P></LI><LI><p class="refsect_header"><B>SYNOPSIS</B></p><PRE>Simple image viewer based on <A href="afterimage.html#libAfterImage">libAfterImage</A>.
+</PRE></LI><LI><p class="refsect_header"><B>DESCRIPTION</B></p><PRE>All we want to do here is to <A href="asimage.html#get_asimage_chanmask()">get</A> image filename from the command line,
+then load this image, and display it in simple window.
+After that we would want to <A href="common.html#wait_closedown()">wait</A>, until user closes our window.
+</PRE></LI><LI><p class="refsect_header"><B>SOURCE</B></p><P class="dense"><div class="container"><PRE>
+
+#define DO_CLOCKING
+
+#include &quot;../afterbase.h&quot;
+#include &quot;../afterimage.h&quot;
+#include &quot;common.h&quot;
+
+#ifdef DO_CLOCKING
+#<A href="asimagexml.html#if">if</A> TIME_WITH_SYS_TIME
+# include &lt;sys/time.h&gt;
+# include &lt;time.h&gt;
+#else
+# <A href="asimagexml.html#if">if</A> HAVE_SYS_TIME_H
+#  include &lt;sys/time.h&gt;
+# else
+#  include &lt;time.h&gt;
+# endif
+#endif
+#endif
+
+
+void usage()
+{
+    printf( &quot;Usage: asview [-h]|[image]\n&quot;);
+    printf( &quot;Where: image - filename of the image to display.\n&quot;);
+}
+
+
+int main(int argc, char* argv[])
+{
+    char *image_file = &quot;rose512.jpg&quot; ;
+    <A href="asimage.html#ASImage">ASImage</A> *im ;
+    <A href="asvisual.html#ASVisual">ASVisual</A> *asv ;
+    int <A href="blender.html#screen_scanlines()">screen</A> = 0, depth = 24;
+    Display *dpy = NULL;
+
+    /* see <A href="asview.html#ASView">ASView</A>.1 : */
+    set_application_name( argv[0] );
+#<A href="asimagexml.html#if">if</A> (HAVE_AFTERBASE_FLAG==1)
+    set_output_threshold(OUTPUT_LEVEL_DEBUG);
+#ifdef DEBUG_ALLOCS
+    fprintf( stderr, &quot;have DEBUG_ALLOCS\n&quot;);
+#endif
+#ifdef AFTERBASE_DEBUG_ALLOCS
+    fprintf( stderr, &quot;have AFTERBASE_DEBUG_ALLOCS\n&quot;);
+#endif
+#endif
+
+    if( argc &gt; 1 )
+    {
+        if( strcmp( argv[1], &quot;-h&quot; ) == 0 )
+        {
+            usage();
+            return 0;
+        }
+        image_file = argv[1] ;
+    }else
+    {
+        show_warning(   &quot;Image filename was not specified. &quot;
+                        &quot;Using default: \&quot;%s\&quot;&quot;, image_file );
+        usage();
+    }
+#ifndef X_DISPLAY_MISSING
+    dpy = XOpenDisplay(NULL);
+    XSynchronize (dpy, True);
+    _XA_WM_DELETE_WINDOW = XInternAtom( dpy, &quot;WM_DELETE_WINDOW&quot;, 
+                                        False);
+    <A href="blender.html#screen_scanlines()">screen</A> = DefaultScreen(dpy);
+    depth = DefaultDepth( dpy, <A href="blender.html#screen_scanlines()">screen</A> );
+#endif  
+    /* see <A href="asview.html#ASView">ASView</A>.3 : */
+    asv = create_asvisual( dpy, <A href="blender.html#screen_scanlines()">screen</A>, depth, NULL );
+    /* asv = create_asvisual_for_id( dpy, <A href="blender.html#screen_scanlines()">screen</A>, depth, 0x28, None, NULL ); */
+
+    /* see <A href="asview.html#ASView">ASView</A>.2 : */
+    im = file2ASImage( image_file, 0xFFFFFFFF, SCREEN_GAMMA, 0, getenv(&quot;IMAGE_PATH&quot;), NULL );
+
+    /* The following could be used to dump JPEG version of the image into
+     * stdout : */
+    /*  ASImage2file( im, NULL, NULL, ASIT_Jpeg, NULL ); 
+        ASImage2file( im, NULL, &quot;asview.png&quot;, ASIT_Png, NULL );
+        ASImage2file( im, NULL, &quot;asview.gif&quot;, ASIT_Gif, NULL );
+    */
+
+    if( im != NULL )
+    {
+#ifndef X_DISPLAY_MISSING
+        Window w ;
+#<A href="asimagexml.html#if">if</A> 0
+        /* test example for get_asimage_channel_rects() : */
+        XRectangle *rects ; unsigned int rects_count =0; int i ;
+        rects = get_asimage_channel_rects( im, IC_ALPHA, 10, 
+                                            &amp;rects_count );
+        fprintf( stderr, &quot; %d rectangles generated : \n&quot;, rects_count );
+        for( i = 0 ; i &lt; rects_count ; ++i )
+            fprintf( stderr, &quot;\trect[%d]=%dx%d%+d%+d;\n&quot;, 
+                     i, rects[i].width, rects[i].height, 
+                     rects[i].x, rects[i].y );
+#endif
+
+
+#<A href="asimagexml.html#if">if</A> 0        
+        /* test example for fill_asimage : */
+        fill_asimage(asv, im, 0, 0, 50, 50, 0xFFFF0000);
+        fill_asimage(asv, im, 50, 50, 100, 50, 0xFFFF0000);
+        fill_asimage(asv, im, 0, 100, 200, 50, 0xFFFF0000);
+        fill_asimage(asv, im, 150, 0, 50, 50, 0xFFFF0000);
+#endif
+#<A href="asimagexml.html#if">if</A> 0
+        /* test example for conversion to argb32 :*/
+        {
+            <A href="asimage.html#ASImage">ASImage</A> *tmp = tile_asimage( asv, im, 0, 0, im-&gt;width, im-&gt;height, TINT_NONE, ASA_ARGB32, 
+                                          0, ASIMAGE_QUALITY_DEFAULT );  
+            destroy_asimage( &amp;im );
+            set_flags( tmp-&gt;flags, ASIM_DATA_NOT_USEFUL|ASIM_XIMAGE_NOT_USEFUL );
+            im = tmp ;
+        }          
+#endif         
+        /* see <A href="asview.html#ASView">ASView</A>.4 : */
+        w = create_top_level_window( asv, DefaultRootWindow(dpy), 32, 32,
+                                     im-&gt;width, im-&gt;height, 1, 0, NULL,
+                                     &quot;<A href="asview.html#ASView">ASView</A>&quot;, image_file );
+        if( w != None )
+        {
+            Pixmap p ;
+            
+            XMapRaised   (dpy, w);
+            XSync(dpy,False);
+            /* see <A href="asview.html#ASView">ASView</A>.5 : */
+            p = create_visual_pixmap( asv, DefaultRootWindow(dpy), im-&gt;width, im-&gt;height, 0 );
+    
+            {
+                START_TIME(started);
+                /* for( int i = 0 ; i &lt; 100 ; ++i )  To test performance! */
+                asimage2drawable( asv, p, im, NULL, 0, 0, 0, 0, im-&gt;width, im-&gt;height, False);
+                SHOW_TIME(&quot;&quot;, started);
+            }
+            /* print_storage(NULL); */
+            destroy_asimage( &amp;im );
+            /* see common.c:set_window_background_and_free(): */
+            p = set_window_background_and_free( w, p );
+        }
+        /* see common.c: wait_closedown() : */
+        wait_closedown(w);
+        dpy = NULL;
+        
+        /* no longer need this - lets clean it up :*/
+        destroy_asvisual( asv, False );
+        asv = NULL ;
+
+#else
+        /* writing result into the file */
+        ASImage2file( im, NULL, &quot;asview.png&quot;, ASIT_Png, NULL );
+#endif
+    }
+
+#ifdef DEBUG_ALLOCS
+    /* different cleanups of static memory pools : */
+    flush_ashash_memory_pool();
+    asxml_var_cleanup();
+    custom_color_cleanup();
+    build_xpm_colormap( NULL );
+    flush_default_asstorage();
+    /* requires libAfterBase */
+    print_unfreed_mem();
+#endif
+
+    return 0 ;
+}
+</PRE></div><br></p></LI>
+<A NAME="libAfterImage/tutorials/ASView.1 [1.1]"><UL><p class="sect_header"><B>libAfterImage/tutorials/ASView.1 [1.1]</B></p></A><LI><p class="refsect_header"><B>SYNOPSIS</B></p><PRE>Step 1. Initialization.
+</PRE></LI><LI><p class="refsect_header"><B>DESCRIPTION</B></p><PRE><A href="afterimage.html#libAfterImage">libAfterImage</A> requires only 2 global things to be <A href="asvisual.html#setup_truecolor_visual()">setup</A>, and both of
+those are inherited from libAfterBase: dpy - pointer to <A href="asfont.html#open_freetype_font()">open</A> X display-
+naturally that is something we cannot live without; application name -
+used in all the <A href="asimagexml.html#text">text</A> output, such as error and warning messages and
+also debugging messages <A href="asimagexml.html#if">if</A> such are enabled.
+The following two line are about all that is required to <A href="asvisual.html#setup_truecolor_visual()">setup</A> both
+of this global variables :
+</PRE></LI><LI><p class="refsect_header"><B>EXAMPLE</B></p><PRE>    set_application_name( argv[0] );
+    dpy = XOpenDisplay(NULL);
+</PRE></LI><LI><p class="refsect_header"><B>NOTES</B></p><PRE>First line is setting up application name from command line's
+program name. Second opens up X display specified in DISPLAY env.
+variable. Naturally based on application purpose different parameters
+can be passed to these functions, such as some custom display string.
+</PRE></LI><LI><p class="refsect_header"><B>SEE ALSO</B></p><PRE>libAfterBase, set_application_name(), XOpenDisplay(), Display,
+</PRE></LI></UL>
+<A NAME="libAfterImage/tutorials/ASView.2 [1.2]"><UL><p class="sect_header"><B>libAfterImage/tutorials/ASView.2 [1.2]</B></p></A><LI><p class="refsect_header"><B>SYNOPSIS</B></p><PRE>Step 2. Loading image file.
+</PRE></LI><LI><p class="refsect_header"><B>DESCRIPTION</B></p><PRE>At this point we are ready to load image from file into memory. Since
+<A href="afterimage.html#libAfterImage">libAfterImage</A> does not use any X facilities to <A href="asimage.html#store_asimage()">store</A> image - we don't
+have to <A href="asvisual.html#create_asvisual_for_id()">create</A> any window or anything else yet. Even dpy is optional
+here - it will only be used to try and parse names of colors from
+.XPM images.
+</PRE></LI><LI><p class="refsect_header"><B>EXAMPLE</B></p><PRE>    im = file2ASImage( image_file, 0xFFFFFFFF, SCREEN_GAMMA, 0, NULL);
+</PRE></LI><LI><p class="refsect_header"><B>NOTES</B></p><PRE>We used compression <A href="asimagexml.html#set">set</A> to 0, as we do not intend to <A href="asimage.html#store_asimage()">store</A>
+image in memory for any considerable amount of time, and we want to
+avoid additional processing overhead related to image compression.
+If image was loaded successfully, which is indicated by returned
+pointer being not NULL, we can proceed to creation of the window and
+displaying of the image.
+</PRE></LI><LI><p class="refsect_header"><B>SEE ALSO</B></p><PRE>file2ASImage()
+</PRE></LI></UL>
+<A NAME="libAfterImage/tutorials/ASView.3 [1.3]"><UL><p class="sect_header"><B>libAfterImage/tutorials/ASView.3 [1.3]</B></p></A><LI><p class="refsect_header"><B>SYNOPSIS</B></p><PRE>Step 3. Preparation of the <A href="asvisual.html#visual_prop2visual()">visual</A>.
+</PRE></LI><LI><p class="refsect_header"><B>DESCRIPTION</B></p><PRE>At this point we have to obtain Visual information, as window
+creation is highly dependant on Visual being used. In fact when X
+creates a window it ties it to a particular Visual, and all its
+attributes, such as <A href="ascmap.html#colormap_asimage()">colormap</A>, pixel values, pixmaps, etc. must be
+associated with the same Visual. Accordingly we need to acquire
+<A href="asvisual.html#ASVisual">ASVisual</A> structure, which is our abstraction layer from them naughty
+X Visuals. :
+</PRE></LI><LI><p class="refsect_header"><B>EXAMPLE</B></p><PRE>    asv = create_asvisual( dpy, <A href="blender.html#screen_scanlines()">screen</A>, depth, NULL );
+</PRE></LI><LI><p class="refsect_header"><B>NOTES</B></p><PRE>If any Window or Pixmap is created based on particular <A href="asvisual.html#ASVisual">ASVisual</A>, then
+this <A href="asvisual.html#ASVisual">ASVisual</A> structure must not be destroyed untill all such
+Windows and Pixmaps are destroyed.
+</PRE></LI><LI><p class="refsect_header"><B>SEE ALSO</B></p><PRE>See create_asvisual() for details.
+</PRE></LI></UL>
+<A NAME="libAfterImage/tutorials/ASView.4 [1.4]"><UL><p class="sect_header"><B>libAfterImage/tutorials/ASView.4 [1.4]</B></p></A><LI><p class="refsect_header"><B>SYNOPSIS</B></p><PRE>Step 4. Preparation of the window.
+</PRE></LI><LI><p class="refsect_header"><B>DESCRIPTION</B></p><PRE>Creation of top level window consists of several steps of its own:
+a) <A href="asvisual.html#create_asvisual_for_id()">create</A> the window of desired size and placement
+b) <A href="asimagexml.html#set">set</A> ICCCM hints on the window
+c) select appropriate events on the window
+c) map the window.
+First two steps has been moved out into create_top_level_window()
+function.
+</PRE></LI><LI><p class="refsect_header"><B>EXAMPLE</B></p><PRE>    w = create_top_level_window( asv, DefaultRootWindow(dpy), 32, 32,
+                                 im-&gt;width, im-&gt;height, 1, 0, NULL,
+                                 &quot;<A href="asview.html#ASView">ASView</A>&quot; );
+    if( w != None )
+    {
+        XSelectInput (dpy, w, (StructureNotifyMask | ButtonPress));
+        XMapRaised   (dpy, w);
+    }
+</PRE></LI><LI><p class="refsect_header"><B>NOTES</B></p><PRE>Map request should be made only for window that has all its hints <A href="asimagexml.html#set">set</A>
+up already, so that Window Manager can read them right away.
+We want to map window as soon as possible so that User could see that
+something really is going on, even before image is displayed.
+</PRE></LI><LI><p class="refsect_header"><B>SEE ALSO</B></p><PRE><A href="asimage.html#ASImage">ASImage</A>, create_top_level_window()
+</PRE></LI></UL>
+<A NAME="libAfterImage/tutorials/ASView.5 [1.5]"><UL><p class="sect_header"><B>libAfterImage/tutorials/ASView.5 [1.5]</B></p></A><LI><p class="refsect_header"><B>SYNOPSIS</B></p><PRE>Step 5. Displaying the image.
+</PRE></LI><LI><p class="refsect_header"><B>DESCRIPTION</B></p><PRE>The simplest way to display image in the window is to convert it
+into Pixmap, then <A href="asimagexml.html#set">set</A> Window's <A href="asimagexml.html#background">background</A> to this Pixmap, and,
+at last, clear the window, so that <A href="asimagexml.html#background">background</A> shows up.
+</PRE></LI><LI><p class="refsect_header"><B>EXAMPLE</B></p><PRE> p = asimage2pixmap( asv, DefaultRootWindow(dpy), im, NULL, False );
+ destroy_asimage( &amp;im );
+</PRE></LI><LI><p class="refsect_header"><B>NOTES</B></p><PRE>We no longer need <A href="asimage.html#ASImage">ASImage</A> after we transfered it onto the Pixmap, so
+we better <A href="asvisual.html#destroy_asvisual()">destroy</A> it to conserve resources.
+</PRE></LI><LI><p class="refsect_header"><B>SEE ALSO</B></p><PRE>asimage2pixmap(), destroy_asimage(), set_window_background_and_free()
+</PRE></LI></UL></UL>
+<p><A href="preface.html">Preface</A>&nbsp;&nbsp;<A href="visualselect.html">Introduction</A>&nbsp;&nbsp;<A href="index.html">Topic index</A>&nbsp;&nbsp;<A href="Glossary.html">Glossary</A>&nbsp;&nbsp;<A href="#page_top">Back to Top</A>
+<hr>
+<p><FONT face="Verdana, Arial, Helvetica, sans-serif" size="-2">AfterStep version 2.2.11</a></FONT>
+</body>
+</html>

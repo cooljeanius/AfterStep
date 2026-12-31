@@ -1,0 +1,55 @@
+.\" t
+.\" @(#)Animate.1		12/31/2026
+.TH Animate 1 "AfterStep v.2.2.11" "Dec 31 2026" "AfterStep X11 window manager"
+.UC
+.SH NAME
+\fBAnimate\fP\ - AfterStep module animating windows being iconified/deiconified
+
+.SH SYNOPSIS
+ \fBAnimate\fP [ standard options ]
+The configuration options listed below are set in the configuration file "animate", located in $SHAREDIR/afterstep/ and copied to and edited in $HOME/.afterstep/ (~/.afterstep/).
+
+
+
+
+
+.SH CONFIGURATION OPTIONS
+
+.IP "AnimateColor \fIcolor\fP "
+
+Tells Animate what color (see rgb.txt) to draw the window outline with as it animates.
+
+
+.IP "AnimateDelay \fImilliseconds\fP "
+
+Tells Animate how many milliseconds to sleep between frames of animation.
+
+
+.IP "AnimateIterations \fIsteps\fP "
+
+Tells Animate how many steps to break the animation into.
+
+
+.IP "AnimateResize \fImode\fP "
+
+Tells Animate what method to use to draw resizes. The six methods currently supported are: Zoom, Zoom3D, Twist, Flip, Turn and Random.
+
+Note: The above mode "Twist" should not be confused with the Animate configuration option "AnimateTwist".
+
+See Also: AnimateResize modes for further details.
+
+
+.IP "AnimateTwist \fIrevolutions\fP "
+
+Tells Animate how many revolutions to twist the iconification frame.
+
+Note: The above configuration option "AnimateTwist" should not be confused with the AnimateResize mode "Twist".
+
+
+.IP "AnimateWidth \fIpixels\fP "
+
+Tells Animate how wide of a line to draw for the shrinking animated window border. Note that width 0 produces a fast line at Width 1.
+
+
+
+

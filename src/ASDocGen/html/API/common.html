@@ -1,0 +1,281 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head><meta http-equiv="content-type" content="text/html; charset=ISO-8859-1">
+<title>AFTERImage examples common</title>
+<style type="text/css">
+	<!--
+
+	body {
+        	margin-top: 5px;
+		background-repeat: repeat;
+	}
+
+	.copy {
+		margin-top: 10px;
+        	margin-left: 4%;
+        	margin-right: 4%;
+	}
+
+	.copy a:link, .copy a:visited {
+        	color:#0FF;
+        	text-decoration:none
+	}
+
+	.copy a:active, .copy a:hover {
+        	color:#FC3;
+        	text-decoration:underline
+	}
+
+	.copy2 {
+		margin-top: 10px;
+        	margin-left: 0;
+        	margin-right: 0;
+	}
+
+	.copy2 a:link, .copy a:visited {
+        	color:#0FF;
+        	text-decoration:none
+	}
+
+	.copy2 a:active, .copy a:hover {
+        	color:#FC3;
+        	text-decoration:underline
+	}
+
+	p.codeBlock {
+		background: #444444;
+		padding: 1em;
+		margin-left: 4em;
+		font-family:Tahoma, Arial, Verdana, Helvetica;
+		font-size:14px;
+	}
+	.container {
+		padding: -1em;
+		margin-left: 0em;
+		margin-right: 1em;
+		width: 100%;
+		background: #ccc;
+		border: 1px solid #000;
+		font-size:13px;
+	}
+	p.dense {
+		text-align: justify;
+		margin-top: 0em;
+		padding: 0em;
+		line-height: 110%;
+	}			       
+	p.sect_header
+	{
+    		background-color: #dddddd;
+    		color: #000000;
+    		text-align: right;
+    		font-size: 11pt;
+	}
+	p.refsect_header
+	{
+    		text-align: left;
+    		font-size: 14px;
+		line-height: 90%;
+	}
+	dl.dense {
+		padding: 0;
+		margin: 0;
+		font-size:14px;
+	}
+	ul.dense {
+	}
+	li.dense {
+		line-height: 110%;
+	}
+	dt.dense {
+		line-height: 110%;
+		text-align: bottom;
+	}
+	dd.dense {
+		font-size:14px;
+	}
+	-->
+</style>
+
+</head>
+<body>
+<A name="page_top"></A>
+<A href="../preface.html">Preface</A>&nbsp;&nbsp;<A href="../visualselect.html">Introduction</A>&nbsp;&nbsp;<A href="../index.html">Main index</A>&nbsp;&nbsp;<A href="index.html">API Topic index</A>&nbsp;&nbsp;<A href="Glossary.html">API Glossary</A><p>
+<h1>AFTERImage examples common</h1><font size=4>common functions used in other examples </font><hr>
+
+<A NAME="libAfterImage/tutorials/common.h"><UL><p class="sect_header"><B>libAfterImage/tutorials/common.h</B></p></A><LI><p class="refsect_header"><B>SYNOPSIS</B></p><PRE>Generic Xlib related functionality, common for all the tutorials.
+</PRE></LI><LI><p class="refsect_header"><B>SEE ALSO</B></p><PRE><A href="afterimage.html#libAfterImage">libAfterImage</A>,
+<A href="asview.html#ASView">ASView</A>, <A href="asscale.html#ASScale">ASScale</A>, <A href="astile.html#ASTile">ASTile</A>, <A href="asmerge.html#ASMerge">ASMerge</A>, <A href="asgrad.html#ASGrad">ASGrad</A>, <A href="asflip.html#ASFlip">ASFlip</A>, <A href="astext.html#ASText">ASText</A>
+</PRE></LI></UL>
+<A NAME="libAfterImage/tutorials/_XA_WM_DELETE_WINDOW"><UL><p class="sect_header"><B>libAfterImage/tutorials/_XA_WM_DELETE_WINDOW</B></p></A><LI><p class="refsect_header"><B>NAME</B></p>
+<A NAME="_XA_WM_DELETE_WINDOW"></A><B>_XA_WM_DELETE_WINDOW</B><P class="dense"></P></LI><LI><p class="refsect_header"><B>SYNOPSIS</B></p><PRE>_XA_WM_DELETE_WINDOW - stores <A href="blender.html#value_scanlines()">value</A> of X Atom &quot;WM_DELETE_WINDOW&quot;.
+</PRE></LI><LI><p class="refsect_header"><B>DESCRIPTION</B></p><PRE>In X all client's top level windows are managed by window manager.
+That includes moving, resizing, decorating, focusing and closing of
+windows. Interactions between window manager and client window are
+governed by ICCCM specification.
+All the parts of this specification are completely optional, but it
+is recommended that the following minimum <A href="asimagexml.html#set">set</A> of hints be supplied
+for any client window:
+Window's title(WM_NAME), iconified window title(WM_ICON_NAME), class
+hint (WM_CLASS) and supported protocols (WM_PROTOCOLS). It is
+recommended also that WM_DELETE_WINDOW protocol be supported, as
+otherwise there are no way to safely close client window, but to
+kill it.
+All of the above mentioned hints are identified by atoms that have
+standard preset values, except for WM_DELETE_WINDOW. As the result we
+need to obtain WM_DELETE_WINDOW atoms ID explicitly. We use
+_XA_WM_DELETE_WINDOW to <A href="asimage.html#store_asimage()">store</A> the ID of that atom, so it is accessible
+anywhere from our application.
+</PRE></LI><LI><p class="refsect_header"><B>SOURCE</B></p><P class="dense"><div class="container"><PRE>
+Atom _XA_WM_DELETE_WINDOW = None;
+</PRE></div><br></p></LI></UL>
+<A NAME="libAfterImage/tutorials/create_top_level_window()"><UL><p class="sect_header"><B>libAfterImage/tutorials/create_top_level_window()</B></p></A><LI><p class="refsect_header"><B>NAME</B></p>
+<A NAME="create_top_level_window()"></A><B>create_top_level_window()</B><P class="dense"></P></LI><LI><p class="refsect_header"><B>SYNOPSIS</B></p><PRE>Window create_top_level_window( <A href="asvisual.html#ASVisual">ASVisual</A> *asv, Window root,
+                                int x, int y,
+                                unsigned int width,
+                                unsigned int height,
+                                unsigned int border_width,
+                                unsigned long attr_mask,
+                                XSetWindowAttributes *attr,
+                                char *app_class );
+</PRE></LI><LI><p class="refsect_header"><B>INPUTS</B></p><DL class="dense"><DT class="dense"><B>asv</B></DT><DD class="dense">- pointer to valid preinitialized <A href="asvisual.html#ASVisual">ASVisual</A> structure.
+</DD><DT class="dense"><B>root</B></DT><DD class="dense">- root window of the <A href="blender.html#screen_scanlines()">screen</A> on which to <A href="asvisual.html#create_asvisual_for_id()">create</A> window.
+</DD><DT class="dense"><B>x,</B></DT><DD class="dense">y          - desired position of the window
+</DD><DT class="dense"><B>width,</B></DT><DD class="dense">height - desired window size.
+</DD><DT class="dense"><B>border_width</B></DT><DD class="dense">- desired initial border width of the window (may not
+                have any effect due to Window Manager intervention.
+</DD><DT class="dense"><B>attr_mask</B></DT><DD class="dense">- mask of the attributes that has to be <A href="asimagexml.html#set">set</A> on the
+                window
+</DD><DT class="dense"><B>attr</B></DT><DD class="dense">- values of the attributes to be <A href="asimagexml.html#set">set</A>.
+</DD><DT class="dense"><B>app_class</B></DT><DD class="dense">- title of the application to be used as its window
+                Title and resources class.
+</DD></DL></LI><LI><p class="refsect_header"><B>RETURN VALUE</B></p><PRE>ID of the created window.
+</PRE></LI><LI><p class="refsect_header"><B>DESCRIPTION</B></p><PRE>create_top_level_window() is autyomating process of creating top
+level application window. It creates window for specified <A href="asvisual.html#ASVisual">ASVisual</A>,
+and then sets up basic ICCCM hints for that window, such as WM_NAME,
+WM_ICON_NAME, WM_CLASS and WM_PROTOCOLS.
+</PRE></LI><LI><p class="refsect_header"><B>SOURCE</B></p><P class="dense"><div class="container"><PRE>
+Window
+create_top_level_window( <A href="asvisual.html#ASVisual">ASVisual</A> *asv, Window root, int x, int y,
+                         unsigned int width, unsigned int height,
+                         unsigned int border_width, 
+                         unsigned long attr_mask,
+                         XSetWindowAttributes *attr, 
+                         const char *app_class, const char *app_name )
+{
+    Window w = None;
+#ifndef X_DISPLAY_MISSING
+    char *tmp ;
+    XTextProperty name;
+    XClassHint class1;
+
+    w = create_visual_window(asv, root, x, y, width, height, border_width, 
+                             InputOutput, attr_mask, attr );
+
+    tmp = (app_name==NULL)?(char*)get_application_name():(char*)app_name;
+    XStringListToTextProperty (&amp;tmp, 1, &amp;name);
+
+    class1.res_name = tmp;  /* for future use */
+    class1.res_class = (char*)app_class;
+    XSetWMProtocols (asv-&gt;dpy, w, &amp;_XA_WM_DELETE_WINDOW, 1);
+    XSetWMProperties (asv-&gt;dpy, w, &amp;name, &amp;name, NULL, 0, NULL, NULL, &amp;class1);
+    /* final cleanup */
+    XFree ((char *) name.value);
+
+#endif /* X_DISPLAY_MISSING */
+    return w;
+}
+</PRE></div><br></p></LI></UL>
+<A NAME="libAfterImage/tutorials/set_window_background_and_free()"><UL><p class="sect_header"><B>libAfterImage/tutorials/set_window_background_and_free()</B></p></A><LI><p class="refsect_header"><B>NAME</B></p>
+<A NAME="set_window_background_and_free()"></A><B>set_window_background_and_free()</B><P class="dense"></P></LI><LI><p class="refsect_header"><B>SYNOPSIS</B></p><PRE>Pixmap set_window_background_and_free( Window w, Pixmap p );
+</PRE></LI><LI><p class="refsect_header"><B>INPUTS</B></p><DL class="dense"><DT class="dense"><B>w</B></DT><DD class="dense">- ID of the window <A href="asimagexml.html#background">background</A> of which we need to <A href="asimagexml.html#set">set</A>.
+</DD><DT class="dense"><B>p</B></DT><DD class="dense">- Pixmap to <A href="asimagexml.html#set">set</A> <A href="asimagexml.html#background">background</A> to.
+</DD></DL></LI><LI><p class="refsect_header"><B>RETURN VALUE</B></p><PRE>None on success. Pixmap ID of original Pixmap on failure.
+</PRE></LI><LI><p class="refsect_header"><B>DESCRIPTION</B></p><PRE>set_window_background_and_free() will <A href="asimagexml.html#set">set</A> window's <A href="asimagexml.html#background">background</A> to
+specified Pixmap, Then refresh window contents so that <A href="asimagexml.html#background">background</A>
+is drawn by the server, <A href="asimage.html#flush_asimage_cache()">flush</A> all the requests to force it to be sent
+to server to be processed as fast as possible.
+</PRE></LI><LI><p class="refsect_header"><B>NOTES</B></p><PRE>After Window's <A href="asimagexml.html#background">background</A> has been <A href="asimagexml.html#set">set</A> to Pixmap - X server makes
+hidden <A href="asimage.html#copy_asimage_channel()">copy</A> of this Pixmap for later window refreshing. As the result
+original Pixmap is no longer needed and can be freed to conserve
+resources.
+</PRE></LI><LI><p class="refsect_header"><B>SOURCE</B></p><P class="dense"><div class="container"><PRE>
+Pixmap
+set_window_background_and_free( Window w, Pixmap p )
+{
+#ifndef X_DISPLAY_MISSING
+    if( p != None &amp;&amp; w != None )
+    {
+        Display *dpy = get_default_asvisual()-&gt;dpy;
+
+        <A href="asimagexml.html#if">if</A> (dpy)
+        {
+            XSetWindowBackgroundPixmap( dpy, w, p );
+            XClearWindow( dpy, w );
+            XFlush( dpy );
+            XFreePixmap( dpy, p );
+            p = None ;
+        }
+    }
+#endif /* X_DISPLAY_MISSING */
+    return p ;
+}
+</PRE></div><br></p></LI></UL>
+<A NAME="libAfterImage/tutorials/wait_closedown()"><UL><p class="sect_header"><B>libAfterImage/tutorials/wait_closedown()</B></p></A><LI><p class="refsect_header"><B>NAME</B></p>
+<A NAME="wait_closedown()"></A><B>wait_closedown()</B><P class="dense"></P></LI><LI><p class="refsect_header"><B>SYNOPSIS</B></p><PRE>void wait_closedown( Window w );
+</PRE></LI><LI><p class="refsect_header"><B>INPUTS</B></p><DL class="dense"><DT class="dense"><B>w</B></DT><DD class="dense">- ID of the window from which to <A href="common.html#wait_closedown()">wait</A> for events.
+</DD></DL></LI><LI><p class="refsect_header"><B>DESCRIPTION</B></p><PRE>User action requesting window to be closed is generally received
+first by Window Manager. Window Manager is then handles it down to
+the window by sending it ClientMessage event with first 32 bit word
+of data <A href="asimagexml.html#set">set</A> to the <A href="blender.html#value_scanlines()">value</A> of WM_DELETE_WINDOW Atom.
+Accordingly, all client has to do is <A href="common.html#wait_closedown()">wait</A> for such event from X server
+and, when received, it should <A href="asvisual.html#destroy_asvisual()">destroy</A> its window and generally exit.
+
+</PRE></LI><LI><p class="refsect_header"><B>NOTES</B></p><PRE>It is recommended that XFlush() is issued right after XDestroyWindow()
+as Window Manager itself may attempt to do something with the window
+until it receives DestroyNotify event.
+</PRE></LI><LI><p class="refsect_header"><B>SEE ALSO</B></p><PRE>ICCCM, Window
+</PRE></LI><LI><p class="refsect_header"><B>SOURCE</B></p><P class="dense"><div class="container"><PRE>
+void
+wait_closedown( Window w )
+{
+#ifndef X_DISPLAY_MISSING
+    Display *dpy = get_default_asvisual()-&gt;dpy;
+
+    if(dpy)
+    {
+        <A href="asimagexml.html#if">if</A> (w)
+        {
+            XSelectInput (dpy, w, ( StructureNotifyMask | 
+                                    ButtonPressMask|
+                                    ButtonReleaseMask));
+
+            while(w != None)
+            {
+                XEvent event ;
+
+                XNextEvent (dpy, &amp;event);
+                switch(event.type)
+                {
+                    case ClientMessage:
+                        <A href="asimagexml.html#if">if</A> ((event.xclient.format != 32) ||
+                            (event.xclient.data.l[0] != _XA_WM_DELETE_WINDOW))
+                            break ;
+                    case ButtonPress:
+                        XDestroyWindow( dpy, w );
+                        XFlush( dpy );
+                        w = None ;
+                        break ;
+                }
+            }
+        }
+        XCloseDisplay (dpy);
+    }
+#endif
+}
+</PRE></div><br></p></LI></UL>
+<p><A href="preface.html">Preface</A>&nbsp;&nbsp;<A href="visualselect.html">Introduction</A>&nbsp;&nbsp;<A href="index.html">Topic index</A>&nbsp;&nbsp;<A href="Glossary.html">Glossary</A>&nbsp;&nbsp;<A href="#page_top">Back to Top</A>
+<hr>
+<p><FONT face="Verdana, Arial, Helvetica, sans-serif" size="-2">AfterStep version 2.2.11</a></FONT>
+</body>
+</html>

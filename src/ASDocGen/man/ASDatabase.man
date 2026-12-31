@@ -1,0 +1,26 @@
+.\" t
+.\" @(#)ASDatabase.1		12/31/2026
+.TH ASDatabase 1 "AfterStep v.2.2.11" "Dec 31 2026" "AfterStep X11 window manager"
+.UC
+.SH NAME
+\fBASDatabase\fP\ - defines how windows should be treated by AfterStep depending on its name
+Database Gravity  style definition 
+
+
+
+
+.SH CONFIGURATION OPTIONS
+
+.IP "Style \fI""WM_NAME"" option[s]\fP "
+
+The \fI"WM_NAME"\fP can be the window's name, class or resource string. It can also contain wildcards such as "*" or "?", which are matched in the usual UNIX filename manner. Using the standard X11 \fIxprop(1)\fP command at a command prompt or the \fIWindow Properties\fP menu item entry under \fIDesktop\fP menu entry will return this (and other) property.
+
+The \fIoption[s]\fP is a comma separated list containing all or some of the keywords found in the Style definition .
+
+If conflicting style options are specified, the last one will be used.
+
+
+This file contains window properties for application windows which controls their "behavior" within \fBafterstep\fP .
+
+
+

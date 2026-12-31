@@ -1,0 +1,862 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head><meta http-equiv="content-type" content="text/html; charset=ISO-8859-1">
+<title>ASImage</title>
+<style type="text/css">
+	<!--
+
+	body {
+        	margin-top: 5px;
+		background-repeat: repeat;
+	}
+
+	.copy {
+		margin-top: 10px;
+        	margin-left: 4%;
+        	margin-right: 4%;
+	}
+
+	.copy a:link, .copy a:visited {
+        	color:#0FF;
+        	text-decoration:none
+	}
+
+	.copy a:active, .copy a:hover {
+        	color:#FC3;
+        	text-decoration:underline
+	}
+
+	.copy2 {
+		margin-top: 10px;
+        	margin-left: 0;
+        	margin-right: 0;
+	}
+
+	.copy2 a:link, .copy a:visited {
+        	color:#0FF;
+        	text-decoration:none
+	}
+
+	.copy2 a:active, .copy a:hover {
+        	color:#FC3;
+        	text-decoration:underline
+	}
+
+	p.codeBlock {
+		background: #444444;
+		padding: 1em;
+		margin-left: 4em;
+		font-family:Tahoma, Arial, Verdana, Helvetica;
+		font-size:14px;
+	}
+	.container {
+		padding: -1em;
+		margin-left: 0em;
+		margin-right: 1em;
+		width: 100%;
+		background: #ccc;
+		border: 1px solid #000;
+		font-size:13px;
+	}
+	p.dense {
+		text-align: justify;
+		margin-top: 0em;
+		padding: 0em;
+		line-height: 110%;
+	}			       
+	p.sect_header
+	{
+    		background-color: #dddddd;
+    		color: #000000;
+    		text-align: right;
+    		font-size: 11pt;
+	}
+	p.refsect_header
+	{
+    		text-align: left;
+    		font-size: 14px;
+		line-height: 90%;
+	}
+	dl.dense {
+		padding: 0;
+		margin: 0;
+		font-size:14px;
+	}
+	ul.dense {
+	}
+	li.dense {
+		line-height: 110%;
+	}
+	dt.dense {
+		line-height: 110%;
+		text-align: bottom;
+	}
+	dd.dense {
+		font-size:14px;
+	}
+	-->
+</style>
+
+</head>
+<body>
+<A name="page_top"></A>
+<A href="../preface.html">Preface</A>&nbsp;&nbsp;<A href="../visualselect.html">Introduction</A>&nbsp;&nbsp;<A href="../index.html">Main index</A>&nbsp;&nbsp;<A href="index.html">API Topic index</A>&nbsp;&nbsp;<A href="Glossary.html">API Glossary</A><p>
+<h1>ASImage</h1><font size=4>internal structures and methods used for image manipulation in libAfterImage</font><hr>
+
+<A NAME="libAfterImage/asimage.h"><UL><p class="sect_header"><B>libAfterImage/asimage.h</B></p></A><LI><p class="refsect_header"><B>NAME</B></p>
+<A NAME="asimage"></A><B>asimage</B><P class="dense">defines main structures and function for image manipulation.
+</P></LI><LI><p class="refsect_header"><B>DESCRIPTION</B></p><PRE><A href="afterimage.html#libAfterImage">libAfterImage</A> provides powerful functionality to load, <A href="asimage.html#store_asimage()">store</A>
+and <A href="transform.html#transform">transform</A> images. It allows for smaller memory utilization by
+utilizing run-length encoding of the image data. There could be
+different levels of compression selected, allowing to choose best
+speed/memory ratio.
+
+</PRE></LI><LI><p class="refsect_header"><B>SEE ALSO</B></p><PRE>Structures :
+         <A href="asimage.html#ASImage">ASImage</A>
+         <A href="asimage.html#ASImageManager">ASImageManager</A>
+         <A href="imencdec.html#ASImageBevel">ASImageBevel</A>
+         <A href="imencdec.html#ASImageDecoder">ASImageDecoder</A>
+         <A href="imencdec.html#ASImageOutput">ASImageOutput</A>
+         <A href="asimage.html#ASImageLayer">ASImageLayer</A>
+         <A href="asimage.html#ASGradient">ASGradient</A>
+
+Functions :
+         asimage_init(), asimage_start(), create_asimage(),
+         clone_asimage(), destroy_asimage()
+
+  ImageManager Reference counting and managing :
+         create_image_manager(), destroy_image_manager(),
+         store_asimage(), fetch_asimage(), query_asimage(),
+         dup_asimage(), release_asimage(),
+         release_asimage_by_name(), forget_asimage(),
+         safe_asimage_destroy()
+
+  Gradients helper functions :
+         flip_gradient(), destroy_asgradient()
+
+  Layers helper functions :
+         init_image_layers(), create_image_layers(),
+         destroy_image_layers()
+
+  Encoding :
+         asimage_add_line(),    asimage_add_line_mono(),
+         asimage_print_line(), get_asimage_chanmask(),
+         move_asimage_channel(), copy_asimage_channel(),
+         copy_asimage_lines()
+
+  Decoding
+         start_image_decoding(), stop_image_decoding(),
+         asimage_decode_line (), set_decoder_shift(),
+         set_decoder_back_color()
+
+  Output :
+         start_image_output(), set_image_output_back_color(),
+         toggle_image_output_direction(), stop_image_output()
+
+Other <A href="afterimage.html#libAfterImage">libAfterImage</A> modules :
+         <A href="ascmap.html#ascmap">ascmap</A>.h <A href="asfont.html#asfont">asfont</A>.h <A href="asimage.html#asimage">asimage</A>.h <A href="asvisual.html#asvisual">asvisual</A>.h <A href="blender.html#blender">blender</A>.h <A href="export.html#export">export</A>.h
+         <A href="import.html#import">import</A>.h <A href="transform.html#transform">transform</A>.h <A href="ximage.html#ximage">ximage</A>.h
+</PRE></LI><LI><p class="refsect_header"><B>AUTHOR</B></p><PRE>Sasha Vasko &lt;sasha at aftercode dot net&gt;
+</PRE></LI></UL>
+<A NAME="libAfterImage/ASAltImFormats"><UL><p class="sect_header"><B>libAfterImage/ASAltImFormats</B></p></A><LI><p class="refsect_header"><B>NAME</B></p>
+<A NAME="ASAltImFormats"></A><B>ASAltImFormats</B><P class="dense">identifies what output format should be used for storing 
+the transformation result. Also identifies what data is currently stored
+in alt member of <A href="asimage.html#ASImage">ASImage</A> structure.
+</P></LI><LI><p class="refsect_header"><B>SOURCE</B></p><P class="dense"><div class="container"><PRE>
+typedef enum {
+    ASA_ASImage = 0,
+    ASA_XImage,
+    ASA_MaskXImage,
+    /* temporary XImages to be allocated from static pool of memory :*/
+    ASA_ScratchXImage,  
+    ASA_ScratchMaskXImage,
+    
+    ASA_ScratchXImageAndAlpha,
+
+    ASA_ARGB32,
+    ASA_Vector,       /* This cannot be used for transformation's result
+                       * format */
+    ASA_Formats
+}<A href="asimage.html#ASAltImFormats">ASAltImFormats</A>;
+</PRE></div><br></p></LI></UL>
+<A NAME="libAfterImage/ASImage"><UL><p class="sect_header"><B>libAfterImage/ASImage</B></p></A><LI><p class="refsect_header"><B>NAME</B></p>
+<A NAME="ASImage"></A><B>ASImage</B><P class="dense">is the main structure to hold image data.
+</P></LI><LI><p class="refsect_header"><B>DESCRIPTION</B></p><PRE>Images are stored internally split into ARGB channels, each split
+into scanline. Actuall data is stored using ASStorage container. Inside
+<A href="asimage.html#ASImage">ASImage</A> data structure we only <A href="asimage.html#store_asimage()">store</A> IDs pointing to data in ASStorage
+ASStorage implements reference counting, data compression, 
+automatic memory defragmentation and other nice things.
+</PRE></LI><LI><p class="refsect_header"><B>SEE ALSO</B></p><PRE> asimage_init()
+ asimage_start()
+ create_asimage()
+ destroy_asimage()
+</PRE></LI><LI><p class="refsect_header"><B>SOURCE</B></p><P class="dense"><div class="container"><PRE>
+
+struct ASImageAlternative;
+struct <A href="asimage.html#ASImageManager">ASImageManager</A>;
+
+/* magic number identifying <A href="asfont.html#ASFont">ASFont</A> data structure */
+#define MAGIC_ASIMAGE            0xA3A314AE
+
+typedef struct <A href="asimage.html#ASImage">ASImage</A>
+{
+
+  unsigned long magic ;
+
+  unsigned int width, height;       /* size of the image in pixels */
+
+  /* arrays of storage ids of stored scanlines of particular channel: */
+  ASStorageID *alpha,
+              *red,
+              *green,
+              *blue;
+  
+  ASStorageID *channels[IC_NUM_CHANNELS]; 
+                                    /* merely a shortcut so we can
+                                     * somewhat simplify code in loops */
+
+  <A href="asvisual.html#ARGB32">ARGB32</A> back_color ;               /* <A href="asimagexml.html#background">background</A> <A href="asimagexml.html#color">color</A> of the image, so
+                                     * we could discard everything that
+                                     * matches it, and then restore it
+                                     * back. */
+
+  struct ASImageAlternative
+  {  /* alternative forms of <A href="asimage.html#ASImage">ASImage</A> storage : */
+    XImage *<A href="ximage.html#ximage">ximage</A> ;                /* pointer to XImage created as the
+                                     * result of transformations whenever
+                                     * we request it to output into
+                                     * XImage ( see to_xim parameter ) */
+    XImage *mask_ximage ;           /* XImage of depth 1 that could be
+                                     * used to <A href="asimage.html#store_asimage()">store</A> mask of the image */
+    <A href="asvisual.html#ARGB32">ARGB32</A> *argb32 ;                /* array of widthxheight <A href="asvisual.html#ARGB32">ARGB32</A>
+                                     * values */
+    double *vector ;                /* scientific data that should be used
+                                     * in conjunction with
+                                     * ASScientificPalette to produce
+                                     * actuall ARGB data */
+  }alt;
+
+  struct <A href="asimage.html#ASImageManager">ASImageManager</A> *imageman;  /* <A href="asimagexml.html#if">if</A> not null - then image could be
+                                     * referenced by some other code */
+  int                    ref_count ;/* this will tell us what us how many
+                                     * times */
+
+    
+  char                  *name ;     /* readonly <A href="asimage.html#copy_asimage_channel()">copy</A> of image name 
+                                     * this name is a hash <A href="blender.html#value_scanlines()">value</A> used to 
+                                     * <A href="asimage.html#store_asimage()">store</A> image in the image-man's hash,
+                                     * and gets freed automagically on image 
+                                     * removal from hash */
+
+#define ASIM_DATA_NOT_USEFUL    (0x01&lt;&lt;0)
+#define ASIM_VECTOR_TOP2BOTTOM  (0x01&lt;&lt;1)
+#define ASIM_XIMAGE_8BIT_MASK   (0x01&lt;&lt;2)
+#define ASIM_NO_COMPRESSION     (0x01&lt;&lt;3) /* Do not use compression to 
+                                           * <A href="asimagexml.html#save">save</A> some computation time
+                                           */
+#define ASIM_ALPHA_IS_BITMAP    (0x01&lt;&lt;4) 
+#define ASIM_RGB_IS_BITMAP      (0x01&lt;&lt;5) 
+#define ASIM_XIMAGE_NOT_USEFUL  (0x01&lt;&lt;6)
+#define ASIM_NAME_IS_FILENAME   (0x01&lt;&lt;7)
+
+  ASFlagType             flags ;    /* combination of the above flags */
+  
+} <A href="asimage.html#ASImage">ASImage</A>;
+</PRE></div><br></p></LI>
+<A NAME="libAfterImage/ASImageManager"><UL><p class="sect_header"><B>libAfterImage/ASImageManager</B></p></A><LI><p class="refsect_header"><B>NAME</B></p>
+<A NAME="ASImageManager"></A><B>ASImageManager</B><P class="dense">structure to be used to maintain <A href="blender.html#list_scanline_merging()">list</A> of loaded images 
+for given <A href="asimagexml.html#set">set</A> of search paths and gamma. Images are named and reference 
+counted.
+</P></LI><LI><p class="refsect_header"><B>SOURCE</B></p><P class="dense"><div class="container"><PRE>
+typedef struct <A href="asimage.html#ASImageManager">ASImageManager</A>
+{
+    ASHashTable  *image_hash ;
+    /* misc stuff that may come handy : */
+    char         *search_path[MAX_SEARCH_PATHS+1];
+    double        gamma ;
+}<A href="asimage.html#ASImageManager">ASImageManager</A>;
+</PRE></div><br></p></LI></UL></UL>
+<A NAME="libAfterImage/LIMITS"><UL><p class="sect_header"><B>libAfterImage/LIMITS</B></p></A><LI><p class="refsect_header"><B>NAME</B></p>
+<A NAME="MAX_IMPORT_IMAGE_SIZE"></A><B>MAX_IMPORT_IMAGE_SIZE</B><P class="dense">effectively limits size of the allowed
+                            images to be loaded from files. That is
+                            needed to be able to filter out corrupt files.
+</P>
+<A NAME="MAX_BEVEL_OUTLINE"></A><B>MAX_BEVEL_OUTLINE</B><P class="dense">Limit on <A href="asimagexml.html#bevel">bevel</A> outline to be drawn around
+                            the image.
+</P>
+<A NAME="MAX_SEARCH_PATHS"></A><B>MAX_SEARCH_PATHS</B><P class="dense">Number of search paths to be used while loading 
+                            images from files.
+</P><P class="dense"><div class="container"><PRE>
+#define MAX_IMPORT_IMAGE_SIZE   8000
+#define MAX_BEVEL_OUTLINE       100
+#define MAX_SEARCH_PATHS        8      /* prudently limiting ourselfs */
+</PRE></div><br></p></LI></UL>
+<A NAME="libAfterImage/ASVectorPalette"><UL><p class="sect_header"><B>libAfterImage/ASVectorPalette</B></p></A><LI><p class="refsect_header"><B>NAME</B></p>
+<A NAME="ASVectorPalette"></A><B>ASVectorPalette</B><P class="dense">contains pallette allowing us to map double values 
+in vector image data into actuall ARGB values.
+</P></LI><LI><p class="refsect_header"><B>SOURCE</B></p><P class="dense"><div class="container"><PRE>
+typedef struct <A href="asimage.html#ASVectorPalette">ASVectorPalette</A>
+{
+    unsigned int npoints ;
+    double *points ;
+    CARD16 *channels[IC_NUM_CHANNELS] ;   /* ARGB data for key points. */
+    <A href="asvisual.html#ARGB32">ARGB32</A>  default_color;
+}<A href="asimage.html#ASVectorPalette">ASVectorPalette</A>;
+</PRE></div><br></p></LI></UL>
+<A NAME="libAfterImage/asimage/ASImageLayer"><UL><p class="sect_header"><B>libAfterImage/asimage/ASImageLayer</B></p></A><LI><p class="refsect_header"><B>NAME</B></p>
+<A NAME="ASImageLayer"></A><B>ASImageLayer</B><P class="dense">specifies parameters of the image superimposition.
+</P></LI><LI><p class="refsect_header"><B>DESCRIPTION</B></p><PRE><A href="afterimage.html#libAfterImage">libAfterImage</A> allows for simultaneous superimposition (overlaying) of
+arbitrary number of images. To facilitate this <A href="asimage.html#ASImageLayer">ASImageLayer</A> structure
+has been created in order to specify parameters of each image
+participating in overlaying operation. Images need not to be exact
+same size. For each image its position on destination is specified
+via dst_x and dst_y data members. Each image maybe tiled and clipped
+to fit into rectangle specified by clip_x, clip_y, clip_width,
+clip_height ( in image coordinates - not destination ). If image is
+missing, then area specified by dst_x, dst_y, clip_width, clip_height
+will be filled with solid_color.
+Entire image will be tinted using <A href="blender.html#tint_scanlines()">tint</A> parameter prior to overlaying.
+Bevel specified by <A href="asimagexml.html#bevel">bevel</A> member will be drawn over image prior to
+overlaying. Specific <A href="blender.html#overlay_scanlines()">overlay</A> method has to be specified.
+merge_scanlines method is pointer to a function,
+that accepts 2 ASScanlines as arguments and performs overlaying of
+first one with the second one.
+There are 15 different merge_scanline methods implemented in
+<A href="afterimage.html#libAfterImage">libAfterImage</A>, including alpha-blending, tinting, averaging,
+HSV and HSL <A href="blender.html#colorspace">colorspace</A> operations, etc.
+</PRE></LI><LI><p class="refsect_header"><B>NOTES</B></p><PRE><A href="asimage.html#ASImageLayer">ASImageLayer</A> s could be organized into chains using next pointers.
+Since there could be a need to rearrange layers and maybe bypass some
+layers - we need to provide for flexibility, while at the same time
+allowing for simplicity of arrays. As the result next pointers could
+be used to link together continuous arrays of layer, like so :
+array1: [layer1(next==NULL)][layer2(next!=NULL)]
+         ____________________________|
+         V
+array2: [layer3(next==NULL)][layer4(next==NULL)][layer5(next!=NULL)]
+         ________________________________________________|
+         V
+array3: [layer6(next==NULL)][layer7(next==layer7)]
+                               ^______|
+
+While iterating throught such a <A href="blender.html#list_scanline_merging()">list</A> we check for two conditions -
+exceeding count of layers and layer pointing to self. When any of
+that is met - we stopping iteration.
+</PRE></LI><LI><p class="refsect_header"><B>SEE ALSO</B></p><PRE>merge_layers()
+<A href="blender.html#blender">blender</A>.h
+</PRE></LI><LI><p class="refsect_header"><B>SOURCE</B></p><P class="dense"><div class="container"><PRE>
+
+typedef struct <A href="asimage.html#ASImageLayer">ASImageLayer</A>
+{
+    <A href="asimage.html#ASImage">ASImage</A> *im;
+    <A href="asvisual.html#ARGB32">ARGB32</A>   solid_color ;              /* If im == NULL, then <A href="transform.html#fill_asimage()">fill</A>
+                                         * the area with this <A href="asimagexml.html#color">color</A>. */
+
+    int dst_x, dst_y;                   /* placement in overall
+                                         * composition */
+
+    /* clip area could be partially outside of the image -
+     * image gets tiled in it */
+    int clip_x, clip_y;
+    unsigned int clip_width, clip_height;
+
+    <A href="asvisual.html#ARGB32">ARGB32</A> <A href="blender.html#tint_scanlines()">tint</A> ;                       /* <A href="asimagexml.html#if">if</A> 0 - no <A href="blender.html#tint_scanlines()">tint</A> */
+    struct <A href="imencdec.html#ASImageBevel">ASImageBevel</A> *<A href="asimagexml.html#bevel">bevel</A> ;        /* border to wrap layer with
+                                         * (for buttons, etc.)*/
+
+    /* <A href="asimagexml.html#if">if</A> image is clipped then we need to specify offsets of <A href="asimagexml.html#bevel">bevel</A> as
+     * related to clipped rectangle. Normally it should be :
+     * 0, 0, im-&gt;width, im-&gt;height. And <A href="asimagexml.html#if">if</A> width/height left 0 - it will
+     * default to this values. Note that clipped image MUST be entirely
+     * inside the <A href="asimagexml.html#bevel">bevel</A> rectangle. !!!*/
+    int bevel_x, bevel_y;
+    unsigned int bevel_width, bevel_height;
+
+    int merge_mode ;                        /* reserved for future use */
+    merge_scanlines_func merge_scanlines ;  /* <A href="blender.html#overlay_scanlines()">overlay</A> method */
+    struct <A href="asimage.html#ASImageLayer">ASImageLayer</A> *next;              /* optional pointer to next
+                                             * layer. If it points to
+                                             * itself - then end of the
+                                             * chain.*/
+    void *data;                             /* hook to hung data on */
+}<A href="asimage.html#ASImageLayer">ASImageLayer</A>;
+</PRE></div><br></p></LI></UL>
+<A NAME="libAfterImage/asimage/GRADIENT_TYPE_flags"><UL><p class="sect_header"><B>libAfterImage/asimage/GRADIENT_TYPE_flags</B></p></A><LI><p class="refsect_header"><B>FUNCTION</B></p><PRE>Combination of this flags defines the way <A href="asimagexml.html#gradient">gradient</A> is rendered.
+</PRE></LI><LI><p class="refsect_header"><B>NAME</B></p>
+<A NAME="GRADIENT_TYPE_DIAG"></A><B>GRADIENT_TYPE_DIAG</B><P class="dense">when <A href="asimagexml.html#set">set</A> it will cause <A href="asimagexml.html#gradient">gradient</A>'s direction to be 
+rotated by 45 degrees
+</P>
+<A NAME="GRADIENT_TYPE_ORIENTATION"></A><B>GRADIENT_TYPE_ORIENTATION</B><P class="dense">will cause <A href="asimagexml.html#gradient">gradient</A> direction to be rotated 
+by 90 degrees. When combined with GRADIENT_TYPE_DIAG - rotates <A href="asimagexml.html#gradient">gradient</A> 
+direction by 135 degrees.
+</P></LI><LI><p class="refsect_header"><B>SOURCE</B></p><P class="dense"><div class="container"><PRE>
+#define GRADIENT_TYPE_DIAG          (0x01&lt;&lt;0)
+#define GRADIENT_TYPE_ORIENTATION   (0x01&lt;&lt;1)
+#define GRADIENT_TYPE_MASK          (GRADIENT_TYPE_ORIENTATION| \
+                                     GRADIENT_TYPE_DIAG)
+</PRE></div><br></p></LI></UL>
+<A NAME="libAfterImage/asimage/GRADIENT_TYPE"><UL><p class="sect_header"><B>libAfterImage/asimage/GRADIENT_TYPE</B></p></A><LI><p class="refsect_header"><B>FUNCTION</B></p><PRE>This are named combinations of above flags to define type of <A href="asimagexml.html#gradient">gradient</A>.
+</PRE></LI><LI><p class="refsect_header"><B>NAME</B></p>
+<A NAME="GRADIENT_Left2Right"></A><B>GRADIENT_Left2Right</B><P class="dense">normal left-to-right <A href="asimagexml.html#gradient">gradient</A>.
+</P>
+<A NAME="GRADIENT_TopLeft2BottomRight"></A><B>GRADIENT_TopLeft2BottomRight</B><P class="dense">diagonal top-left to bottom-right.
+</P>
+<A NAME="GRADIENT_Top2Bottom"></A><B>GRADIENT_Top2Bottom</B><P class="dense">vertical top to bottom <A href="asimagexml.html#gradient">gradient</A>.
+</P>
+<A NAME="GRADIENT_BottomLeft2TopRight"></A><B>GRADIENT_BottomLeft2TopRight</B><P class="dense">diagonal bottom-left to top-right.
+</P></LI><LI><p class="refsect_header"><B>SOURCE</B></p><P class="dense"><div class="container"><PRE>
+#define GRADIENT_Left2Right             0
+#define GRADIENT_TopLeft2BottomRight    GRADIENT_TYPE_DIAG
+#define GRADIENT_Top2Bottom             GRADIENT_TYPE_ORIENTATION
+#define GRADIENT_BottomLeft2TopRight    (GRADIENT_TYPE_DIAG| \
+                                         GRADIENT_TYPE_ORIENTATION)
+</PRE></div><br></p></LI></UL>
+<A NAME="libAfterImage/ASGradient"><UL><p class="sect_header"><B>libAfterImage/ASGradient</B></p></A><LI><p class="refsect_header"><B>NAME</B></p>
+<A NAME="ASGradient"></A><B>ASGradient</B><P class="dense">describes how <A href="asimagexml.html#gradient">gradient</A> is to be drawn.
+</P></LI><LI><p class="refsect_header"><B>DESCRIPTION</B></p><PRE><A href="afterimage.html#libAfterImage">libAfterImage</A> includes functionality to <A href="asfont.html#draw_text()">draw</A> multipoint gradients in
+4 different directions left-&gt;right, top-&gt;bottom and diagonal
+lefttop-&gt;rightbottom and bottomleft-&gt;topright. Each <A href="asimagexml.html#gradient">gradient</A> described
+by type, number of colors (or anchor points), ARGB values for each
+<A href="asimagexml.html#color">color</A> and offsets of each point from the beginning of <A href="asimagexml.html#gradient">gradient</A> in
+fractions of entire length. There should be at least 2 anchor points.
+very first point should have offset of 0. and last point should have
+offset of 1. Gradients are drawn in ARGB <A href="blender.html#colorspace">colorspace</A>, so it is possible
+to have semitransparent gradients.
+</PRE></LI><LI><p class="refsect_header"><B>SEE ALSO</B></p><PRE>make_gradient()
+</PRE></LI><LI><p class="refsect_header"><B>SOURCE</B></p><P class="dense"><div class="container"><PRE>
+
+typedef struct <A href="asimage.html#ASGradient">ASGradient</A>
+{
+    int         type;     /* see GRADIENT_TYPE above */
+    
+    int         npoints;  /* number of anchor points */
+    <A href="asvisual.html#ARGB32">ARGB32</A>     *<A href="asimagexml.html#color">color</A>;    /* ARGB <A href="asimagexml.html#color">color</A> values for each anchor point*/
+    double     *offset;   /* offset of each point from the beginning in
+                           * fractions of entire length */
+}<A href="asimage.html#ASGradient">ASGradient</A>;
+</PRE></div><br></p></LI></UL>
+<A NAME="libAfterImage/asimage/flip"><UL><p class="sect_header"><B>libAfterImage/asimage/flip</B></p></A><LI><p class="refsect_header"><B>FUNCTION</B></p><PRE>This are flags that define rotation angle.
+</PRE></LI><LI><p class="refsect_header"><B>NAME</B></p>
+<A NAME="FLIP_VERTICAL"></A><B>FLIP_VERTICAL</B><P class="dense">defines rotation of 90 degrees counterclockwise.
+</P>
+<A NAME="FLIP_UPSIDEDOWN"></A><B>FLIP_UPSIDEDOWN</B><P class="dense">defines rotation of 180 degrees counterclockwise.
+combined they define rotation of 270 degrees counterclockwise.
+</P></LI><LI><p class="refsect_header"><B>SOURCE</B></p><P class="dense"><div class="container"><PRE>
+#define FLIP_VERTICAL       (0x01&lt;&lt;0)
+#define FLIP_UPSIDEDOWN     (0x01&lt;&lt;1)
+#define FLIP_MASK           (FLIP_UPSIDEDOWN|FLIP_VERTICAL)
+</PRE></div><br></p></LI>
+<A NAME="libAfterImage/asimage/flip_gradient()"><UL><p class="sect_header"><B>libAfterImage/asimage/flip_gradient()</B></p></A><LI><p class="refsect_header"><B>NAME</B></p>
+<A NAME="flip_gradient()"></A><B>flip_gradient()</B><P class="dense">- rotates <A href="asimagexml.html#gradient">gradient</A> in 90 degree increments.
+</P></LI><LI><p class="refsect_header"><B>SYNOPSIS</B></p><PRE><A href="asimage.html#ASGradient">ASGradient</A> *flip_gradient( <A href="asimage.html#ASGradient">ASGradient</A> *orig, int <A href="asimage.html#flip_gradient()">flip</A> );
+</PRE></LI><LI><p class="refsect_header"><B>INPUTS</B></p><DL class="dense"><DT class="dense"><B>orig</B></DT><DD class="dense">- pointer to original <A href="asimage.html#ASGradient">ASGradient</A> structure to be rotated.
+</DD><DT class="dense"><B>flip</B></DT><DD class="dense">- <A href="blender.html#value_scanlines()">value</A> defining desired rotation.
+</DD></DL></LI><LI><p class="refsect_header"><B>RETURN VALUE</B></p><PRE>Same as original <A href="asimagexml.html#gradient">gradient</A> <A href="asimagexml.html#if">if</A> <A href="asimage.html#flip_gradient()">flip</A> is 0. New <A href="asimagexml.html#gradient">gradient</A> structure in any
+other case.
+</PRE></LI><LI><p class="refsect_header"><B>DESCRIPTION</B></p><PRE>Rotates ( flips ) <A href="asimagexml.html#gradient">gradient</A> data in 90 degree increments. When needed
+order of points is reversed.
+</PRE></LI></UL></UL>
+<A NAME="libAfterImage/asimage/tint"><UL><p class="sect_header"><B>libAfterImage/asimage/tint</B></p></A><LI><p class="refsect_header"><B>FUNCTION</B></p><PRE>We use 32 bit ARGB values to define how tinting should be done.
+The formula for tinting particular channel data goes like that:
+tinted_data = (image_data * tint)/128
+So <A href="asimagexml.html#if">if</A> <A href="blender.html#tint_scanlines()">tint</A> channel <A href="blender.html#value_scanlines()">value</A> is greater then 127 - same channel will be
+brighter in destination image; <A href="asimagexml.html#if">if</A> it is lower then 127 - same channel
+will be darker in destination image. Tint channel <A href="blender.html#value_scanlines()">value</A> of 127
+( or 0x7F hex ) does not change anything.
+Alpha channel is tinted as well, allowing for creation of
+semitransparent images. Calculations are performed in 24.8 format -
+with 8 bit precision. Result is saturated to avoid overflow, and
+precision is carried over to next pixel ( error diffusion ), when con
+verting 24.8 to 8 bit format.
+</PRE></LI><LI><p class="refsect_header"><B>NAME</B></p>
+<A NAME="TINT_NONE"></A><B>TINT_NONE</B><P class="dense">special <A href="blender.html#value_scanlines()">value</A> that disables tinting
+</P>
+<A NAME="TINT_LEAVE_SAME"></A><B>TINT_LEAVE_SAME</B><P class="dense">also disables tinting.
+</P></LI><LI><p class="refsect_header"><B>SOURCE</B></p><P class="dense"><div class="container"><PRE>
+#define TINT_NONE           0
+#define TINT_LEAVE_SAME     (0x7F7F7F7F)
+#define TINT_HALF_DARKER    (0x3F3F3F3F)
+#define TINT_HALF_BRIGHTER  (0xCFCFCFCF)
+#define TINT_RED            (0x7F7F0000)
+#define TINT_GREEN          (0x7F007F00)
+#define TINT_BLUE           (0x7F00007F)
+</PRE></div><br></p></LI></UL>
+<A NAME="libAfterImage/asimage/compression"><UL><p class="sect_header"><B>libAfterImage/asimage/compression</B></p></A><LI><p class="refsect_header"><B>FUNCTION</B></p><PRE>Defines the level of compression to attempt on <A href="asimage.html#ASImage">ASImage</A> scanlines.
+</PRE></LI><LI><p class="refsect_header"><B>NAME</B></p>
+<A NAME="ASIM_COMPRESSION_NONE"></A><B>ASIM_COMPRESSION_NONE</B><P class="dense">defined as 0 - disables compression.
+</P>
+<A NAME="ASIM_COMPRESSION_FULL"></A><B>ASIM_COMPRESSION_FULL</B><P class="dense">defined as 100 - highest compression level.
+Anything in between 0 and 100 will cause only part of the scanline to 
+be compressed. 
+This is obsolete. Now all images are compressed <A href="asimagexml.html#if">if</A> possible.
+</P></LI></UL>
+<A NAME="libAfterImage/asimage/asimage_init()"><UL><p class="sect_header"><B>libAfterImage/asimage/asimage_init()</B></p></A><LI><p class="refsect_header"><B>NAME</B></p>
+<A NAME="asimage_init()"></A><B>asimage_init()</B><P class="dense">frees datamembers of the supplied <A href="asimage.html#ASImage">ASImage</A> structure, and
+    initializes it to all 0.
+</P></LI><LI><p class="refsect_header"><B>SYNOPSIS</B></p><PRE>void asimage_init (ASImage * im, Bool free_resources);
+</PRE></LI><LI><p class="refsect_header"><B>INPUTS</B></p><DL class="dense"><DT class="dense"><B>im</B></DT><DD class="dense">- pointer to valid <A href="asimage.html#ASImage">ASImage</A> structure
+</DD><DT class="dense"><B>free_resources</B></DT><DD class="dense">- <A href="asimagexml.html#if">if</A> True will <A href="transform.html#make_gradient()">make</A> function attempt to free
+                 all non-NULL pointers.
+</DD></DL></LI></UL>
+<A NAME="libAfterImage/asimage/flush_asimage_cache()"><UL><p class="sect_header"><B>libAfterImage/asimage/flush_asimage_cache()</B></p></A><LI><p class="refsect_header"><B>NAME</B></p>
+<A NAME="flush_asimage_cache()"></A><B>flush_asimage_cache()</B><P class="dense">destroys XImage and mask XImage kept from previous 
+conversions to/from X Pixmap.
+</P></LI><LI><p class="refsect_header"><B>SYNOPSIS</B></p><PRE>void flush_asimage_cache (ASImage * im );
+</PRE></LI><LI><p class="refsect_header"><B>INPUTS</B></p><DL class="dense"><DT class="dense"><B>im</B></DT><DD class="dense">- pointer to valid <A href="asimage.html#ASImage">ASImage</A> structure
+</DD></DL></LI></UL>
+<A NAME="libAfterImage/asimage/asimage_start()"><UL><p class="sect_header"><B>libAfterImage/asimage/asimage_start()</B></p></A><LI><p class="refsect_header"><B>NAME</B></p>
+<A NAME="asimage_start()"></A><B>asimage_start()</B><P class="dense">Allocates memory needed to <A href="asimage.html#store_asimage()">store</A> scanline of the image 
+of supplied size. Assigns all the data members valid values. Makes sure 
+that <A href="asimage.html#ASImage">ASImage</A> structure is ready to <A href="asimage.html#store_asimage()">store</A> image data.
+</P></LI><LI><p class="refsect_header"><B>SYNOPSIS</B></p><PRE>void asimage_start (ASImage * im, unsigned int width,
+                                  unsigned int height,
+                                  unsigned int compression);
+</PRE></LI><LI><p class="refsect_header"><B>INPUTS</B></p><DL class="dense"><DT class="dense"><B>im</B></DT><DD class="dense">- pointer to valid <A href="asimage.html#ASImage">ASImage</A> structure
+</DD><DT class="dense"><B>width</B></DT><DD class="dense">- width of the image
+</DD><DT class="dense"><B>height</B></DT><DD class="dense">- height of the image
+</DD><DT class="dense"><B>compression</B></DT><DD class="dense">- level of compression to perform on image data.
+              compression has to be in range of 0-100 with 100
+              signifying highest level of compression.
+</DD></DL></LI><LI><p class="refsect_header"><B>NOTES</B></p><PRE>In order to resize <A href="asimage.html#ASImage">ASImage</A> structure after asimage_start() has been
+called, asimage_init() must be invoked to free all the memory, and
+then asimage_start() has to be called with new dimensions.
+</PRE></LI></UL>
+<A NAME="libAfterImage/asimage/create_asimage()"><UL><p class="sect_header"><B>libAfterImage/asimage/create_asimage()</B></p></A><LI><p class="refsect_header"><B>NAME</B></p>
+<A NAME="create_asimage()"></A><B>create_asimage()</B><P class="dense">Performs memory allocation for the new <A href="asimage.html#ASImage">ASImage</A> 
+structure, as well as initialization of allocated structure based on 
+supplied parameters.
+</P></LI><LI><p class="refsect_header"><B>SYNOPSIS</B></p><PRE><A href="asimage.html#ASImage">ASImage</A> *create_asimage( unsigned int width,
+                         unsigned int height,
+                         unsigned int compression);
+</PRE></LI><LI><p class="refsect_header"><B>INPUTS</B></p><DL class="dense"><DT class="dense"><B>width</B></DT><DD class="dense">- desired image width
+</DD><DT class="dense"><B>height</B></DT><DD class="dense">- desired image height
+</DD><DT class="dense"><B>compression</B></DT><DD class="dense">- compression level in new ASImage( see asimage_start()
+              for more ).
+</DD></DL></LI><LI><p class="refsect_header"><B>RETURN VALUE</B></p><PRE>Pointer to newly allocated and initialized <A href="asimage.html#ASImage">ASImage</A> structure on
+Success. NULL in case of any kind of error - that should never happen.
+</PRE></LI></UL>
+<A NAME="libAfterImage/asimage/clone_asimage()"><UL><p class="sect_header"><B>libAfterImage/asimage/clone_asimage()</B></p></A><LI><p class="refsect_header"><B>NAME</B></p>
+<A NAME="clone_asimage()"></A><B>clone_asimage()</B><P class="dense"></P></LI><LI><p class="refsect_header"><B>SYNOPSIS</B></p><PRE><A href="asimage.html#ASImage">ASImage</A> *clone_asimage(ASImage *src, ASFlagType filter );
+</PRE></LI><LI><p class="refsect_header"><B>INPUTS</B></p><DL class="dense"><DT class="dense"><B>src</B></DT><DD class="dense">- original <A href="asimage.html#ASImage">ASImage</A>.
+</DD><DT class="dense"><B>filter</B></DT><DD class="dense">- bitmask of channels to be copied from one image to another.
+</DD></DL></LI><LI><p class="refsect_header"><B>RETURN VALUE</B></p><PRE>New <A href="asimage.html#ASImage">ASImage</A>, as a <A href="asimage.html#copy_asimage_channel()">copy</A> of original image.
+</PRE></LI><LI><p class="refsect_header"><B>DESCRIPTION</B></p><PRE>Creates exact <A href="asimage.html#clone_asimage()">clone</A> of the original <A href="asimage.html#ASImage">ASImage</A>, with same compression,
+back_color and rest of the attributes. Only <A href="asimage.html#ASImage">ASImage</A> data will be
+carried over. Any attached alternative forms of images (XImages, etc.)
+will not be copied. Any channel with unset bit in filter will not be
+copied. Image name, <A href="asimage.html#ASImageManager">ASImageManager</A> and ref_count will not be copied -
+use store_asimage() afterwards and <A href="transform.html#make_gradient()">make</A> sure you use different name,
+to avoid clashes with original image.
+</PRE></LI></UL>
+<A NAME="libAfterImage/asimage/destroy_asimage()"><UL><p class="sect_header"><B>libAfterImage/asimage/destroy_asimage()</B></p></A><LI><p class="refsect_header"><B>NAME</B></p>
+<A NAME="destroy_asimage()"></A><B>destroy_asimage()</B><P class="dense">frees all the memory allocated for specified <A href="asimage.html#ASImage">ASImage</A>. 
+</P></LI><LI><p class="refsect_header"><B>SYNOPSIS</B></p><PRE>void destroy_asimage( <A href="asimage.html#ASImage">ASImage</A> **im );
+</PRE></LI><LI><p class="refsect_header"><B>INPUTS</B></p><DL class="dense"><DT class="dense"><B>im</B></DT><DD class="dense">- pointer to valid <A href="asimage.html#ASImage">ASImage</A> structure.
+</DD></DL></LI><LI><p class="refsect_header"><B>NOTES</B></p><PRE>If there was XImage attached to it - it will be deallocated as well.
+</PRE></LI><LI><p class="refsect_header"><B>EXAMPLE</B></p><PRE>asview.c: <A href="asview.html#ASView">ASView</A>.5
+</PRE></LI></UL>
+<A NAME="libAfterImage/asimage/asimage_replace()"><UL><p class="sect_header"><B>libAfterImage/asimage/asimage_replace()</B></p></A><LI><p class="refsect_header"><B>NAME</B></p>
+<A NAME="asimage_replace()"></A><B>asimage_replace()</B><P class="dense">will replace <A href="asimage.html#ASImage">ASImage</A>'s data using data from 
+another <A href="asimage.html#ASImage">ASImage</A>
+</P></LI><LI><p class="refsect_header"><B>SYNOPSIS</B></p><PRE>Bool asimage_replace (ASImage *im, <A href="asimage.html#ASImage">ASImage</A> *from);
+</PRE></LI><LI><p class="refsect_header"><B>INPUTS</B></p><DL class="dense"><DT class="dense"><B>im</B></DT><DD class="dense">- pointer to valid <A href="asimage.html#ASImage">ASImage</A> structure.
+</DD><DT class="dense"><B>from</B></DT><DD class="dense">- pointer to <A href="asimage.html#ASImage">ASImage</A> from which to take the data.
+</DD></DL></LI><LI><p class="refsect_header"><B>NOTES</B></p><PRE>this function updates image without reallocating structure itself, which 
+means that all pointers to it will still be valid. If that function 
+succeeds - [from] <A href="asimage.html#ASImage">ASImage</A> will become unusable and should be deallocated 
+using free() call.
+</PRE></LI></UL>
+<A NAME="libAfterImage/asimage/set_asimage_vector()"><UL><p class="sect_header"><B>libAfterImage/asimage/set_asimage_vector()</B></p></A><LI><p class="refsect_header"><B>NAME</B></p>
+<A NAME="set_asimage_vector()"></A><B>set_asimage_vector()</B><P class="dense">This function replaces contents of the vector 
+member of <A href="asimage.html#ASImage">ASImage</A> structure with new double precision data.
+</P></LI><LI><p class="refsect_header"><B>SYNOPSIS</B></p><PRE>set_asimage_vector( <A href="asimage.html#ASImage">ASImage</A> *im, register double *vector );
+</PRE></LI><LI><p class="refsect_header"><B>INPUTS</B></p><DL class="dense"><DT class="dense"><B>im</B></DT><DD class="dense">- pointer to valid <A href="asimage.html#ASImage">ASImage</A> structure.
+</DD><DT class="dense"><B>vector</B></DT><DD class="dense">- scientific data to attach to the image.
+</DD></DL></LI><LI><p class="refsect_header"><B>NOTES</B></p><PRE>Data must have size of width*height ahere width and height are size of 
+the <A href="asimage.html#ASImage">ASImage</A>.
+</PRE></LI></UL>
+<A NAME="libAfterImage/asimage/vectorize_asimage()"><UL><p class="sect_header"><B>libAfterImage/asimage/vectorize_asimage()</B></p></A><LI><p class="refsect_header"><B>NAME</B></p>
+<A NAME="vectorize_asimage()"></A><B>vectorize_asimage()</B><P class="dense">This function replaces contents of the vector 
+member of <A href="asimage.html#ASImage">ASImage</A> structure with new double precision data, generated 
+from native <A href="asvisual.html#ARGB32">ARGB32</A> image contents. Color palette is generated by 
+indexing <A href="asimagexml.html#color">color</A> values using max_colors, dither and opaque_threshold 
+parameters.
+</P></LI><LI><p class="refsect_header"><B>SYNOPSIS</B></p><PRE><A href="asimage.html#ASVectorPalette">ASVectorPalette</A>* vectorize_asimage( <A href="asimage.html#ASImage">ASImage</A> *im, 
+                                    unsigned int max_colors, 
+                                    unsigned int dither,  
+                                    int opaque_threshold );
+</PRE></LI><LI><p class="refsect_header"><B>INPUTS</B></p><DL class="dense"><DT class="dense"><B>im</B></DT><DD class="dense">- pointer to valid <A href="asimage.html#ASImage">ASImage</A> structure.
+</DD><DT class="dense"><B>max_colors</B></DT><DD class="dense">- maximum size of the <A href="ascmap.html#colormap_asimage()">colormap</A>.
+</DD><DT class="dense"><B>dither</B></DT><DD class="dense">- number of bits to strip off the <A href="asimagexml.html#color">color</A> data ( 0...7 )
+</DD><DT class="dense"><B>opaque_threshold</B></DT><DD class="dense">- alpha channel threshold at which pixel should be
+                   treated as opaque
+</DD></DL></LI><LI><p class="refsect_header"><B>RETURN VALUE</B></p><PRE>pointer to the <A href="asimage.html#ASVectorPalette">ASVectorPalette</A> structure that could be used for 
+reverse conversion from double values to <A href="asvisual.html#ARGB32">ARGB32</A>. 
+</PRE></LI><LI><p class="refsect_header"><B>NOTES</B></p><PRE>alt.vector member of the supplied <A href="asimage.html#ASImage">ASImage</A> will be replaced and will 
+contain WIDTHxHEIGHT double values representing generated scientific 
+data.
+</PRE></LI></UL>
+<A NAME="libAfterImage/asimage/create_image_manager()"><UL><p class="sect_header"><B>libAfterImage/asimage/create_image_manager()</B></p></A><LI><p class="refsect_header"><B>NAME</B></p>
+<A NAME="create_image_manager()"></A><B>create_image_manager()</B><P class="dense"><A href="asvisual.html#create_asvisual_for_id()">create</A> <A href="asimage.html#ASImage">ASImage</A> management and reference 
+counting object.
+</P></LI><LI><p class="refsect_header"><B>SYNOPSIS</B></p><PRE><A href="asimage.html#ASImageManager">ASImageManager</A> *create_image_manager( <A href="asimage.html#ASImageManager">ASImageManager</A> *reusable_memory,
+                                      double gamma, ... );
+</PRE></LI><LI><p class="refsect_header"><B>INPUTS</B></p><DL class="dense"><DT class="dense"><B>reusable_memory</B></DT><DD class="dense">- optional pointer to a block of memory to be used to
+                  <A href="asimage.html#store_asimage()">store</A> <A href="asimage.html#ASImageManager">ASImageManager</A> object.
+</DD><DT class="dense"><B>double</B></DT><DD class="dense">gamma    - <A href="blender.html#value_scanlines()">value</A> of gamma correction to be used while loading
+                  images from files.
+</DD><DT class="dense"><B>...</B></DT><DD class="dense">- NULL terminated <A href="blender.html#list_scanline_merging()">list</A> of up to 8 PATH strings to <A href="blender.html#list_scanline_merging()">list</A>
+                  locations at which images could be found.
+</DD></DL></LI><LI><p class="refsect_header"><B>DESCRIPTION</B></p><PRE>Creates <A href="asimage.html#ASImageManager">ASImageManager</A> object in memory and initializes it with
+requested gamma <A href="blender.html#value_scanlines()">value</A> and PATH <A href="blender.html#list_scanline_merging()">list</A>. This Object will contain a hash
+table referencing all the loaded images. When such object is used while
+loading images from the file - gamma and PATH values will be used, so
+that all the loaded and referenced images will have same parameters.
+File name will be used as the image name, and <A href="asimagexml.html#if">if</A> same file is attempted
+to be loaded again - instead reference will be incremented, and
+previously loaded image will be retyrned. All the images stored in
+<A href="asimage.html#ASImageManager">ASImageManager</A>'s table will contain a back pointer to it, and they must
+be deallocated only by calling release_asimage(). destroy_asimage() will
+refuse to deallocate such an image.
+</PRE></LI></UL>
+<A NAME="libAfterImage/asimage/destroy_image_manager()"><UL><p class="sect_header"><B>libAfterImage/asimage/destroy_image_manager()</B></p></A><LI><p class="refsect_header"><B>NAME</B></p>
+<A NAME="destroy_image_manager()"></A><B>destroy_image_manager()</B><P class="dense"><A href="asvisual.html#destroy_asvisual()">destroy</A> management obejct.
+</P></LI><LI><p class="refsect_header"><B>SYNOPSIS</B></p><PRE>void destroy_image_manager( struct <A href="asimage.html#ASImageManager">ASImageManager</A> *imman, 
+                               Bool reusable );
+</PRE></LI><LI><p class="refsect_header"><B>INPUTS</B></p><DL class="dense"><DT class="dense"><B>imman</B></DT><DD class="dense">- pointer to <A href="asimage.html#ASImageManager">ASImageManager</A> object to be deallocated
+</DD><DT class="dense"><B>reusable</B></DT><DD class="dense">- <A href="asimagexml.html#if">if</A> True, then memory that holds object itself will
+                  not be deallocated. Usefull when object is created
+                  on stack.
+</DD></DL></LI><LI><p class="refsect_header"><B>DESCRIPTION</B></p><PRE>Destroys all the referenced images, PATH values and <A href="asimagexml.html#if">if</A> reusable is False,
+also deallocates object's memory.
+</PRE></LI></UL>
+<A NAME="libAfterImage/asimage/store_asimage()"><UL><p class="sect_header"><B>libAfterImage/asimage/store_asimage()</B></p></A><LI><p class="refsect_header"><B>NAME</B></p>
+<A NAME="store_asimage()"></A><B>store_asimage()</B><P class="dense"><A href="blender.html#add_scanlines()">add</A> <A href="asimage.html#ASImage">ASImage</A> to the reference.
+</P></LI><LI><p class="refsect_header"><B>SYNOPSIS</B></p><PRE>Bool store_asimage( <A href="asimage.html#ASImageManager">ASImageManager</A>* imageman, <A href="asimage.html#ASImage">ASImage</A> *im, 
+                       const char *name );
+</PRE></LI><LI><p class="refsect_header"><B>INPUTS</B></p><DL class="dense"><DT class="dense"><B>imageman</B></DT><DD class="dense">- pointer to valid <A href="asimage.html#ASImageManager">ASImageManager</A> object.
+</DD><DT class="dense"><B>im</B></DT><DD class="dense">- pointer to the image to be stored.
+</DD><DT class="dense"><B>name</B></DT><DD class="dense">- unique name of the image.
+</DD></DL></LI><LI><p class="refsect_header"><B>DESCRIPTION</B></p><PRE>Adds specifyed image to the <A href="asimage.html#ASImageManager">ASImageManager</A>'s <A href="blender.html#list_scanline_merging()">list</A> of referenced images.
+Stored <A href="asimage.html#ASImage">ASImage</A> could be deallocated only by release_asimage(), or when
+<A href="asimage.html#ASImageManager">ASImageManager</A> object itself is destroyed.
+</PRE></LI></UL>
+<A NAME="libAfterImage/asimage/relocate_asimage()"><UL><p class="sect_header"><B>libAfterImage/asimage/relocate_asimage()</B></p></A><LI><p class="refsect_header"><B>NAME</B></p>
+<A NAME="relocate_asimage()"></A><B>relocate_asimage()</B><P class="dense"><A href="asimage.html#relocate_asimage()">relocate</A> <A href="asimage.html#ASImage">ASImage</A> into a different image manager.
+</P></LI><LI><p class="refsect_header"><B>SYNOPSIS</B></p><PRE>void     relocate_asimage( <A href="asimage.html#ASImageManager">ASImageManager</A>* to_imageman, <A href="asimage.html#ASImage">ASImage</A> *im );
+</PRE></LI><LI><p class="refsect_header"><B>INPUTS</B></p><DL class="dense"><DT class="dense"><B>to_imageman</B></DT><DD class="dense">- pointer to valid <A href="asimage.html#ASImageManager">ASImageManager</A> object.
+</DD><DT class="dense"><B>im</B></DT><DD class="dense">- pointer to the image to be stored.
+</DD></DL></LI><LI><p class="refsect_header"><B>DESCRIPTION</B></p><PRE>Moves image from one <A href="asimage.html#ASImageManager">ASImageManager</A>'s <A href="blender.html#list_scanline_merging()">list</A> of referenced images into 
+another <A href="asimage.html#ASImageManager">ASImageManager</A>. Reference count will be kept the same.
+</PRE></LI></UL>
+<A NAME="libAfterImage/asimage/fetch_asimage()"><UL><p class="sect_header"><B>libAfterImage/asimage/fetch_asimage()</B></p></A><LI><p class="refsect_header"><B>NAME</B></p>
+<A NAME="fetch_asimage()"></A><B>fetch_asimage()</B><P class="dense"></P>
+<A NAME="query_asimage()"></A><B>query_asimage()</B><P class="dense"></P></LI><LI><p class="refsect_header"><B>SYNOPSIS</B></p><PRE><A href="asimage.html#ASImage">ASImage</A> *fetch_asimage( <A href="asimage.html#ASImageManager">ASImageManager</A>* imageman, const char *name );
+<A href="asimage.html#ASImage">ASImage</A> *query_asimage( <A href="asimage.html#ASImageManager">ASImageManager</A>* imageman, const char *name );
+</PRE></LI><LI><p class="refsect_header"><B>INPUTS</B></p><DL class="dense"><DT class="dense"><B>imageman</B></DT><DD class="dense">- pointer to valid <A href="asimage.html#ASImageManager">ASImageManager</A> object.
+</DD><DT class="dense"><B>name</B></DT><DD class="dense">- unique name of the image.
+</DD></DL></LI><LI><p class="refsect_header"><B>DESCRIPTION</B></p><PRE>Looks for image with the name in <A href="asimage.html#ASImageManager">ASImageManager</A>'s <A href="blender.html#list_scanline_merging()">list</A> and <A href="asimagexml.html#if">if</A> found,
+returns pointer to it. Note that query_asimage() does not increment 
+reference count, while fetch_asimage() does. Therefore <A href="asimagexml.html#if">if</A> fetch_asimage()
+is used - release_asimage() should be called , when image is no longer 
+in use.
+</PRE></LI></UL>
+<A NAME="libAfterImage/asimage/dup_asimage()"><UL><p class="sect_header"><B>libAfterImage/asimage/dup_asimage()</B></p></A><LI><p class="refsect_header"><B>NAME</B></p>
+<A NAME="dup_asimage()"></A><B>dup_asimage()</B><P class="dense">increment reference count of stored <A href="asimage.html#ASImage">ASImage</A>.
+</P></LI><LI><p class="refsect_header"><B>SYNOPSIS</B></p><PRE><A href="asimage.html#ASImage">ASImage</A> *dup_asimage( <A href="asimage.html#ASImage">ASImage</A>* im );
+</PRE></LI><LI><p class="refsect_header"><B>INPUTS</B></p><DL class="dense"><DT class="dense"><B>im</B></DT><DD class="dense">- pointer to already referenced image.
+</DD></DL></LI></UL>
+<A NAME="libAfterImage/asimage/release_asimage()"><UL><p class="sect_header"><B>libAfterImage/asimage/release_asimage()</B></p></A><LI><p class="refsect_header"><B>NAME</B></p>
+<A NAME="release_asimage()"></A><B>release_asimage()</B><P class="dense">decrement reference count for given <A href="asimage.html#ASImage">ASImage</A>. 
+</P>
+<A NAME="release_asimage_by_name()"></A><B>release_asimage_by_name()</B><P class="dense">decrement reference count for <A href="asimage.html#ASImage">ASImage</A> 
+identifyed by its name. 
+</P></LI><LI><p class="refsect_header"><B>SYNOPSIS</B></p><PRE>int release_asimage( <A href="asimage.html#ASImage">ASImage</A> *im );
+int release_asimage_by_name( <A href="asimage.html#ASImageManager">ASImageManager</A> *imman, char *name );
+</PRE></LI><LI><p class="refsect_header"><B>INPUTS</B></p><DL class="dense"><DT class="dense"><B>im</B></DT><DD class="dense">- pointer to already referenced image.
+</DD><DT class="dense"><B>imageman</B></DT><DD class="dense">- pointer to valid <A href="asimage.html#ASImageManager">ASImageManager</A> object.
+</DD><DT class="dense"><B>name</B></DT><DD class="dense">- unique name of the image.
+</DD></DL></LI><LI><p class="refsect_header"><B>DESCRIPTION</B></p><PRE>Decrements reference count on the <A href="asimage.html#ASImage">ASImage</A> object and destroys it <A href="asimagexml.html#if">if</A>
+reference count is below zero.
+</PRE></LI></UL>
+<A NAME="libAfterImage/asimage/forget_asimage()"><UL><p class="sect_header"><B>libAfterImage/asimage/forget_asimage()</B></p></A><LI><p class="refsect_header"><B>NAME</B></p>
+<A NAME="forget_asimage()"></A><B>forget_asimage()</B><P class="dense">remove <A href="asimage.html#ASImage">ASImage</A> from <A href="asimage.html#ASImageManager">ASImageManager</A>'s hash by pointer.
+</P>
+<A NAME="forget_asimage_name()"></A><B>forget_asimage_name()</B><P class="dense">remove <A href="asimage.html#ASImage">ASImage</A> from <A href="asimage.html#ASImageManager">ASImageManager</A>'s hash by its 
+name.
+</P></LI><LI><p class="refsect_header"><B>SYNOPSIS</B></p><PRE>void     forget_asimage( <A href="asimage.html#ASImage">ASImage</A> *im );
+void  forget_asimage_name( <A href="asimage.html#ASImageManager">ASImageManager</A> *imman, const char *name );
+</PRE></LI><LI><p class="refsect_header"><B>INPUTS</B></p><DL class="dense"><DT class="dense"><B>im</B></DT><DD class="dense">pointer to already referenced image.
+</DD><DT class="dense"><B>imageman</B></DT><DD class="dense">pointer to valid <A href="asimage.html#ASImageManager">ASImageManager</A> object.
+</DD><DT class="dense"><B>name</B></DT><DD class="dense">unique name of the image.
+</DD></DL></LI></UL>
+<A NAME="libAfterImage/safe_asimage_destroy()"><UL><p class="sect_header"><B>libAfterImage/safe_asimage_destroy()</B></p></A><LI><p class="refsect_header"><B>NAME</B></p>
+<A NAME="safe_asimage_destroy()"></A><B>safe_asimage_destroy()</B><P class="dense">either <A href="asimagexml.html#release">release</A> or <A href="asvisual.html#destroy_asvisual()">destroy</A> <A href="asimage.html#asimage">asimage</A>, checking
+<A href="asimagexml.html#if">if</A> it is attached to <A href="asimage.html#ASImageManager">ASImageManager</A>.
+</P></LI><LI><p class="refsect_header"><B>SYNOPSIS</B></p><PRE>int      safe_asimage_destroy( <A href="asimage.html#ASImage">ASImage</A> *im );
+</PRE></LI><LI><p class="refsect_header"><B>INPUTS</B></p><DL class="dense"><DT class="dense"><B>im</B></DT><DD class="dense">pointer to and <A href="asimage.html#ASImage">ASImage</A> structure.
+</DD></DL></LI></UL>
+<A NAME="libAfterImage/print_asimage_manager()"><UL><p class="sect_header"><B>libAfterImage/print_asimage_manager()</B></p></A><LI><p class="refsect_header"><B>NAME</B></p>
+<A NAME="print_asimage_manager()"></A><B>print_asimage_manager()</B><P class="dense">prints <A href="blender.html#list_scanline_merging()">list</A> of images referenced in given 
+<A href="asimage.html#ASImageManager">ASImageManager</A> structure.
+</P></LI></UL>
+<A NAME="libAfterImage/asimage/destroy_asgradient()"><UL><p class="sect_header"><B>libAfterImage/asimage/destroy_asgradient()</B></p></A><LI><p class="refsect_header"><B>NAME</B></p>
+<A NAME="destroy_asgradient()"></A><B>destroy_asgradient()</B><P class="dense">- <A href="asvisual.html#destroy_asvisual()">destroy</A> <A href="asimage.html#ASGradient">ASGradient</A> structure, deallocating all
+                          associated memory
+</P></LI></UL>
+<A NAME="libAfterImage/asimage/init_image_layers()"><UL><p class="sect_header"><B>libAfterImage/asimage/init_image_layers()</B></p></A><LI><p class="refsect_header"><B>NAME</B></p>
+<A NAME="init_image_layers()"></A><B>init_image_layers()</B><P class="dense">- initialize <A href="asimagexml.html#set">set</A> of <A href="asimage.html#ASImageLayer">ASImageLayer</A> structures.
+</P></LI><LI><p class="refsect_header"><B>SYNOPSIS</B></p><PRE>void init_image_layers( register <A href="asimage.html#ASImageLayer">ASImageLayer</A> *l, int count );
+</PRE></LI><LI><p class="refsect_header"><B>INPUTS</B></p><DL class="dense"><DT class="dense"><B>l</B></DT><DD class="dense">- pointer to valid <A href="asimage.html#ASImageLayer">ASImageLayer</A> structure.
+</DD><DT class="dense"><B>count</B></DT><DD class="dense">- number of elements to initialize.
+</DD></DL></LI><LI><p class="refsect_header"><B>DESCRIPTION</B></p><PRE>Initializes array on <A href="asimage.html#ASImageLayer">ASImageLayer</A> structures to sensible defaults.
+Basically - all zeros and merge_scanlines == alphablend_scanlines.
+</PRE></LI></UL>
+<A NAME="libAfterImage/asimage/create_image_layers()"><UL><p class="sect_header"><B>libAfterImage/asimage/create_image_layers()</B></p></A><LI><p class="refsect_header"><B>NAME</B></p>
+<A NAME="create_image_layers()"></A><B>create_image_layers()</B><P class="dense">- allocate and initialize <A href="asimagexml.html#set">set</A> of <A href="asimage.html#ASImageLayer">ASImageLayer</A>'s.
+</P></LI><LI><p class="refsect_header"><B>SYNOPSIS</B></p><PRE><A href="asimage.html#ASImageLayer">ASImageLayer</A> *create_image_layers( int count );
+</PRE></LI><LI><p class="refsect_header"><B>INPUTS</B></p><DL class="dense"><DT class="dense"><B>count</B></DT><DD class="dense">- number of <A href="asimage.html#ASImageLayer">ASImageLayer</A> structures in allocated array.
+</DD></DL></LI><LI><p class="refsect_header"><B>RETURN VALUE</B></p><PRE>Pointer to newly allocated and initialized array of <A href="asimage.html#ASImageLayer">ASImageLayer</A>
+structures on Success. NULL in case of any kind of error - that
+should never happen.
+</PRE></LI><LI><p class="refsect_header"><B>DESCRIPTION</B></p><PRE>Performs memory allocation for the new array of <A href="asimage.html#ASImageLayer">ASImageLayer</A>
+structures, as well as initialization of allocated structure to
+sensible defaults - merge_func will be <A href="asimagexml.html#set">set</A> to alphablend_scanlines.
+</PRE></LI></UL>
+<A NAME="libAfterImage/asimage/destroy_image_layers()"><UL><p class="sect_header"><B>libAfterImage/asimage/destroy_image_layers()</B></p></A><LI><p class="refsect_header"><B>NAME</B></p>
+<A NAME="destroy_image_layers()"></A><B>destroy_image_layers()</B><P class="dense">- <A href="asvisual.html#destroy_asvisual()">destroy</A> <A href="asimagexml.html#set">set</A> of <A href="asimage.html#ASImageLayer">ASImageLayer</A> structures.
+</P></LI><LI><p class="refsect_header"><B>SYNOPSIS</B></p><PRE>void destroy_image_layers( register <A href="asimage.html#ASImageLayer">ASImageLayer</A> *l,
+                           int count,
+                           Bool reusable );
+</PRE></LI><LI><p class="refsect_header"><B>INPUTS</B></p><DL class="dense"><DT class="dense"><B>l</B></DT><DD class="dense">- pointer to pointer to valid array of <A href="asimage.html#ASImageLayer">ASImageLayer</A>
+               structures.
+</DD><DT class="dense"><B>count</B></DT><DD class="dense">- number of structures in array.
+</DD><DT class="dense"><B>reusable</B></DT><DD class="dense">- <A href="asimagexml.html#if">if</A> True - then array itself will not be deallocates -
+                   which is usable when it was allocated on stack.
+</DD></DL></LI><LI><p class="refsect_header"><B>DESCRIPTION</B></p><PRE>frees all the memory allocated for specified array of <A href="asimage.html#ASImageLayer">ASImageLayer</A> s.
+If there was <A href="asimage.html#ASImage">ASImage</A> and/or <A href="imencdec.html#ASImageBevel">ASImageBevel</A> attached to it - it will be
+deallocated as well.
+</PRE></LI></UL>
+<A NAME="libAfterImage/asimage/asimage_add_line()"><UL><p class="sect_header"><B>libAfterImage/asimage/asimage_add_line()</B></p></A><LI><p class="refsect_header"><B>NAME</B></p>
+<A NAME="asimage_add_line()"></A><B>asimage_add_line()</B><P class="dense"></P></LI><LI><p class="refsect_header"><B>SYNOPSIS</B></p><PRE>size_t asimage_add_line ( <A href="asimage.html#ASImage">ASImage</A> * im, ColorPart <A href="asimagexml.html#color">color</A>,
+                          CARD32 * data, unsigned int y);
+</PRE></LI><LI><p class="refsect_header"><B>INPUTS</B></p><DL class="dense"><DT class="dense"><B>im</B></DT><DD class="dense">- pointer to valid <A href="asimage.html#ASImage">ASImage</A> structure
+</DD><DT class="dense"><B>color</B></DT><DD class="dense">- <A href="asimagexml.html#color">color</A> channel's number
+</DD><DT class="dense"><B>data</B></DT><DD class="dense">- raw channel data of 32 bits per pixel - only lowest 8 bits
+          gets encoded.
+</DD><DT class="dense"><B>y</B></DT><DD class="dense">- image row starting with 0
+</DD></DL></LI><LI><p class="refsect_header"><B>RETURN VALUE</B></p><PRE>asimage_add_line() return size of the encoded channel scanline in
+bytes. On failure it will return 0.
+</PRE></LI><LI><p class="refsect_header"><B>DESCRIPTION</B></p><PRE>Encodes raw data of the single channel into <A href="asimage.html#ASImage">ASImage</A> channel scanline.
+based on compression level selected for this <A href="asimage.html#ASImage">ASImage</A> all or part of
+the scanline will be RLE encoded.
+</PRE></LI></UL>
+<A NAME="libAfterImage/asimage/asimage_add_line_mono()"><UL><p class="sect_header"><B>libAfterImage/asimage/asimage_add_line_mono()</B></p></A><LI><p class="refsect_header"><B>NAME</B></p>
+<A NAME="asimage_add_line_mono()"></A><B>asimage_add_line_mono()</B><P class="dense"></P></LI><LI><p class="refsect_header"><B>SYNOPSIS</B></p><PRE>size_t asimage_add_line_mono ( <A href="asimage.html#ASImage">ASImage</A> * im, ColorPart <A href="asimagexml.html#color">color</A>,
+                               CARD8 <A href="blender.html#value_scanlines()">value</A>, unsigned int y);
+</PRE></LI><LI><p class="refsect_header"><B>INPUTS</B></p><DL class="dense"><DT class="dense"><B>im</B></DT><DD class="dense">- pointer to valid <A href="asimage.html#ASImage">ASImage</A> structure
+</DD><DT class="dense"><B>color</B></DT><DD class="dense">- <A href="asimagexml.html#color">color</A> channel's number
+</DD><DT class="dense"><B>value</B></DT><DD class="dense">- <A href="blender.html#value_scanlines()">value</A> for the channel
+</DD><DT class="dense"><B>y</B></DT><DD class="dense">- image row starting with 0
+</DD></DL></LI><LI><p class="refsect_header"><B>RETURN VALUE</B></p><PRE>asimage_add_line_mono() return size of the encoded channel scanline
+in bytes. On failure it will return 0.
+</PRE></LI><LI><p class="refsect_header"><B>DESCRIPTION</B></p><PRE>encodes <A href="asimage.html#ASImage">ASImage</A> channel scanline to have same <A href="asimagexml.html#color">color</A> components
+<A href="blender.html#value_scanlines()">value</A> in every pixel. Useful for vertical gradients for example.
+</PRE></LI></UL>
+<A NAME="libAfterImage/asimage/get_asimage_chanmask()"><UL><p class="sect_header"><B>libAfterImage/asimage/get_asimage_chanmask()</B></p></A><LI><p class="refsect_header"><B>NAME</B></p>
+<A NAME="get_asimage_chanmask()"></A><B>get_asimage_chanmask()</B><P class="dense"></P></LI><LI><p class="refsect_header"><B>SYNOPSIS</B></p><PRE>ASFlagType get_asimage_chanmask( <A href="asimage.html#ASImage">ASImage</A> *im);
+</PRE></LI><LI><p class="refsect_header"><B>INPUTS</B></p><DL class="dense"><DT class="dense"><B>im</B></DT><DD class="dense">- valid <A href="asimage.html#ASImage">ASImage</A> object.
+</DD></DL></LI><LI><p class="refsect_header"><B>DESCRIPTION</B></p><PRE>goes throu all the scanlines of the <A href="asimage.html#ASImage">ASImage</A> and toggles bits 
+representing those components that have at least some data.
+</PRE></LI></UL>
+<A NAME="libAfterImage/asimage/move_asimage_channel()"><UL><p class="sect_header"><B>libAfterImage/asimage/move_asimage_channel()</B></p></A><LI><p class="refsect_header"><B>NAME</B></p>
+<A NAME="move_asimage_channel()"></A><B>move_asimage_channel()</B><P class="dense"></P></LI><LI><p class="refsect_header"><B>SYNOPSIS</B></p><PRE>void move_asimage_channel( <A href="asimage.html#ASImage">ASImage</A> *dst, int channel_dst,
+                           <A href="asimage.html#ASImage">ASImage</A> *src, int channel_src );
+</PRE></LI><LI><p class="refsect_header"><B>INPUTS</B></p><DL class="dense"><DT class="dense"><B>dst</B></DT><DD class="dense">- <A href="asimage.html#ASImage">ASImage</A> which will have its channel substituted;
+</DD><DT class="dense"><B>channel_dst</B></DT><DD class="dense">- what channel to <A href="asimage.html#move_asimage_channel()">move</A> data to;
+</DD><DT class="dense"><B>src</B></DT><DD class="dense">- <A href="asimage.html#ASImage">ASImage</A> which will donate its channel to dst;
+</DD><DT class="dense"><B>channel_src</B></DT><DD class="dense">- what source image channel to <A href="asimage.html#move_asimage_channel()">move</A> data from.
+</DD></DL></LI><LI><p class="refsect_header"><B>DESCRIPTION</B></p><PRE>MOves channel data from one <A href="asimage.html#ASImage">ASImage</A> to another, while discarding
+what was already in destination's channel.
+</PRE></LI><LI><p class="refsect_header"><B>NOTES</B></p><PRE>Source image (donor) will loose its channel data, as it will be
+moved to destination <A href="asimage.html#ASImage">ASImage</A>. Also there is a condition that both
+images must be of the same width - otherwise function returns
+without doing anything. If height is different - the minimum of
+two will be used.
+</PRE></LI></UL>
+<A NAME="libAfterImage/asimage/copy_asimage_channel()"><UL><p class="sect_header"><B>libAfterImage/asimage/copy_asimage_channel()</B></p></A><LI><p class="refsect_header"><B>NAME</B></p>
+<A NAME="copy_asimage_channel()"></A><B>copy_asimage_channel()</B><P class="dense"></P></LI><LI><p class="refsect_header"><B>SYNOPSIS</B></p><PRE>void copy_asimage_channel( <A href="asimage.html#ASImage">ASImage</A> *dst, int channel_dst,
+                           <A href="asimage.html#ASImage">ASImage</A> *src, int channel_src );
+</PRE></LI><LI><p class="refsect_header"><B>INPUTS</B></p><DL class="dense"><DT class="dense"><B>dst</B></DT><DD class="dense">- <A href="asimage.html#ASImage">ASImage</A> which will have its channel substituted;
+</DD><DT class="dense"><B>channel_dst</B></DT><DD class="dense">- what channel to <A href="asimage.html#copy_asimage_channel()">copy</A> data to;
+</DD><DT class="dense"><B>src</B></DT><DD class="dense">- <A href="asimage.html#ASImage">ASImage</A> which will donate its channel to dst;
+</DD><DT class="dense"><B>channel_src</B></DT><DD class="dense">- what source image channel to <A href="asimage.html#copy_asimage_channel()">copy</A> data from.
+</DD></DL></LI><LI><p class="refsect_header"><B>DESCRIPTION</B></p><PRE>Same as move_asimage_channel() but makes <A href="asimage.html#copy_asimage_channel()">copy</A> of channel's data
+instead of simply moving it from one image to another.
+</PRE></LI></UL>
+<A NAME="libAfterImage/asimage/copy_asimage_lines()"><UL><p class="sect_header"><B>libAfterImage/asimage/copy_asimage_lines()</B></p></A><LI><p class="refsect_header"><B>NAME</B></p>
+<A NAME="copy_asimage_lines()"></A><B>copy_asimage_lines()</B><P class="dense"></P></LI><LI><p class="refsect_header"><B>SYNOPSIS</B></p><PRE>void copy_asimage_lines( <A href="asimage.html#ASImage">ASImage</A> *dst, unsigned int offset_dst,
+                         <A href="asimage.html#ASImage">ASImage</A> *src, unsigned int offset_src,
+                         unsigned int nlines, ASFlagType filter );
+</PRE></LI><LI><p class="refsect_header"><B>INPUTS</B></p><DL class="dense"><DT class="dense"><B>dst</B></DT><DD class="dense">- <A href="asimage.html#ASImage">ASImage</A> which will have its channel substituted;
+</DD><DT class="dense"><B>offset_dst</B></DT><DD class="dense">- scanline in destination image to <A href="asimage.html#copy_asimage_channel()">copy</A> to;
+</DD><DT class="dense"><B>src</B></DT><DD class="dense">- <A href="asimage.html#ASImage">ASImage</A> which will donate its channel to dst;
+</DD><DT class="dense"><B>offset_src</B></DT><DD class="dense">- scanline in source image to <A href="asimage.html#copy_asimage_channel()">copy</A> data from;
+</DD><DT class="dense"><B>nlines</B></DT><DD class="dense">- number of scanlines to be copied;
+</DD><DT class="dense"><B>filter</B></DT><DD class="dense">- specifies what channels should be copied.
+</DD></DL></LI><LI><p class="refsect_header"><B>DESCRIPTION</B></p><PRE>Makes <A href="asimage.html#copy_asimage_channel()">copy</A> of scanline data for continuos <A href="asimagexml.html#set">set</A> of scanlines, affecting
+only those channels marked in filter.
+NOTE
+Images must be of the same width.
+</PRE></LI></UL>
+<A NAME="libAfterImage/asimage/verbosity"><UL><p class="sect_header"><B>libAfterImage/asimage/verbosity</B></p></A><LI><p class="refsect_header"><B>FUNCTION</B></p><PRE>This are flags that define what should be printed by
+asimage_print_line():
+    VRB_LINE_SUMMARY    - <A href="asimage.html#print_asimage_manager()">print</A> only summary for each scanline
+    VRB_LINE_CONTENT    - <A href="asimage.html#print_asimage_manager()">print</A> summary and data for each scanline
+    VRB_CTRL_EXPLAIN    - <A href="asimage.html#print_asimage_manager()">print</A> summary, data and control codes for each
+                          scanline
+</PRE></LI><LI><p class="refsect_header"><B>SOURCE</B></p><P class="dense"><div class="container"><PRE>
+#define VRB_LINE_SUMMARY    (0x01&lt;&lt;0)
+#define VRB_LINE_CONTENT    (0x01&lt;&lt;1)
+#define VRB_CTRL_EXPLAIN    (0x01&lt;&lt;2)
+#define VRB_EVERYTHING      (VRB_LINE_SUMMARY|VRB_CTRL_EXPLAIN| \
+                             VRB_LINE_CONTENT)
+</PRE></div><br></p></LI></UL>
+<A NAME="libAfterImage/asimage/asimage_print_line()"><UL><p class="sect_header"><B>libAfterImage/asimage/asimage_print_line()</B></p></A><LI><p class="refsect_header"><B>NAME</B></p>
+<A NAME="asimage_print_line()"></A><B>asimage_print_line()</B><P class="dense"></P></LI><LI><p class="refsect_header"><B>SYNOPSIS</B></p><PRE>    unsigned int asimage_print_line ( <A href="asimage.html#ASImage">ASImage</A> * im, ColorPart <A href="asimagexml.html#color">color</A>,
+                                      unsigned int y,
+                                      unsigned long verbosity);
+</PRE></LI><LI><p class="refsect_header"><B>INPUTS</B></p><DL class="dense"><DT class="dense"><B>im</B></DT><DD class="dense">- pointer to valid <A href="asimage.html#ASImage">ASImage</A> structure
+</DD><DT class="dense"><B>color</B></DT><DD class="dense">- <A href="asimagexml.html#color">color</A> channel's number
+</DD><DT class="dense"><B>y</B></DT><DD class="dense">- image row starting with 0
+</DD><DT class="dense"><B>verbosity</B></DT><DD class="dense">- verbosity level - any combination of flags is
+                 allowed
+</DD></DL></LI><LI><p class="refsect_header"><B>RETURN VALUE</B></p><PRE>amount of memory used by this particular channel of specified
+scanline.
+</PRE></LI><LI><p class="refsect_header"><B>DESCRIPTION</B></p><PRE>asimage_print_line() prints data stored in specified image scanline
+channel. That may include simple summary of how much memory is used,
+actual visible data, and/or RLE control codes. That helps to see
+how effectively data is encoded.
+
+Useful mostly for debugging purposes.
+</PRE></LI></UL>
+<A NAME="libAfterImage/asimage/get_asimage_channel_rects()"><UL><p class="sect_header"><B>libAfterImage/asimage/get_asimage_channel_rects()</B></p></A><LI><p class="refsect_header"><B>NAME</B></p>
+<A NAME="get_asimage_channel_rects()"></A><B>get_asimage_channel_rects()</B><P class="dense">- translate image into a 
+<A href="blender.html#list_scanline_merging()">list</A> of rectangles.
+</P></LI><LI><p class="refsect_header"><B>SYNOPSIS</B></p><PRE>XRectangle* 
+    get_asimage_channel_rects( <A href="asimage.html#ASImage">ASImage</A> *src, int channel, 
+                               unsigned int threshold, 
+                               unsigned int *rects_count_ret ); 
+</PRE></LI><LI><p class="refsect_header"><B>INPUTS</B></p><DL class="dense"><DT class="dense"><B>src</B></DT><DD class="dense">- <A href="asimage.html#ASImage">ASImage</A> which will donate its channel to dst;
+</DD><DT class="dense"><B>channel</B></DT><DD class="dense">- what source image channel to <A href="asimage.html#copy_asimage_channel()">copy</A> data from;
+</DD><DT class="dense"><B>threshold</B></DT><DD class="dense">- threshold to compare channel values against;
+</DD><DT class="dense"><B>rects_count_ret</B></DT><DD class="dense">- returns count of generated rectangles.
+</DD></DL></LI><LI><p class="refsect_header"><B>DESCRIPTION</B></p><PRE>This function will translate contents of selected channel 
+(usualy alpha) into a <A href="blender.html#list_scanline_merging()">list</A> of rectangles, ecompasing regions 
+with values above the threshold. This is usefull to generate shape
+of the window to be used with X Shape extention.
+</PRE></LI></UL>
+<p><A href="preface.html">Preface</A>&nbsp;&nbsp;<A href="visualselect.html">Introduction</A>&nbsp;&nbsp;<A href="index.html">Topic index</A>&nbsp;&nbsp;<A href="Glossary.html">Glossary</A>&nbsp;&nbsp;<A href="#page_top">Back to Top</A>
+<hr>
+<p><FONT face="Verdana, Arial, Helvetica, sans-serif" size="-2">AfterStep version 2.2.11</a></FONT>
+</body>
+</html>

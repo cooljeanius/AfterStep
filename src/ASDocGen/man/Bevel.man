@@ -1,0 +1,57 @@
+.\" t
+.\" @(#)Bevel.1		12/31/2026
+.TH Bevel 1 "AfterStep v.2.2.11" "Dec 31 2026" "AfterStep X11 window manager"
+.UC
+.SH NAME
+\fBBevel\fP
+ Look  Alignment flags Bevel flags MyBackground  MyFrame  MyStyle  Suported hints  Titlebar layout 
+
+
+
+
+.SH CONFIGURATION OPTIONS
+
+.IP "Bottom"
+
+Draw extra line at the bottom of the widget.
+
+
+.IP "Extra"
+
+Adds extra thickness to 3D Bevel appearance.
+
+
+.IP "Left"
+
+Draw extra line on the Left of the widget.
+
+
+.IP "NoInline"
+
+Do not display the frame inside the widget - if used without any other option it will have the same effect as none.
+
+
+.IP "NoOutline"
+
+Do not display the frame around the widget - if used without any other option it will have the same effect as none.
+
+
+.IP "None"
+
+Do not draw anything around the widget.
+
+
+.IP "Right"
+
+Draw extra line on the right of the widget.
+
+
+.IP "Top"
+
+Draw extra line on top of the widget.
+
+
+By default all bevels are on and default to Extra. Bevels are a simple way to produce a 3d effect for buttons and widgets in general. Defending on the options discribed below, this effect can be configured to your liking. Please note that multiple choices are possible, just separate the option with a comma.
+
+
+

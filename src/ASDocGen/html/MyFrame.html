@@ -1,0 +1,1047 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head><meta http-equiv="content-type" content="text/html; charset=ISO-8859-1">
+<title>Look MyFrame</title>
+<style type="text/css">
+	<!--
+
+	body {
+        	margin-top: 5px;
+		background-repeat: repeat;
+	}
+
+	.copy {
+		margin-top: 10px;
+        	margin-left: 4%;
+        	margin-right: 4%;
+	}
+
+	.copy a:link, .copy a:visited {
+        	color:#0FF;
+        	text-decoration:none
+	}
+
+	.copy a:active, .copy a:hover {
+        	color:#FC3;
+        	text-decoration:underline
+	}
+
+	.copy2 {
+		margin-top: 10px;
+        	margin-left: 0;
+        	margin-right: 0;
+	}
+
+	.copy2 a:link, .copy a:visited {
+        	color:#0FF;
+        	text-decoration:none
+	}
+
+	.copy2 a:active, .copy a:hover {
+        	color:#FC3;
+        	text-decoration:underline
+	}
+
+	p.codeBlock {
+		background: #444444;
+		padding: 1em;
+		margin-left: 4em;
+		font-family:Tahoma, Arial, Verdana, Helvetica;
+		font-size:14px;
+	}
+	.container {
+		padding: -1em;
+		margin-left: 0em;
+		margin-right: 1em;
+		width: 100%;
+		background: #ccc;
+		border: 1px solid #000;
+		font-size:13px;
+	}
+	p.dense {
+		text-align: justify;
+		margin-top: 0em;
+		padding: 0em;
+		line-height: 110%;
+	}			       
+	p.sect_header
+	{
+    		background-color: #dddddd;
+    		color: #000000;
+    		text-align: right;
+    		font-size: 11pt;
+	}
+	p.refsect_header
+	{
+    		text-align: left;
+    		font-size: 14px;
+		line-height: 90%;
+	}
+	dl.dense {
+		padding: 0;
+		margin: 0;
+		font-size:14px;
+	}
+	ul.dense {
+	}
+	li.dense {
+		line-height: 110%;
+	}
+	dt.dense {
+		line-height: 110%;
+		text-align: bottom;
+	}
+	dd.dense {
+		font-size:14px;
+	}
+	-->
+</style>
+
+</head>
+<body>
+<A name="page_top"></A>
+<A href="preface.html">Preface</A>&nbsp;&nbsp;<A href="visualselect.html">Introduction</A>&nbsp;&nbsp;<A href="index.html">Topic index</A>&nbsp;&nbsp;<A href="Glossary.html">Glossary</A><p>
+<h1>Look MyFrame</h1><font size=4>defines how AfterStep should construct window's frame</font><hr>
+
+<A NAME="related"><UL>
+ </A>
+<A href="Look.html">Look</A>
+ 
+<A href="Align.html">Alignment flags</A>
+ 
+<A href="Bevel.html">Bevel flags</A>
+ 
+<A href="MyBackground.html">MyBackground</A>
+ <A href="MyFrame.html#options.MyFrame">MyFrame</A>
+ 
+<A href="MyStyle.html">MyStyle</A>
+ 
+<A href="SupportedHints.html">Suported hints</A>
+ 
+<A href="TbarLayout.html">Titlebar layout</A>
+</UL>
+
+
+
+
+<UL><LI><A NAME="options"></A><h3>CONFIGURATION OPTIONS :</h3>
+<DL>
+
+<A NAME="options.AllowBorder">
+	</A><DT class="dense"><B>AllowBorder</B></DT>
+	<DD class="dense">
+		<P class="dense">Denotes that beveled borders should be drawn around
+		the window frame and titlebar. This is on by default, so this
+		option is only usefull in combination with inheriting previously defined
+		window frames.
+		</P>
+		<P class="dense">See Also: <A href="MyFrame.html#options.Inherit">Inherit</A> <A href="MyFrame.html#options.MyFrame">MyFrame</A> for details.</P>
+	</DD>
+
+
+<A NAME="options.CondenseTitlebar">
+	</A><DT class="dense"><B><A href="MyFrame.html#options.CondenseTitlebar">CondenseTitlebar</A> <I><A href="Align.html#options.Left">Left</A>|<A href="Align.html#options.Right">Right</A>|Center</I></B></DT>
+	<DD class="dense">
+		<P class="dense">Allows titlebars to be smaller then the size of the window.
+		The paramater defines the Alignment of the whole titlebar.</P>
+		<P class="dense">See Also: 
+<A href="Align.html#synopsis">Alignment flags</A> for further details.</P>
+	</DD>
+
+
+<A NAME="options.Corner">
+	</A><DT class="dense"><B><A href="MyFrame.html#options.Corner">Corner</A>
+	<I>[ <A href="MyFrame.html#options.SouthEast">SouthEast</A> | <A href="MyFrame.html#options.SouthWest">SouthWest</A> | <A href="MyFrame.html#options.NorthEast">NorthEast</A> | <A href="MyFrame.html#options.NorthWest">NorthWest</A> ]</I>
+	<I>&quot;pixmap_name&quot;</I>
+	</B></DT>
+	<DD class="dense">
+		<P class="dense">Specifies the corner of the window frame to be decorated
+		and the pixmap to be used.</P>
+	</DD>
+
+
+<A NAME="options.CornerAlign">
+	</A><DT class="dense"><B>CornerAlign</B></DT>
+	<DD class="dense">
+		<P class="dense">FIXME: add proper description here.</P>
+		<P class="dense">See Also: 
+<A href="Align.html#synopsis">Alignment flags</A> for further details.</P>
+	</DD>
+
+
+<A NAME="options.CornerBevel">
+	</A><DT class="dense"><B><A href="MyFrame.html#options.CornerBevel">CornerBevel</A> <I><A href="Align.html#options.Bottom">Bottom</A>|<A href="Bevel.html#options.Extra">Extra</A>|<A href="Bevel.html#options.NoInline">NoInline</A>|<A href="Bevel.html#options.NoOutline">NoOutline</A>|none|<A href="Align.html#options.Left">Left</A>|<A href="Align.html#options.Right">Right</A>|Top</I></B></DT>
+	<DD class="dense">
+		<P class="dense">Sets the default <A href="asimagexml.html#bevel">bevel</A> of a window s frame corners.</P>
+		<P class="dense">If you need different bevels for the different window states, use <A href="MyFrame.html#options.CornerFocusedBevel">CornerFocusedBevel</A>, <A href="MyFrame.html#options.CornerUnfocusedBevel">CornerUnfocusedBevel</A>, CornerStickyBevel</P>
+		<P class="dense">See Also: 
+<A href="Bevel.html#synopsis">Bevel flags</A> for further details.</P>
+	</DD>
+
+
+<A NAME="options.CornerFBevel">
+	</A><DT class="dense"><B>CornerFBevel</B></DT>
+	<DD class="dense">
+		<P class="dense">Alias for <A href="MyFrame.html#options.CornerFocusedBevel">CornerFocusedBevel</A>.</P>
+		<P class="dense">See Also: 
+<A href="Bevel.html#synopsis">Bevel flags</A> for further details.</P>
+	</DD>
+
+
+<A NAME="options.CornerFocusedBevel">
+	</A><DT class="dense"><B><A href="MyFrame.html#options.CornerFocusedBevel">CornerFocusedBevel</A> <I><A href="Align.html#options.Bottom">Bottom</A>|<A href="Bevel.html#options.Extra">Extra</A>|<A href="Bevel.html#options.NoInline">NoInline</A>|<A href="Bevel.html#options.NoOutline">NoOutline</A>|none|<A href="Align.html#options.Left">Left</A>|<A href="Align.html#options.Right">Right</A>|Top</I></B></DT>
+	<DD class="dense">
+		<P class="dense">Sets the <A href="asimagexml.html#bevel">bevel</A> of the window s frame corners while window is in focused state.</P>
+		<P class="dense">If this is not used, values <A href="asimagexml.html#set">set</A> with <A href="MyFrame.html#options.CornerBevel">CornerBevel</A> will be used.</P>
+		<P class="dense">See Also: 
+<A href="Bevel.html#synopsis">Bevel flags</A> for further details.</P>
+	</DD>
+
+
+<A NAME="options.CornerSBevel">
+	</A><DT class="dense"><B>CornerSBevel</B></DT>
+	<DD class="dense">
+		<P class="dense">Alias for <A href="MyFrame.html#options.CornerStickyBevel">CornerStickyBevel</A>.</P>
+		<P class="dense">See Also: 
+<A href="Bevel.html#synopsis">Bevel flags</A> for further details.</P>
+	</DD>
+
+
+<A NAME="options.CornerSize">
+	</A><DT class="dense"><B><A href="MyFrame.html#options.CornerSize">CornerSize</A> <I><A href="MyFrame.html#options.NorthEast">NorthEast</A>|<A href="MyFrame.html#options.SouthEast">SouthEast</A>|<A href="MyFrame.html#options.NorthWest">NorthWest</A>|<A href="MyFrame.html#options.SouthWest">SouthWest</A>|Any WIDTHxHEIGHT</I></B></DT>
+	<DD class="dense">
+		<P class="dense">FIXME: add proper description here.</P>
+	</DD>
+
+
+<A NAME="options.CornerStickyBevel">
+	</A><DT class="dense"><B><A href="MyFrame.html#options.CornerStickyBevel">CornerStickyBevel</A> <I><A href="MyFrame.html#options.NorthEast">NorthEast</A>|<A href="MyFrame.html#options.SouthEast">SouthEast</A>|<A href="MyFrame.html#options.NorthWest">NorthWest</A>|<A href="MyFrame.html#options.SouthWest">SouthWest</A>|Any <A href="Align.html#options.None">None</A>|[<A href="Align.html#options.Left">Left</A>,<A href="Align.html#options.Top">Top</A>,<A href="Align.html#options.Right">Right</A>,<A href="Align.html#options.Bottom">Bottom</A>,<A href="Bevel.html#options.Extra">Extra</A>,<A href="Bevel.html#options.NoOutline">NoOutline</A>]</I></B></DT>
+	<DD class="dense">
+		<P class="dense">Sets the <A href="asimagexml.html#bevel">bevel</A> of the window s frame corners while window is in sticky state. This overwrites any value <A href="asimagexml.html#set">set</A> with <A href="MyFrame.html#options.CornerBevel">CornerBevel</A>.</P>
+		<P class="dense">If this is not used, values <A href="asimagexml.html#set">set</A> with <A href="MyFrame.html#options.CornerBevel">CornerBevel</A> will be used.</P>
+		<P class="dense">See Also: 
+<A href="Bevel.html#synopsis">Bevel flags</A> for further details.</P>
+	</DD>
+
+
+<A NAME="options.CornerUBevel">
+	</A><DT class="dense"><B>CornerUBevel</B></DT>
+	<DD class="dense">
+		<P class="dense">Alias for <A href="MyFrame.html#options.CornerUnfocusedBevel">CornerUnfocusedBevel</A>.</P>
+		<P class="dense">See Also: 
+<A href="Bevel.html#synopsis">Bevel flags</A> for further details.</P>
+	</DD>
+
+
+<A NAME="options.CornerUnfocusedBevel">
+	</A><DT class="dense"><B><A href="MyFrame.html#options.CornerUnfocusedBevel">CornerUnfocusedBevel</A> <I><A href="Align.html#options.Bottom">Bottom</A>|<A href="Bevel.html#options.Extra">Extra</A>|<A href="Bevel.html#options.NoInline">NoInline</A>|<A href="Bevel.html#options.NoOutline">NoOutline</A>|none|<A href="Align.html#options.Left">Left</A>|<A href="Align.html#options.Right">Right</A>|Top</I></B></DT>
+	<DD class="dense">
+		<P class="dense">Sets the <A href="asimagexml.html#bevel">bevel</A> of the window s frame corners while window is in unfocused state.</P>
+		<P class="dense">If this is not used, values <A href="asimagexml.html#set">set</A> with <A href="MyFrame.html#options.CornerBevel">CornerBevel</A> will be used.</P>
+		<P class="dense">See Also: 
+<A href="Bevel.html#synopsis">Bevel flags</A> for further details.</P>
+	</DD>
+
+
+<A NAME="options.East">
+	</A><DT class="dense"><B><A href="MyFrame.html#options.East">East</A> <I>&quot;pixmap_name&quot;</I></B></DT>
+	<DD class="dense">
+		<P class="dense">Specifies the pixmap to be displayed in the right border
+		of the window frame, <A href="asimagexml.html#if">if</A> DecorateFrames is <A href="asimagexml.html#set">set</A>.</P>
+	</DD>
+
+
+<A NAME="options.FrameFStyle">
+	</A><DT class="dense"><B><A href="MyFrame.html#options.FrameFStyle">FrameFStyle</A> <I>MyStyle</I></B></DT>
+	<DD class="dense">
+		<P class="dense">Alias for <A href="MyFrame.html#options.FrameFocusedStyle">FrameFocusedStyle</A>.</P>
+	</DD>
+
+
+<A NAME="options.FrameFocusedStyle">
+	</A><DT class="dense"><B><A href="MyFrame.html#options.FrameFocusedStyle">FrameFocusedStyle</A> <I>MyStyle</I></B></DT>
+	<DD class="dense">
+		<P class="dense">Defines the <A href="MyStyle.html#options.MyStyle">MyStyle</A> to apply to the window frame <A href="asimagexml.html#if">if</A> window is in focused state.</P>
+	</DD>
+
+
+<A NAME="options.FrameSStyle">
+	</A><DT class="dense"><B><A href="MyFrame.html#options.FrameSStyle">FrameSStyle</A> <I>MyStyle</I></B></DT>
+	<DD class="dense">
+		<P class="dense">Alias for <A href="MyFrame.html#options.FrameStickyStyle">FrameStickyStyle</A>.</P>
+	</DD>
+
+
+<A NAME="options.FrameStickyStyle">
+	</A><DT class="dense"><B><A href="MyFrame.html#options.FrameStickyStyle">FrameStickyStyle</A> <I>MyStyle</I></B></DT>
+	<DD class="dense">
+		<P class="dense">Defines the <A href="MyStyle.html#options.MyStyle">MyStyle</A> to apply to the window frame <A href="asimagexml.html#if">if</A> window is in sticky state.</P>
+	</DD>
+
+
+<A NAME="options.FrameUStyle">
+	</A><DT class="dense"><B><A href="MyFrame.html#options.FrameUStyle">FrameUStyle</A> <I>MyStyle</I></B></DT>
+	<DD class="dense">
+		<P class="dense">Alias for <A href="MyFrame.html#options.FrameUnfocusedStyle">FrameUnfocusedStyle</A>.</P>
+	</DD>
+
+
+<A NAME="options.FrameUnfocusedStyle">
+	</A><DT class="dense"><B><A href="MyFrame.html#options.FrameUnfocusedStyle">FrameUnfocusedStyle</A> <I>MyStyle</I></B></DT>
+	<DD class="dense">
+		<P class="dense">Defines the <A href="MyStyle.html#options.MyStyle">MyStyle</A> to apply to the window frame <A href="asimagexml.html#if">if</A> window is in unfocused state.</P>
+	</DD>
+
+
+<A NAME="options.Inherit">
+	</A><DT class="dense"><B><A href="MyFrame.html#options.Inherit">Inherit</A> <I>frame_name</I></B></DT>
+	<DD class="dense">
+		<P class="dense">Specifies a <A href="MyFrame.html#options.MyFrame">MyFrame</A> to inherit options from. Options from
+		frame_name will override previously specified options for
+		this frame. <A href="MyFrame.html#options.Inherit">Inherit</A> is a good way to <A href="asimagexml.html#save">save</A> memory and network
+		bandwidth <A href="asimagexml.html#if">if</A> the same <A href="MyStyle.html#options.BackPixmap">BackPixmap</A> is used for several frames,
+		as the pixmap will only be loaded for the inherited frame.</P>
+	</DD>
+
+
+<A NAME="options.InheritDefaults">
+	</A><DT class="dense"><B>InheritDefaults</B></DT>
+	<DD class="dense">
+		<P class="dense">FIXME: add proper description here.</P>
+	</DD>
+
+
+<A NAME="options.LeftBtnAlign">
+	</A><DT class="dense"><B>LeftBtnAlign</B></DT>
+	<DD class="dense">
+		<P class="dense">Defines the alignment of the left buttons in the titlebar.</P>
+		<P class="dense">See Also: 
+<A href="Align.html#synopsis">Look Alignment flags</A> for further details.</P>
+	</DD>
+
+
+<A NAME="options.LeftBtnBackAlign">
+	</A><DT class="dense"><B>LeftBtnBackAlign</B></DT>
+	<DD class="dense">
+		<P class="dense">Defines the alignment of the <A href="asimagexml.html#background">background</A> of the left buttons.</P>
+		<P class="dense">See Also: 
+<A href="Align.html#synopsis">Alignment flags</A> for further details.</P>
+	</DD>
+
+
+
+<A NAME="options.LeftBtnBackground">
+	</A><DT class="dense"><B>LeftBtnBackground</B></DT>
+	<DD class="dense">
+		<P class="dense">Defines the <A href="asimagexml.html#background">background</A> to be used for the left buttons.</P>
+	</DD>
+
+
+<A NAME="options.LeftSpacerBackAlign">
+	</A><DT class="dense"><B>LeftSpacerBackAlign</B></DT>
+	<DD class="dense">
+		<P class="dense">Defines the alignment of the <A href="asimagexml.html#background">background</A> of the (by default) leftmost spacer of the titlebar.</P>
+		<P class="dense">See Also: 
+<A href="Align.html#synopsis">Alignment flags</A> for further details.</P>
+	</DD>
+
+
+
+<A NAME="options.LeftSpacerBackground">
+	</A><DT class="dense"><B>LeftSpacerBackground</B></DT>
+	<DD class="dense">
+		<P class="dense">Defines the <A href="asimagexml.html#background">background</A> to be used for the (by default) leftmost spacer of the titlebar.</P>
+		<P class="dense">See Also: 
+<A href="TbarLayout.html">Titlebar Layout</A> for further details.</P>
+	</DD>
+
+
+<A NAME="options.LeftTitleSpacerBackAlign">
+	</A><DT class="dense"><B>LeftTitleSpacerBackAlign</B></DT>
+	<DD class="dense">
+		<P class="dense">Defines the alignment of the <A href="asimagexml.html#background">background</A> of the (by default) inner spacer, left of the window title.</P>
+		<P class="dense">See Also: 
+<A href="Align.html#synopsis">Alignment flags</A> for further details.</P>
+	</DD>
+
+
+
+<A NAME="options.LeftTitleSpacerBackground">
+	</A><DT class="dense"><B>LeftTitleSpacerBackground</B></DT>
+	<DD class="dense">
+		<P class="dense">Defines the <A href="asimagexml.html#background">background</A> of the (by default) inner spacer, left of the window title.</P>
+	</DD>
+
+
+<A NAME="options.LeftTitlebarLayout">
+	</A><DT class="dense"><B><A href="MyFrame.html#options.LeftTitlebarLayout">LeftTitlebarLayout</A> <I>[<A href="TbarLayout.html#options.Buttons">Buttons</A>] | [<A href="TbarLayout.html#options.Spacer">Spacer</A>] | [<A href="TbarLayout.html#options.TitleSpacer">TitleSpacer</A>]</I></B></DT>
+	<DD class="dense">
+		<P class="dense">Defines the order of the elements in the titlebar left of the window title, where default is <A href="TbarLayout.html#options.Spacer">Spacer</A> - <A href="TbarLayout.html#options.Buttons">Buttons</A> - <A href="TbarLayout.html#options.TitleSpacer">TitleSpacer</A>.</P>
+		<P class="dense">See Also: 
+<A href="TbarLayout.html#synopsis">Titlebar Layout Flags</A> for further details.</P>
+	</DD>
+
+
+<A NAME="options.MyFrame">
+</A><DT class="dense"><B><A href="MyFrame.html#options.MyFrame">MyFrame</A> &quot;<I>frame_name</I>&quot;</B></DT>
+  <DT class="dense"><B>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<I>frame_option</I></B></DT>
+  <DT class="dense"><B>~MyFrame</B></DT>
+  <DD class="dense">
+<P class="dense">Specifies the beginning of a frame definition. The frame can be
+referred to later by <I>frame_name</I>.
+ <I>~MyFrame</I> ends a frame definition.</P>
+	</DD>
+
+
+<A NAME="options.NoBorder">
+	</A><DT class="dense"><B>NoBorder</B></DT>
+	<DD class="dense">
+		<P class="dense">Denotes that beveled borders should not be drawn around
+		the window frame and titlebar.
+		</P>
+	</DD>
+
+
+<A NAME="options.NoCorner">
+	</A><DT class="dense"><B>NoCorner</B></DT>
+	<DD class="dense">
+		<P class="dense">FIXME: add proper description here.</P>
+	</DD>
+
+
+<A NAME="options.NoSide">
+	</A><DT class="dense"><B>NoSide</B></DT>
+	<DD class="dense">
+		<P class="dense">FIXME: add proper description here.</P>
+	</DD>
+
+
+<A NAME="options.North">
+	</A><DT class="dense"><B><A href="MyFrame.html#options.North">North</A> <I>&quot;pixmap_name&quot;</I></B></DT>
+	<DD class="dense">
+		<P class="dense">Specifies the pixmap to be displayed in the top border
+		of the window frame, <A href="asimagexml.html#if">if</A> DecorateFrames is <A href="asimagexml.html#set">set</A>.</P>
+	</DD>
+
+
+<A NAME="options.NorthEast">
+	</A><DT class="dense"><B><A href="MyFrame.html#options.NorthEast">NorthEast</A> <I>&quot;pixmap_name&quot;</I></B></DT>
+	<DD class="dense">
+		<P class="dense">Specifies the pixmap to be displayed in the top right
+		corner of the window frame, <A href="asimagexml.html#if">if</A> DecorateFrames is <A href="asimagexml.html#set">set</A>.</P>
+	</DD>
+
+
+<A NAME="options.NorthWest">
+	</A><DT class="dense"><B><A href="MyFrame.html#options.NorthWest">NorthWest</A> <I>&quot;pixmap_name&quot;</I></B></DT>
+	<DD class="dense">
+		<P class="dense">Specifies the pixmap to be displayed in the top left
+		corner of the window frame, <A href="asimagexml.html#if">if</A> DecorateFrames is <A href="asimagexml.html#set">set</A>.</P>
+	</DD>
+
+
+<A NAME="options.RightBtnAlign">
+	</A><DT class="dense"><B>RightBtnAlign</B></DT>
+	<DD class="dense">
+		<P class="dense">Defines the alignment of the right buttons in the titlebar.</P>
+		<P class="dense">See Also: 
+<A href="Align.html#synopsis">Look Alignment flags</A> for further details.</P>
+	</DD>
+
+
+<A NAME="options.RightBtnBackAlign">
+	</A><DT class="dense"><B>RightBtnBackAlign</B></DT>
+	<DD class="dense">
+		<P class="dense">Defines the alignment of the <A href="asimagexml.html#background">background</A> of the right buttons.</P>
+		<P class="dense">See Also: 
+<A href="Align.html#synopsis">Alignment flags</A> for further details.</P>
+	</DD>
+
+
+
+<A NAME="options.RightBtnBackground">
+	</A><DT class="dense"><B>RightBtnBackground</B></DT>
+	<DD class="dense">
+		<P class="dense">Defines the <A href="asimagexml.html#background">background</A> to be used for the right buttons.</P>
+	</DD>
+
+
+<A NAME="options.RightSpacerBackAlign">
+	</A><DT class="dense"><B>RightSpacerBackAlign</B></DT>
+	<DD class="dense">
+		<P class="dense">Defines the alignment of the <A href="asimagexml.html#background">background</A> of the (by default) rightmost spacer of the titlebar.</P>
+		<P class="dense">See Also: 
+<A href="Align.html#synopsis">Alignment flags</A> for further details.</P>
+	</DD>
+
+
+
+<A NAME="options.RightSpacerBackground">
+	</A><DT class="dense"><B>RightSpacerBackground</B></DT>
+	<DD class="dense">
+		<P class="dense">Defines the <A href="asimagexml.html#background">background</A> to be used for the (by default) rightmost spacer of the titlebar.</P>
+		<P class="dense">See Also: 
+<A href="TbarLayout.html">Titlebar Layout</A> for further details.</P>
+	</DD>
+
+
+<A NAME="options.RightTitleSpacerBackAlign">
+	</A><DT class="dense"><B>RightTitleSpacerBackAlign</B></DT>
+	<DD class="dense">
+		<P class="dense">Defines the alignment of the <A href="asimagexml.html#background">background</A> of the (by default) inner spacer, right of the window title.</P>
+		<P class="dense">See Also: 
+<A href="Align.html#synopsis">Alignment flags</A> for further details.</P>
+	</DD>
+
+
+
+<A NAME="options.RightTitleSpacerBackground">
+	</A><DT class="dense"><B>RightTitleSpacerBackground</B></DT>
+	<DD class="dense">
+		<P class="dense">Defines the <A href="asimagexml.html#background">background</A> of the (by default) inner spacer, right of the window title.</P>
+	</DD>
+
+
+<A NAME="options.RightTitlebarLayout">
+	</A><DT class="dense"><B><A href="MyFrame.html#options.RightTitlebarLayout">RightTitlebarLayout</A> <I>[<A href="TbarLayout.html#options.Buttons">Buttons</A>] | [<A href="TbarLayout.html#options.Spacer">Spacer</A>] | [<A href="TbarLayout.html#options.TitleSpacer">TitleSpacer</A>]</I></B></DT>
+	<DD class="dense">
+		<P class="dense">Defines the order of the elements in the titlebar left of the window title, where default is <A href="TbarLayout.html#options.TitleSpacer">TitleSpacer</A>, <A href="TbarLayout.html#options.Buttons">Buttons</A>, <A href="TbarLayout.html#options.Spacer">Spacer</A>.</P>
+		<P class="dense">See Also: 
+<A href="TbarLayout.html#synopsis">Titlebar Layout Flags</A> for further details.</P>
+	</DD>
+
+
+<A NAME="options.Side">
+	</A><DT class="dense"><B><A href="MyFrame.html#options.Side">Side</A>
+	<I>[ <A href="MyFrame.html#options.South">South</A> | <A href="MyFrame.html#options.North">North</A> | <A href="MyFrame.html#options.East">East</A> | <A href="MyFrame.html#options.West">West</A> ]</I>
+	<I>&quot;pixmap_name&quot;</I>
+	</B></DT>
+	<DD class="dense">
+		<P class="dense">Specifies the side of the window frame to be decorated
+		and the pixmap to be used.</P>
+	</DD>
+
+
+<A NAME="options.SideAlign">
+	</A><DT class="dense"><B>SideAlign</B></DT>
+	<DD class="dense">
+		<P class="dense">FIXME: add proper description here.</P>
+		<P class="dense">See Also: 
+<A href="Align.html#synopsis">Alignment flags</A> for further details.</P>
+	</DD>
+
+
+<A NAME="options.SideBevel">
+	</A><DT class="dense"><B><A href="MyFrame.html#options.SideBevel">SideBevel</A> <I><A href="Align.html#options.Bottom">Bottom</A>|<A href="Bevel.html#options.Extra">Extra</A>|<A href="Bevel.html#options.NoInline">NoInline</A>|<A href="Bevel.html#options.NoOutline">NoOutline</A>|none|<A href="Align.html#options.Left">Left</A>|<A href="Align.html#options.Right">Right</A>|Top</I></B></DT>
+	<DD class="dense">
+		<P class="dense">Sets the default <A href="asimagexml.html#bevel">bevel</A> of a window s frame sides.</P>
+		<P class="dense">If you need different bevels for the different window states, use <A href="MyFrame.html#options.SideFocusedBevel">SideFocusedBevel</A>, <A href="MyFrame.html#options.SideUnfocusedBevel">SideUnfocusedBevel</A>, SideStickyBevel</P>
+		<P class="dense">See Also: 
+<A href="Bevel.html#synopsis">Bevel flags</A> for further details.</P>
+	</DD>
+
+
+<A NAME="options.SideFBevel">
+	</A><DT class="dense"><B>SideFBevel</B></DT>
+	<DD class="dense">
+		<P class="dense">Alias for <A href="MyFrame.html#options.SideFocusedBevel">SideFocusedBevel</A>.</P>
+		<P class="dense">See Also: 
+<A href="Bevel.html#synopsis">Bevel flags</A> for further details.</P>
+	</DD>
+
+
+<A NAME="options.SideFocusedBevel">
+	</A><DT class="dense"><B><A href="MyFrame.html#options.SideFocusedBevel">SideFocusedBevel</A> <I><A href="Align.html#options.Bottom">Bottom</A>|<A href="Bevel.html#options.Extra">Extra</A>|<A href="Bevel.html#options.NoInline">NoInline</A>|<A href="Bevel.html#options.NoOutline">NoOutline</A>|none|<A href="Align.html#options.Left">Left</A>|<A href="Align.html#options.Right">Right</A>|Top</I></B></DT>
+	<DD class="dense">
+		<P class="dense">Sets the <A href="asimagexml.html#bevel">bevel</A> of the window s frame sides while window is in focused state.</P>
+		<P class="dense">If this is not used, values <A href="asimagexml.html#set">set</A> with <A href="MyFrame.html#options.SideBevel">SideBevel</A> will be used.</P>
+		<P class="dense">See Also: 
+<A href="Bevel.html#synopsis">Bevel flags</A> for further details.</P>
+	</DD>
+
+
+<A NAME="options.SideSBevel">
+	</A><DT class="dense"><B>SideSBevel</B></DT>
+	<DD class="dense">
+		<P class="dense">Alias for <A href="MyFrame.html#options.SideStickyBevel">SideStickyBevel</A>.</P>
+		<P class="dense">See Also: 
+<A href="Bevel.html#synopsis">Bevel flags</A> for further details.</P>
+	</DD>
+
+
+<A NAME="options.SideSize">
+	</A><DT class="dense"><B>SideSize</B></DT>
+	<DD class="dense">
+		<P class="dense">FIXME: add proper description here.</P>
+	</DD>
+
+
+<A NAME="options.SideSlicing">
+	</A><DT class="dense"><B>SideSlicing</B></DT>
+	<DD class="dense">
+		<P class="dense">FIXME: add proper description here.</P>
+	</DD>
+
+
+<A NAME="options.SideStickyBevel">
+	</A><DT class="dense"><B><A href="MyFrame.html#options.SideStickyBevel">SideStickyBevel</A> <I><A href="Align.html#options.Bottom">Bottom</A>|<A href="Bevel.html#options.Extra">Extra</A>|<A href="Bevel.html#options.NoInline">NoInline</A>|<A href="Bevel.html#options.NoOutline">NoOutline</A>|none|<A href="Align.html#options.Left">Left</A>|<A href="Align.html#options.Right">Right</A>|Top</I></B></DT>
+	<DD class="dense">
+		<P class="dense">Sets the <A href="asimagexml.html#bevel">bevel</A> of the window s frame sides while window is in sticky state.</P>
+		<P class="dense">If this is not used, values <A href="asimagexml.html#set">set</A> with <A href="MyFrame.html#options.SideBevel">SideBevel</A> will be used.</P>
+		<P class="dense">See Also: 
+<A href="Bevel.html#synopsis">Bevel flags</A> for further details.</P>
+	</DD>
+
+
+<A NAME="options.SideUBevel">
+	</A><DT class="dense"><B>SideUBevel</B></DT>
+	<DD class="dense">
+		<P class="dense">Alias for <A href="MyFrame.html#options.SideUnfocusedBevel">SideUnfocusedBevel</A>.</P>
+		<P class="dense">See Also: 
+<A href="Bevel.html#synopsis">Bevel flags</A> for further details.</P>
+	</DD>
+
+
+<A NAME="options.SideUnfocusedBevel">
+	</A><DT class="dense"><B><A href="MyFrame.html#options.SideUnfocusedBevel">SideUnfocusedBevel</A> <I><A href="Align.html#options.Bottom">Bottom</A>|<A href="Bevel.html#options.Extra">Extra</A>|<A href="Bevel.html#options.NoInline">NoInline</A>|<A href="Bevel.html#options.NoOutline">NoOutline</A>|none|<A href="Align.html#options.Left">Left</A>|<A href="Align.html#options.Right">Right</A>|Top</I></B></DT>
+	<DD class="dense">
+		<P class="dense">Sets the <A href="asimagexml.html#bevel">bevel</A> of the window s frame sides while window is in unfocused state.</P>
+		<P class="dense">If this is not used, values <A href="asimagexml.html#set">set</A> with <A href="MyFrame.html#options.SideBevel">SideBevel</A> will be used.</P>
+		<P class="dense">See Also: 
+<A href="Bevel.html#synopsis">Bevel flags</A> for further details.</P>
+	</DD>
+
+
+<A NAME="options.South">
+	</A><DT class="dense"><B><A href="MyFrame.html#options.South">South</A> <I>&quot;pixmap_name&quot;</I></B></DT>
+	<DD class="dense">
+		<P class="dense">Specifies the pixmap to be displayed in the bottom border
+		of the window frame, <A href="asimagexml.html#if">if</A> DecorateFrames is <A href="asimagexml.html#set">set</A>.</P>
+	</DD>
+
+
+<A NAME="options.SouthEast">
+	</A><DT class="dense"><B><A href="MyFrame.html#options.SouthEast">SouthEast</A> <I>&quot;pixmap_name&quot;</I></B></DT>
+	<DD class="dense">
+		<P class="dense">Specifies the pixmap to be displayed in the bottom right
+		corner of the window frame, <A href="asimagexml.html#if">if</A> DecorateFrames is <A href="asimagexml.html#set">set</A>.</P>
+	</DD>
+
+
+<A NAME="options.SouthWest">
+	</A><DT class="dense"><B><A href="MyFrame.html#options.SouthWest">SouthWest</A> <I>&quot;pixmap_name&quot;</I></B></DT>
+	<DD class="dense">
+		<P class="dense">Specifies the pixmap to be displayed in the bottom left
+		corner of the window frame, <A href="asimagexml.html#if">if</A> DecorateFrames is <A href="asimagexml.html#set">set</A>.</P>
+	</DD>
+
+
+<A NAME="options.TitleAlign">
+	</A><DT class="dense"><B>TitleAlign</B></DT>
+	<DD class="dense">
+		<P class="dense">FIXME: add proper description here.</P>
+		<P class="dense">See Also: 
+<A href="Align.html#synopsis">Alignment flags</A> for further details.</P>
+	</DD>
+
+
+<A NAME="options.TitleBackground">
+	</A><DT class="dense"><B>TitleBackground</B></DT>
+	<DD class="dense">
+		<P class="dense">Defines the <A href="asimagexml.html#background">background</A> to be used for the window title.</P>
+	</DD>
+
+
+<A NAME="options.TitleBackgroundAlign">
+	</A><DT class="dense"><B>TitleBackgroundAlign</B></DT>
+	<DD class="dense">
+		<P class="dense">Defines the alignment of the <A href="asimagexml.html#background">background</A> of the window title.</P>
+		<P class="dense">See Also: 
+<A href="Align.html#synopsis">Alignment flags</A> for further details.</P>
+	</DD>
+
+
+
+<A NAME="options.TitleBevel">
+	</A><DT class="dense"><B>TitleBevel</B></DT>
+	<DD class="dense">
+		<P class="dense">Determines the <A href="asimagexml.html#bevel">bevel</A> to be drawn around the title bar. If you wish to have different
+		bevels, depending on the window s state, use <A href="MyFrame.html#options.TitleFocusedBevel">TitleFocusedBevel</A>, <A href="MyFrame.html#options.TitleUnfocusedBevel">TitleUnfocusedBevel</A> or <A href="MyFrame.html#options.TitleStickyBevel">TitleStickyBevel</A>.</P>
+		<P class="dense">See Also: 
+<A href="Bevel.html#synopsis">Bevel flags</A> for further details.</P>
+	</DD>
+
+
+<A NAME="options.TitleCompositionMethod">
+	</A><DT class="dense"><B>TitleCompositionMethod</B></DT>
+	<DD class="dense">
+		<P class="dense">FIXME: add proper description here.</P>
+	</DD>
+
+
+<A NAME="options.TitleFBevel">
+	</A><DT class="dense"><B>TitleFBevel</B></DT>
+	<DD class="dense">
+		<P class="dense">Alias for <A href="MyFrame.html#options.TitleFocusedBevel">TitleFocusedBevel</A>.</P>
+		<P class="dense">See Also: 
+<A href="Bevel.html#synopsis">Bevel flags</A> for further details.</P>
+	</DD>
+
+
+<A NAME="options.TitleFCompositionMethod">
+	</A><DT class="dense"><B>TitleFCompositionMethod</B></DT>
+	<DD class="dense">
+		<P class="dense">Alias for <A href="MyFrame.html#options.TitleFocusedCompositionMethod">TitleFocusedCompositionMethod</A>.</P>
+	</DD>
+
+
+<A NAME="options.TitleFHue">
+	</A><DT class="dense"><B>TitleFHue</B></DT>
+	<DD class="dense">
+		<P class="dense">Alias for <A href="MyFrame.html#options.TitleFocusedHue">TitleFocusedHue</A>.</P>
+	</DD>
+
+
+<A NAME="options.TitleFSaturation">
+	</A><DT class="dense"><B>TitleFSaturation</B></DT>
+	<DD class="dense">
+		<P class="dense">Alias for <A href="MyFrame.html#options.TitleFocusedSaturation">TitleFocusedSaturation</A>.</P>
+	</DD>
+
+
+<A NAME="options.TitleFStyle">
+	</A><DT class="dense"><B><A href="MyFrame.html#options.TitleFStyle">TitleFStyle</A> <I>MyStyle</I></B></DT>
+	<DD class="dense">
+		<P class="dense">Alias for <A href="MyFrame.html#options.TitleFocusedStyle">TitleFocusedStyle</A>.</P>
+	</DD>
+
+
+<A NAME="options.TitleFocusedBevel">
+	</A><DT class="dense"><B>TitleFocusedBevel</B></DT>
+	<DD class="dense">
+		<P class="dense">Determines the <A href="asimagexml.html#bevel">bevel</A> to be drawn around the title bar <A href="asimagexml.html#if">if</A>
+		window is in focused state.</P>
+		<P class="dense">See Also: 
+<A href="Bevel.html#synopsis">Bevel flags</A> for further details.</P>
+	</DD>
+
+
+<A NAME="options.TitleFocusedCompositionMethod">
+	</A><DT class="dense"><B>TitleFocusedCompositionMethod</B></DT>
+	<DD class="dense">
+		<P class="dense">FIXME: add proper description here.</P>
+	</DD>
+
+
+<A NAME="options.TitleFocusedHue">
+	</A><DT class="dense"><B>TitleFocusedHue</B></DT>
+	<DD class="dense">
+		<P class="dense">FIXME: add proper description here.</P>
+	</DD>
+
+
+<A NAME="options.TitleFocusedSaturation">
+	</A><DT class="dense"><B>TitleFocusedSaturation</B></DT>
+	<DD class="dense">
+		<P class="dense">FIXME: add proper description here.</P>
+	</DD>
+
+
+<A NAME="options.TitleFocusedStyle">
+	</A><DT class="dense"><B><A href="MyFrame.html#options.TitleFocusedStyle">TitleFocusedStyle</A> <I>MyStyle</I></B></DT>
+	<DD class="dense">
+		<P class="dense"><A href="MyStyle.html#options.MyStyle">MyStyle</A> to apply to titlebar <A href="asimagexml.html#if">if</A> window is in focused state.</P>
+	</DD>
+
+
+<A NAME="options.TitleHSpacing">
+	</A><DT class="dense"><B><A href="MyFrame.html#options.TitleHSpacing">TitleHSpacing</A> <I>value</I></B></DT>
+	<DD class="dense">
+		<P class="dense">Defines the space in pixel to insert between window title and the buttons/spacers.
+		Please note that <A href="MyFrame.html#options.CondenseTitlebar">CondenseTitlebar</A> is influencing the behaviour of this option.</P>
+	</DD>
+
+
+<A NAME="options.TitleSBevel">
+	</A><DT class="dense"><B>TitleSBevel</B></DT>
+	<DD class="dense">
+		<P class="dense">Alias for <A href="MyFrame.html#options.TitleStickyBevel">TitleStickyBevel</A>.</P>
+		<P class="dense">See Also: 
+<A href="Bevel.html#synopsis">Bevel flags</A> for further details.</P>
+	</DD>
+
+
+<A NAME="options.TitleSCompositionMethod">
+	</A><DT class="dense"><B>TitleSCompositionMethod</B></DT>
+	<DD class="dense">
+		<P class="dense">Alias for <A href="MyFrame.html#options.TitleStickyCompositionMethod">TitleStickyCompositionMethod</A>.</P>
+	</DD>
+
+
+<A NAME="options.TitleSHue">
+	</A><DT class="dense"><B>TitleSHue</B></DT>
+	<DD class="dense">
+		<P class="dense">Alias for <A href="MyFrame.html#options.TitleStickyHue">TitleStickyHue</A>.</P>
+	</DD>
+
+
+<A NAME="options.TitleSSaturation">
+	</A><DT class="dense"><B>TitleSSaturation</B></DT>
+	<DD class="dense">
+		<P class="dense">Alias for <A href="MyFrame.html#options.TitleStickySaturation">TitleStickySaturation</A>.</P>
+	</DD>
+
+
+<A NAME="options.TitleSStyle">
+	</A><DT class="dense"><B><A href="MyFrame.html#options.TitleSStyle">TitleSStyle</A> <I>MyStyle</I></B></DT>
+	<DD class="dense">
+		<P class="dense">Alias for <A href="MyFrame.html#options.TitleStickyStyle">TitleStickyStyle</A>.</P>
+	</DD>
+
+
+<A NAME="options.TitleStickyBevel">
+	</A><DT class="dense"><B>TitleStickyBevel</B></DT>
+	<DD class="dense">
+		<P class="dense">Determines the <A href="asimagexml.html#bevel">bevel</A> to be drawn around the title bar <A href="asimagexml.html#if">if</A>
+		window is in unfocused state.</P>
+		<P class="dense">See Also: 
+<A href="Bevel.html#synopsis">Bevel flags</A> for further details.</P>
+	</DD>
+
+
+<A NAME="options.TitleStickyCompositionMethod">
+	</A><DT class="dense"><B>TitleStickyCompositionMethod</B></DT>
+	<DD class="dense">
+		<P class="dense">FIXME: add proper description here.</P>
+	</DD>
+
+
+<A NAME="options.TitleStickyHue">
+	</A><DT class="dense"><B>TitleStickyHue</B></DT>
+	<DD class="dense">
+		<P class="dense">FIXME: add proper description here.</P>
+	</DD>
+
+
+<A NAME="options.TitleStickySaturation">
+	</A><DT class="dense"><B>TitleStickySaturation</B></DT>
+	<DD class="dense">
+		<P class="dense">FIXME: add proper description here.</P>
+	</DD>
+
+
+<A NAME="options.TitleStickyStyle">
+	</A><DT class="dense"><B><A href="MyFrame.html#options.TitleStickyStyle">TitleStickyStyle</A> <I>MyStyle</I></B></DT>
+	<DD class="dense">
+		<P class="dense"><A href="MyStyle.html#options.MyStyle">MyStyle</A> to apply to titlebar <A href="asimagexml.html#if">if</A> window is in sticky state.</P>
+	</DD>
+
+
+<A NAME="options.TitleUBevel">
+	</A><DT class="dense"><B>TitleUBevel</B></DT>
+	<DD class="dense">
+		<P class="dense">Alias for <A href="MyFrame.html#options.TitleUnfocusedBevel">TitleUnfocusedBevel</A>.</P>
+		<P class="dense">See Also: 
+<A href="Bevel.html#synopsis">Bevel flags</A> for further details.</P>
+	</DD>
+
+
+<A NAME="options.TitleUCompositionMethod">
+	</A><DT class="dense"><B>TitleUCompositionMethod</B></DT>
+	<DD class="dense">
+		<P class="dense">Alias for <A href="MyFrame.html#options.TitleUnfocusedCompositionMethod">TitleUnfocusedCompositionMethod</A>.</P>
+	</DD>
+
+
+<A NAME="options.TitleUHue">
+	</A><DT class="dense"><B>TitleUHue</B></DT>
+	<DD class="dense">
+		<P class="dense">Alias for <A href="MyFrame.html#options.TitleUnfocusedHue">TitleUnfocusedHue</A>.</P>
+	</DD>
+
+
+<A NAME="options.TitleUSaturation">
+	</A><DT class="dense"><B>TitleUSaturation</B></DT>
+	<DD class="dense">
+		<P class="dense">Alias for <A href="MyFrame.html#options.TitleUnfocusedSaturation">TitleUnfocusedSaturation</A>.</P>
+	</DD>
+
+
+<A NAME="options.TitleUStyle">
+	</A><DT class="dense"><B><A href="MyFrame.html#options.TitleUStyle">TitleUStyle</A> <I>MyStyle</I></B></DT>
+	<DD class="dense">
+		<P class="dense">Alias for <A href="MyFrame.html#options.TitleUnfocusedStyle">TitleUnfocusedStyle</A>.</P>
+	</DD>
+
+
+<A NAME="options.TitleUnfocusedBevel">
+	</A><DT class="dense"><B>TitleUnfocusedBevel</B></DT>
+	<DD class="dense">
+		<P class="dense">Determines the <A href="asimagexml.html#bevel">bevel</A> to be drawn around the title bar <A href="asimagexml.html#if">if</A>
+		window is in unfocused state.</P>
+		<P class="dense">See Also: 
+<A href="Bevel.html#synopsis">Bevel flags</A> for further details.</P>
+	</DD>
+
+
+<A NAME="options.TitleUnfocusedCompositionMethod">
+	</A><DT class="dense"><B>TitleUnfocusedCompositionMethod</B></DT>
+	<DD class="dense">
+		<P class="dense">FIXME: add proper description here.</P>
+	</DD>
+
+
+<A NAME="options.TitleUnfocusedHue">
+	</A><DT class="dense"><B>TitleUnfocusedHue</B></DT>
+	<DD class="dense">
+		<P class="dense">FIXME: add proper description here.</P>
+	</DD>
+
+
+<A NAME="options.TitleUnfocusedSaturation">
+	</A><DT class="dense"><B>TitleUnfocusedSaturation</B></DT>
+	<DD class="dense">
+		<P class="dense">FIXME: add proper description here.</P>
+	</DD>
+
+
+<A NAME="options.TitleUnfocusedStyle">
+	</A><DT class="dense"><B><A href="MyFrame.html#options.TitleUnfocusedStyle">TitleUnfocusedStyle</A> <I>MyStyle</I></B></DT>
+	<DD class="dense">
+		<P class="dense"><A href="MyStyle.html#options.MyStyle">MyStyle</A> to apply to titlebar <A href="asimagexml.html#if">if</A> window is in unfocused state.</P>
+	</DD>
+
+
+<A NAME="options.TitleVSpacing">
+	</A><DT class="dense"><B><A href="MyFrame.html#options.TitleVSpacing">TitleVSpacing</A> <I>value</I></B></DT>
+	<DD class="dense">
+		<P class="dense"></P></DD>
+
+<A NAME="options.West">
+	</A><DT class="dense"><B><A href="MyFrame.html#options.West">West</A> <I>&quot;pixmap_name&quot;</I></B></DT>
+	<DD class="dense">
+		<P class="dense">Specifies the pixmap to be displayed in the left border
+		of the window frame, <A href="asimagexml.html#if">if</A> DecorateFrames is <A href="asimagexml.html#set">set</A>.</P>
+	</DD>
+
+
+</DL></P></LI>
+</UL>
+
+<A NAME="overview"><UL>
+</A><DT class="dense"><B><A href="MyFrame.html#overview">Window</A> frame decorations (aka MyFrame)</B></DT>
+<P class="dense">Each window is surrounded by so-called frame decoration. each
+frame decoration could be built from 9 TBars:</P>
+               <P class="dense">1) Main Titlebar  with icons on left, label in the middle and
+                   icons on right. <A href="Pager.html#options.Label">Label</A> may also have special underlying image -
+                   so called <A href="Functions.html#options.Title">Title</A> <A href="Functions.html#options.Background">Background</A>. Ordering of this elements is <A href="asimagexml.html#set">set</A> by
+                   <A href="Look.html#options.TitleButtonOrder">TitleButtonOrder</A> setting ( see below ).</P>
+                <P class="dense">2) 4 frame sides. Each of this have fixed width that is
+                   determined by <A href="MyFrame.html#options.SideSize">SideSize</A> setting  or image size <A href="asimagexml.html#if">if</A> <A href="MyFrame.html#options.SideSize">SideSize</A> is
+                   ommited. Second dimension of the TBar changes to match the
+                   size of the window.</P>
+                <P class="dense">3) 4 frame corners. Each of this have both fixed width and
+                   height, as determined by <A href="MyFrame.html#options.CornerSize">CornerSize</A> setting or image size.</P>
+
+                   <P class="dense">Each of above elements is rendered by generating <A href="asimagexml.html#background">background</A>
+                using respective <A href="MyStyle.html#options.MyStyle">MyStyle</A>, and then overlaying images/buttons
+                and <A href="asimagexml.html#text">text</A> on top of it. Default overlaying is done using
+                composition method <A href="ColorScheme.html#color_values.alpha">alpha</A>-blend. In case of main Titlebar that
+                could be changed. <A href="Wharf.html#options.Bevel">Bevel</A> is then drawn on top of the image as
+                specified in respective setting.</P>
+
+
+
+<P class="dense">  <A href="MyFrame.html#options.MyFrame">MyFrame</A> allows different MyStyles to be used for titlebar and
+                frame decorations. If any of those are ommited - default
+                setting from <A href="Look.html#options.FWindowStyle">FWindowStyle</A>/<A href="Look.html#options.UWindowStyle">UWindowStyle</A>/<A href="Look.html#options.SWindowStyle">SWindowStyle</A> will be
+                used.</P>
+
+<P class="dense">                   Important:
+                        If you use semi-transparent images for frame sides -
+                they will be overlayed on top of <A href="MyStyle.html#options.MyStyle">MyStyle</A> generated <A href="asimagexml.html#background">background</A>,
+                so <A href="asimagexml.html#if">if</A> you want it to be overlayed over root <A href="asimagexml.html#background">background</A> - you
+                should use <A href="MyStyle.html#options.MyStyle">MyStyle</A> with <A href="MyStyle.html#options.BackPixmap">BackPixmap</A> <A href="asimagexml.html#set">set</A> to 129 or 149.</P>
+<P class="dense">                        Also note that unless you use MYStyle with <A href="MyStyle.html#options.BackPixmap">BackPixmap</A>
+                126 and 125 - frame decorations will not be shaped. Likewise <A href="asimagexml.html#if">if</A>
+                you want frame part to have only the shape of the image, you
+                specified, with no <A href="asimagexml.html#background">background</A> at all - use <A href="MyStyle.html#options.MyStyle">MyStyle</A> with
+                <A href="MyStyle.html#options.BackPixmap">BackPixmap</A> <A href="asimagexml.html#set">set</A> like so :</P>
+
+<P class="dense">                 <A href="MyStyle.html#options.BackPixmap">BackPixmap</A>  126  empty.xpm</P>
+
+<P class="dense">                Where empty.xpm is 1x1 completely transparent image (supplied
+                as desktop/icons/common/empty.xpm ).</P>
+
+<P class="dense">                   To identify side/corner it is possible to use abbreviations,
+                such as: N, NW, SW, etc.</P>
+<P class="dense">                   All the <A href="Wharf.html#options.CompositionMethod">CompositionMethod</A> settings must have one of the
+                <A href="MyStyle.html#options.BackPixmap">BackPixmap</A> types from MyStyles ( ie 130-143 )</P>
+<P class="dense">                   <A href="MyBackground.html#options.Align">Align</A> setting may have different meaning/capabilities for
+                different items. When applied to <A href="asimagexml.html#text">text</A> - it simply aligns <A href="asimagexml.html#text">text</A>
+                to sides mentioned. When applied to image - such as title
+                <A href="asimagexml.html#background">background</A> or frame side pixmap - it also specifies <A href="asimagexml.html#if">if</A> image
+                should be tiled, scaled or left same size. Make sure that you
+                use <A href="Align.html#options.HTiled">HTiled</A>,<A href="Align.html#options.VTiled">VTiled</A> or <A href="Align.html#options.HScaled">HScaled</A>,<A href="Align.html#options.VScaled">VScaled</A> for frame sides -
+                otherwise images on they will not be resized to match window
+                size (this is also a feature :).</P>
+                  <P class="dense">To center item specify <A href="MyBackground.html#options.Align">Align</A> to include both sides. For
+                example : </P>
+
+                   <P class="dense"><A href="MyBackground.html#options.Align">Align</A> <A href="Align.html#options.Left">Left</A>,Right</P>
+
+<P class="dense">                   will center item horizontally.</P>
+
+<P class="dense">                Note that <A href="MyFrame.html#options.TitleBackground">TitleBackground</A> option allows you to specify an
+                image to be used under titlebar label in addition to the <A href="MyStyle.html#options.MyStyle">MyStyle</A>.
+                This was done for better shaped titlebars. You may have <A href="MyStyle.html#options.MyStyle">MyStyle</A>
+                to be completely transparent shape, while <A href="MyFrame.html#options.TitleBackground">TitleBackground</A> some
+                non-transparent image, and that will provide better visibility
+                for the titlebar <A href="asimagexml.html#text">text</A>.</P>
+
+<PRE>
+<A href="MyFrame.html#options.MyFrame">MyFrame</A> &quot;name&quot;
+        <A href="MyFrame.html#options.Inherit">Inherit</A>     &quot;name&quot;]
+    #traditional form :
+        [<A href="MyFrame.html#options.North">North</A>       ]
+	[<A href="MyFrame.html#options.East">East</A>        ]
+        [<A href="MyFrame.html#options.South">South</A>       ]
+	[<A href="MyFrame.html#options.West">West</A>        ]
+        [<A href="MyFrame.html#options.NorthEast">NorthEast</A>   ]
+        [<A href="MyFrame.html#options.NorthWest">NorthWest</A>   ]
+        [<A href="MyFrame.html#options.SouthEast">SouthEast</A>   ]
+	[<A href="MyFrame.html#options.SouthWest">SouthWest</A>   ]
+    #alternative form :
+	[<A href="MyFrame.html#options.Side">Side</A>        <A href="MyFrame.html#options.North">North</A>|<A href="MyFrame.html#options.South">South</A>|<A href="MyFrame.html#options.East">East</A>|<A href="MyFrame.html#options.West">West</A>|Any []] 
+	<A href="asimagexml.html#if">if</A> pixmap is ommited - empty <A href="asimagexml.html#bevel">bevel</A> will be drawn
+        [<A href="MyFrame.html#options.NoSide">NoSide</A>      <A href="MyFrame.html#options.North">North</A>|<A href="MyFrame.html#options.South">South</A>|<A href="MyFrame.html#options.East">East</A>|<A href="MyFrame.html#options.West">West</A>|Any]
+        [<A href="MyFrame.html#options.Corner">Corner</A>      <A href="MyFrame.html#options.NorthEast">NorthEast</A>|<A href="MyFrame.html#options.SouthEast">SouthEast</A>|<A href="MyFrame.html#options.NorthWest">NorthWest</A>|<A href="MyFrame.html#options.SouthWest">SouthWest</A>|Any ] 
+	<A href="asimagexml.html#if">if</A> pixmap is ommited - empty <A href="asimagexml.html#bevel">bevel</A> will be drawn
+        [<A href="MyFrame.html#options.NoCorner">NoCorner</A>    <A href="MyFrame.html#options.NorthEast">NorthEast</A>|<A href="MyFrame.html#options.SouthEast">SouthEast</A>|<A href="MyFrame.html#options.NorthWest">NorthWest</A>|<A href="MyFrame.html#options.SouthWest">SouthWest</A>|Any]
+    #new settings :
+        [<A href="MyFrame.html#options.TitleUnfocusedStyle">TitleUnfocusedStyle</A>   ]
+        [<A href="MyFrame.html#options.TitleFocusedStyle">TitleFocusedStyle</A>     ]
+        [<A href="MyFrame.html#options.TitleStickyStyle">TitleStickyStyle</A>      ]
+        [<A href="MyFrame.html#options.FrameUnfocusedStyle">FrameUnfocusedStyle</A>   ]
+        [<A href="MyFrame.html#options.FrameFocusedStyle">FrameFocusedStyle</A>     ]
+        [<A href="MyFrame.html#options.FrameStickyStyle">FrameStickyStyle</A>      ]
+        [<A href="MyFrame.html#options.TitleBackground">TitleBackground</A>       ] 
+	    gets overlayed over <A href="asimagexml.html#background">background</A> and under the <A href="asimagexml.html#text">text</A>
+        [<A href="MyFrame.html#options.LeftBtnBackground">LeftBtnBackground</A>     ]
+	    gets overlayed over <A href="asimagexml.html#background">background</A> and under the left block of buttons
+        [<A href="MyFrame.html#options.LeftSpacerBackground">LeftSpacerBackground</A>  ]
+	    gets overlayed over <A href="asimagexml.html#background">background</A> between left block of buttons and <A href="asimagexml.html#text">text</A> label
+        [<A href="MyFrame.html#options.RightSpacerBackground">RightSpacerBackground</A> ] 
+	    gets overlayed over <A href="asimagexml.html#background">background</A> between right block of buttons and <A href="asimagexml.html#text">text</A> label
+        [<A href="MyFrame.html#options.RightBtnBackground">RightBtnBackground</A>    ] 
+	    gets overlayed over <A href="asimagexml.html#background">background</A> and under the right block of buttons
+
+    #additional attributes :
+	[<A href="MyFrame.html#options.SideSize">SideSize</A>        <A href="MyFrame.html#options.North">North</A>|<A href="MyFrame.html#options.South">South</A>|<A href="MyFrame.html#options.East">East</A>|<A href="MyFrame.html#options.West">West</A>|Any </PRE></UL>
+
+
+<p><A href="preface.html">Preface</A>&nbsp;&nbsp;<A href="visualselect.html">Introduction</A>&nbsp;&nbsp;<A href="index.html">Topic index</A>&nbsp;&nbsp;<A href="Glossary.html">Glossary</A>&nbsp;&nbsp;<A href="#page_top">Back to Top</A>
+<hr>
+<p><FONT face="Verdana, Arial, Helvetica, sans-serif" size="-2">AfterStep version 2.2.11</a></FONT>
+</body>
+</html>

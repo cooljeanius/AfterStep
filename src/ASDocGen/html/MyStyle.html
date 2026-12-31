@@ -1,0 +1,463 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head><meta http-equiv="content-type" content="text/html; charset=ISO-8859-1">
+<title>Look MyStyle definition</title>
+<style type="text/css">
+	<!--
+
+	body {
+        	margin-top: 5px;
+		background-repeat: repeat;
+	}
+
+	.copy {
+		margin-top: 10px;
+        	margin-left: 4%;
+        	margin-right: 4%;
+	}
+
+	.copy a:link, .copy a:visited {
+        	color:#0FF;
+        	text-decoration:none
+	}
+
+	.copy a:active, .copy a:hover {
+        	color:#FC3;
+        	text-decoration:underline
+	}
+
+	.copy2 {
+		margin-top: 10px;
+        	margin-left: 0;
+        	margin-right: 0;
+	}
+
+	.copy2 a:link, .copy a:visited {
+        	color:#0FF;
+        	text-decoration:none
+	}
+
+	.copy2 a:active, .copy a:hover {
+        	color:#FC3;
+        	text-decoration:underline
+	}
+
+	p.codeBlock {
+		background: #444444;
+		padding: 1em;
+		margin-left: 4em;
+		font-family:Tahoma, Arial, Verdana, Helvetica;
+		font-size:14px;
+	}
+	.container {
+		padding: -1em;
+		margin-left: 0em;
+		margin-right: 1em;
+		width: 100%;
+		background: #ccc;
+		border: 1px solid #000;
+		font-size:13px;
+	}
+	p.dense {
+		text-align: justify;
+		margin-top: 0em;
+		padding: 0em;
+		line-height: 110%;
+	}			       
+	p.sect_header
+	{
+    		background-color: #dddddd;
+    		color: #000000;
+    		text-align: right;
+    		font-size: 11pt;
+	}
+	p.refsect_header
+	{
+    		text-align: left;
+    		font-size: 14px;
+		line-height: 90%;
+	}
+	dl.dense {
+		padding: 0;
+		margin: 0;
+		font-size:14px;
+	}
+	ul.dense {
+	}
+	li.dense {
+		line-height: 110%;
+	}
+	dt.dense {
+		line-height: 110%;
+		text-align: bottom;
+	}
+	dd.dense {
+		font-size:14px;
+	}
+	-->
+</style>
+
+</head>
+<body>
+<A name="page_top"></A>
+<A href="preface.html">Preface</A>&nbsp;&nbsp;<A href="visualselect.html">Introduction</A>&nbsp;&nbsp;<A href="index.html">Topic index</A>&nbsp;&nbsp;<A href="Glossary.html">Glossary</A><p>
+<h1>Look MyStyle definition</h1><font size=4>defines combination of color, font, style, background to be used together</font><hr>
+
+<A NAME="related"><UL>
+ </A>
+<A href="Look.html">Look</A>
+ 
+<A href="Align.html">Alignment flags</A>
+ 
+<A href="Bevel.html">Bevel flags</A>
+ 
+<A href="MyBackground.html">MyBackground</A>
+ 
+<A href="MyFrame.html">MyFrame</A>
+ <A href="MyStyle.html#options.MyStyle">MyStyle</A>
+ 
+<A href="SupportedHints.html">Suported hints</A>
+ 
+<A href="TbarLayout.html">Titlebar layout</A>
+</UL>
+
+
+
+
+<UL><LI><A NAME="options"></A><h3>CONFIGURATION OPTIONS :</h3>
+<DL>
+
+<A NAME="options.BackColor">
+</A><DT class="dense"><B><A href="MyStyle.html#options.BackColor">BackColor</A> <I>color</I></B></DT>
+      <DD class="dense">
+<P class="dense">Specifies the <A href="asimagexml.html#background">background</A> <A href="asimagexml.html#color">color</A> associated with this style. 
+<I>color</I> is a <A href="asimagexml.html#color">color</A> definition in one of the 
+<A href="ColorScheme.html#color_values">color formats</A> supported by AfterStep.
+</P><P class="dense">
+<A href="MyStyle.html#options.BackColor">BackColor</A> is also used to calculate <A href="asimagexml.html#bevel">bevel</A> colors used to draw a border around a widget.
+</P>
+	</DD>
+
+
+<A NAME="options.BackGradient">
+</A><DT class="dense"><B><A href="MyStyle.html#options.BackGradient">BackGradient</A> <I>type</I> <I>from</I> <I>to</I></B></DT>
+      <DD class="dense">
+<P class="dense">Specifies that a <A href="asimagexml.html#gradient">gradient</A> should be used as a <A href="asimagexml.html#background">background</A> instead of a
+<A href="asimagexml.html#solid">solid</A> <A href="asimagexml.html#color">color</A>. The <A href="asimagexml.html#gradient">gradient</A> colors start at <I>from</I> and end at <I>to</I>.
+<I>from</I> and <I>to</I> 
+are <A href="asimagexml.html#color">color</A> definition in one of the supported 
+<A href="ColorScheme.html#color_values">color formats</A>. 
+If <A href="asimagexml.html#gradient">gradient</A> includes at least one transparent <A href="asimagexml.html#color">color</A> ( <A href="ColorScheme.html#color_values.alpha">alpha</A> value <A href="asimagexml.html#set">set</A> to be below FF ), <A href="asimagexml.html#gradient">gradient</A> will be <A href="ColorScheme.html#color_values.alpha">alpha</A>-blended over the
+root <A href="asimagexml.html#background">background</A> image.
+<I>type</I>
+can be 1, 2, 3, 4, or 5:</P>
+
+<PRE>
+1: Wharf-style diagonal <A href="asimagexml.html#gradient">gradient</A>
+2: Horizontal from top to bottom
+3: Horizontal from top/bottom to center
+4: Vertical from left to right
+5: Vertical from left/right to center
+6: <A href="Align.html#options.Top">Top</A>-<A href="Align.html#options.Left">Left</A> to <A href="Align.html#options.Bottom">Bottom</A> <A href="Align.html#options.Right">Right</A> diagonal ( same as 1 )
+7: <A href="Align.html#options.Bottom">Bottom</A>-<A href="Align.html#options.Left">Left</A> to <A href="Align.html#options.Top">Top</A>-<A href="Align.html#options.Right">Right</A> diagonal
+8: Vertical <A href="Align.html#options.Top">Top</A> to <A href="Align.html#options.Bottom">Bottom</A> ( same as 2 )
+9: Horizontal <A href="Align.html#options.Left">Left</A> to <A href="Align.html#options.Right">Right</A> ( same as 4 )
+</PRE>
+	</DD>
+
+
+<A NAME="options.BackMultiGradient">
+</A><DT class="dense"><B><A href="MyStyle.html#options.BackMultiGradient">BackMultiGradient</A> <I>type</I> <I>offset1</I> <I>color1</I> ... <I>offsetN</I> <I> colorN</I></B></DT>
+      <DD class="dense">
+<P class="dense">Specifies that a <A href="asimagexml.html#gradient">gradient</A> should be used as a <A href="asimagexml.html#background">background</A> instead of a
+<A href="asimagexml.html#solid">solid</A> <A href="asimagexml.html#color">color</A>. The <A href="asimagexml.html#gradient">gradient</A> colors start at <I>color1</I> and end at
+<I>colorN</I>. Each <A href="asimagexml.html#color">color</A> has an <I>offset</I> associated with it. The
+<I>offset</I> is a number between 0.0 and 1.0, and specifies where in
+the <A href="asimagexml.html#gradient">gradient</A> the colors are to be placed.  The colors are in one of the 
+<A href="ColorScheme.html#color_values">color formats</A> supported by AfterStep.
+At least two colors must be given. 
+If <A href="asimagexml.html#gradient">gradient</A> includes at least one transparent <A href="asimagexml.html#color">color</A> ( <A href="ColorScheme.html#color_values.alpha">alpha</A> value <A href="asimagexml.html#set">set</A> to be below FF ), <A href="asimagexml.html#gradient">gradient</A> will be <A href="ColorScheme.html#color_values.alpha">alpha</A>-blended over the
+root <A href="asimagexml.html#background">background</A> image.
+The offsets are non-decreasing numbers between 0.0 and 1.0. If the first offset is not
+0.0, it will be <A href="asimagexml.html#set">set</A> to 0.0. If the last offset is not 1.0, it will be
+<A href="asimagexml.html#set">set</A> to 1.0. <I>type</I> may be any of the following:</P>
+
+<PRE>
+6: <A href="Align.html#options.Top">Top</A>-<A href="Align.html#options.Left">Left</A> to <A href="Align.html#options.Bottom">Bottom</A> <A href="Align.html#options.Right">Right</A> diagonal
+7: <A href="Align.html#options.Bottom">Bottom</A>-<A href="Align.html#options.Left">Left</A> to <A href="Align.html#options.Top">Top</A>-<A href="Align.html#options.Right">Right</A> diagonal
+8: Vertical <A href="Align.html#options.Top">Top</A> to <A href="Align.html#options.Bottom">Bottom</A>
+9: Horizontal <A href="Align.html#options.Left">Left</A> to <A href="Align.html#options.Right">Right</A>
+</PRE>
+	</DD>
+
+
+<A NAME="options.BackPixmap">
+</A><DT class="dense"><B><A href="MyStyle.html#options.BackPixmap">BackPixmap</A> <I>type</I> <I>pixmap_name|color_name</I></B></DT>
+      <DD class="dense">
+<P class="dense">Specifies that a pixmap should be used as a <A href="asimagexml.html#background">background</A> instead of a
+<A href="asimagexml.html#solid">solid</A> <A href="asimagexml.html#color">color</A>. This option has two forms, depending on the value of <I>type</I> :
+</P> 
+<P class="dense">
+If <I>type</I> is 125, 126, 127, 128, 130-144, 150-164
+- the second parameter, <I>pixmap_name</I>
+must be the name of an image file which can be found in <I>PixmapPath</I>. 
+</P> 
+<P class="dense">
+If <I>type</I> is 129 or 149 the root pixmap (desktop
+background) will be used, and the optional second parameter must be a
+<A href="asimagexml.html#color">color</A> with which the root pixmap will be shaded/tinted.  
+</P> 
+<P class="dense">
+Depending on the value of <I>type</I> AfterStep will render pixmap in many different ways :
+
+<DL class="dense">
+<DT class="dense"><B>125</B></DT><DD class="dense">
+Image is SCALED to the size of the widget, and its opacity is used to <A href="asimagexml.html#set">set</A> the shape of the widget/window decoration, 
+achieving non-rectangular window effect.
+</DD>
+<DT class="dense"><B>126</B></DT><DD class="dense">
+Image is TILED to the size of the widget, and its opacity is used to <A href="asimagexml.html#set">set</A> the shape of the widget/window decoration, 
+achieving non-rectangular window effect.
+</DD>
+<DT class="dense"><B>127</B></DT><DD class="dense">
+Image is SCALED to the size of the widget.
+</DD>
+<DT class="dense"><B>128</B></DT><DD class="dense">
+Image is Tiled to the size of the image.
+</DD>
+<DT class="dense"><B>129</B></DT><DD class="dense">
+Underlying desktop <A href="asimagexml.html#background">background</A> is tinted/shaded with the <A href="asimagexml.html#color">color</A> specified with the second parameter.
+</DD>
+<DT class="dense"><B>130</B></DT><DD class="dense">
+Underlying desktop <A href="asimagexml.html#background">background</A> is combined with tiled image, using &quot;allanon&quot; method - taking average of pixel values.
+</DD>
+<DT class="dense"><B>131</B></DT><DD class="dense">
+Underlying desktop <A href="asimagexml.html#background">background</A> is <A href="ColorScheme.html#color_values.alpha">alpha</A>-blended with tiled image.
+</DD>
+<DT class="dense"><B>132</B></DT><DD class="dense">
+Underlying desktop <A href="asimagexml.html#background">background</A> is tinted using pixel values of the tiled image, as a tint values on per-pixel basis.
+</DD>
+<DT class="dense"><B>133</B></DT><DD class="dense">
+Each pixel of underlying desktop <A href="asimagexml.html#background">background</A> has value of tiled image's pixel added to it.
+</DD>
+<DT class="dense"><B>134</B></DT><DD class="dense">
+Each pixel of underlying desktop <A href="asimagexml.html#background">background</A> has value of tiled image's pixel subtracted from it.
+</DD>
+<DT class="dense"><B>135</B></DT><DD class="dense">
+Result consists of pixels representing absolute value of difference between underlying desktop <A href="asimagexml.html#background">background</A> and tiled image.
+</DD>
+<DT class="dense"><B>136</B></DT><DD class="dense">
+Underlying desktop <A href="asimagexml.html#background">background</A> is darkened using luminocity of the tiled image's pixels.
+</DD>
+<DT class="dense"><B>137</B></DT><DD class="dense">
+Underlying desktop <A href="asimagexml.html#background">background</A> is lightened using luminocity of the tiled image's pixels.
+</DD>
+<DT class="dense"><B>138</B></DT><DD class="dense">
+Underlying desktop <A href="asimagexml.html#background">background</A> is &quot;screened&quot; by the tiled image.
+</DD>
+<DT class="dense"><B>139</B></DT><DD class="dense">
+Underlying desktop <A href="asimagexml.html#background">background</A> is &quot;overlayed&quot; by the tiled image.
+</DD>
+<DT class="dense"><B>140</B></DT><DD class="dense">
+Underlying desktop <A href="asimagexml.html#background">background</A>'s <A href="ColorScheme.html#image_hues.hue_rotation">hue</A> is substituted with the <A href="ColorScheme.html#image_hues.hue_rotation">hue</A> of the tiled image.
+</DD>
+<DT class="dense"><B>141</B></DT><DD class="dense">
+Underlying desktop <A href="asimagexml.html#background">background</A>'s saturation is substituted with the saturation of the tiled image.
+</DD>
+<DT class="dense"><B>142</B></DT><DD class="dense">
+Underlying desktop <A href="asimagexml.html#background">background</A>'s value (in HSV colorspace) is substituted with the value of the tiled image.
+</DD>
+<DT class="dense"><B>143</B></DT><DD class="dense">
+Underlying desktop <A href="asimagexml.html#background">background</A> is &quot;colorized&quot; by the tiled image.
+</DD>
+<DT class="dense"><B>144</B></DT><DD class="dense">
+Underlying desktop <A href="asimagexml.html#background">background</A> is &quot;dissipated&quot; by the tiled image.
+</DD>
+
+<DT class="dense"><B>149</B></DT><DD class="dense">
+Underlying desktop <A href="asimagexml.html#background">background</A> is tinted/shaded with the <A href="asimagexml.html#color">color</A> specified with the second parameter.
+It differs from 129 so that desktop <A href="asimagexml.html#background">background</A> could be both darkened and brightened. If tint <A href="asimagexml.html#color">color</A>
+channel is greater the 7F (127 decimal) - then respective channel of <A href="asimagexml.html#background">background</A> will be brightened.
+</DD>
+
+<DT class="dense"><B>150 - 164</B></DT><DD class="dense">
+Same as 130-144 but specified image is scaled to the size of the widget.
+</DD>
+</DL></P></DD>
+
+<A NAME="options.BlurSize">
+	</A><DT class="dense"><B>BlurSize</B></DT>
+	<DD class="dense">
+		<P class="dense">FIXME: add proper description here.</P>
+	</DD>
+
+
+
+<A NAME="options.DrawTextBackground">
+</A><DT class="dense"><B><A href="MyStyle.html#options.DrawTextBackground">DrawTextBackground</A> [<I>0|1</I>]</B></DT>
+      <DD class="dense">
+<P class="dense">Specifies that the area behind <A href="asimagexml.html#text">text</A> drawn in this style should be cleared
+to <I>BackColor</I>.  The argument is optional.  If the argument is 0,
+this option is turned off; <A href="asimagexml.html#if">if</A> it is omitted or is nonzero, the option is
+turned on.</P>
+	</DD>
+
+
+<A NAME="options.Font">
+</A><DT class="dense"><B><A href="MyStyle.html#options.Font">Font</A> <I>font</I></B></DT>
+      <DD class="dense">
+<P class="dense">Specifies the font associated with this style. 
+<I>font</I> copuld beeither a standard X11 font definition, or a filename of the TrueType font that could be found in <A href="Base.html#options.FontPath">FontPath</A>.
+To specify the size of the TrueType font - use format like that : FontName.ttf-<A href="Functions.html#options.Size">Size</A>. </P>
+		<P class="dense"> <B>Example : </B> <div class="container">
+		<PRE>
+	<A href="MyStyle.html#options.Font">Font</A>  DefaultSans.ttf-14</PRE>		
+		</div><br></p>
+	</DD>
+
+
+<A NAME="options.ForeColor">
+</A><DT class="dense"><B><A href="MyStyle.html#options.ForeColor">ForeColor</A> <I>color</I></B></DT>
+      <DD class="dense">
+<P class="dense">Specifies the <A href="asimagexml.html#text">text</A> <A href="asimagexml.html#color">color</A> associated with this style. 
+<I>color</I>is <A href="asimagexml.html#color">color</A> definition in one of the 
+<A href="ColorScheme.html#color_values">color formats</A> supported by AfterStep.
+</P>
+	</DD>
+
+
+<A NAME="options.Inherit">
+</A><DT class="dense"><B><A href="MyFrame.html#options.Inherit">Inherit</A> &quot;<I>style_name</I>&quot;</B></DT>
+      <DD class="dense">
+<P class="dense">Specifies a <I>MyStyle</I> to inherit options from. Options from
+<I>style_name</I> will override previously specified options for this
+style. <I>Inherit</I> is a good way to <A href="asimagexml.html#save">save</A> memory and network bandwidth
+<A href="asimagexml.html#if">if</A> the same <I>BackPixmap</I> is used for several styles, as the pixmap
+will only be loaded for the inherited style.</P>
+	</DD>
+
+
+<A NAME="options.MyStyle">
+</A><DT class="dense"><B><A href="MyStyle.html#options.MyStyle">MyStyle</A> &quot;<I>style_name</I>&quot;</B></DT>
+  <DT class="dense"><B>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<I>style_option</I></B></DT>
+  <DT class="dense"><B>~MyStyle</B></DT>
+  <DD class="dense">
+<P class="dense">Specifies the beginning of a look style definition. The style can be
+referred to later by <I>style_name</I>. <I>~MyStyle</I> ends a look style
+definition.</P>
+	</DD>
+
+
+
+<A NAME="options.Overlay">
+	</A><DT class="dense"><B>Overlay</B></DT>
+	<DD class="dense">
+		<P class="dense">FIXME: add proper description here.</P>
+	</DD>
+
+
+<A NAME="options.SliceXEnd">
+	</A><DT class="dense"><B><A href="MyStyle.html#options.SliceXEnd">SliceXEnd</A> <I>val</I></B></DT>
+	<DD class="dense">
+		<P class="dense">When used with scalable <A href="MyStyle.html#options.BackPixmap">BackPixmap</A> it will make image sliced instead scaled.
+Which means that its borders will remain unchanged, but center part will get tiled to fill empty space. <A href="MyStyle.html#options.SliceXEnd">SliceXEnd</A> is the left edge of the right border.</P>
+	</DD>
+
+
+<A NAME="options.SliceXStart">
+	</A><DT class="dense"><B><A href="MyStyle.html#options.SliceXStart">SliceXStart</A> <I>val</I></B></DT>
+	<DD class="dense">
+		<P class="dense">When used with scalable <A href="MyStyle.html#options.BackPixmap">BackPixmap</A> it will make image sliced instead scaled.
+Which means that its borders will remain unchanged, but center part will get tiled to fill empty space. <A href="MyStyle.html#options.SliceXStart">SliceXStart</A> is the width of the left border.</P>
+	</DD>
+
+
+<A NAME="options.SliceYEnd">
+	</A><DT class="dense"><B><A href="MyStyle.html#options.SliceYEnd">SliceYEnd</A> <I>val</I></B></DT>
+	<DD class="dense">
+		<P class="dense">When used with scalable <A href="MyStyle.html#options.BackPixmap">BackPixmap</A> it will make image sliced instead scaled.
+Which means that its borders will remain unchanged, but center part will get tiled to fill empty space. <A href="MyStyle.html#options.SliceYEnd">SliceYEnd</A> is the top edge of the bottom border.</P>
+	</DD>
+
+
+<A NAME="options.SliceYStart">
+	</A><DT class="dense"><B><A href="MyStyle.html#options.SliceYStart">SliceYStart</A> <I>val</I></B></DT>
+	<DD class="dense">
+		<P class="dense">When used with scalable <A href="MyStyle.html#options.BackPixmap">BackPixmap</A> it will make image sliced instead scaled.
+Which means that its borders will remain unchanged, but center part will get tiled to fill empty space. <A href="MyStyle.html#options.SliceYStart">SliceYStart</A> is the height of the top border.</P>
+	</DD>
+
+
+<A NAME="options.TextStyle">
+</A><DT class="dense"><B><A href="MyStyle.html#options.TextStyle">TextStyle</A> <I>style</I></B></DT>
+      <DD class="dense">
+<P class="dense">Specifies the <A href="asimagexml.html#text">text</A> <I>style</I> associated with this style. <I>style</I>
+can be 0, 1, or 2:</P>
+
+<PRE>
+0: normal <A href="asimagexml.html#text">text</A>
+1: embossed 3D <A href="asimagexml.html#text">text</A>
+2: sunken 3D <A href="asimagexml.html#text">text</A>
+3: <A href="asimagexml.html#text">text</A> has shade above the <A href="asimagexml.html#text">text</A>
+4: <A href="asimagexml.html#text">text</A> has shade below the <A href="asimagexml.html#text">text</A>
+5: thick embossed 3D <A href="asimagexml.html#text">text</A>
+6: thick sunken 3D <A href="asimagexml.html#text">text</A>
+7: <A href="asimagexml.html#text">text</A> is outlined with contrasting <A href="asimagexml.html#color">color</A> on upper edge of a glyph.
+8: <A href="asimagexml.html#text">text</A> is outlined with contrasting <A href="asimagexml.html#color">color</A> on bottom edge of a glyph.
+9: <A href="asimagexml.html#text">text</A> is outlined with contrasting <A href="asimagexml.html#color">color</A> all around a glyph.
+</PRE>
+	</DD>
+
+
+</DL></P></LI>
+</UL>
+
+<A NAME="overview"><UL>
+</A>
+<A NAME="description"><LI><p class="refsect_header"><B>DESCRIPTION</B></p></A>
+<P class="dense"><A href="MyStyle.html#options.MyStyle">MyStyle</A> 's are the means to define how widgets (menu items, titlebars, wharf buttons, Pager desktops, etc. )
+should be rendered. It defines widget's <A href="asimagexml.html#background">background</A> (solid <A href="asimagexml.html#color">color</A>, <A href="asimagexml.html#gradient">gradient</A>, textured image and/or semitransparent texture), 
+shape - making widget non-rectangular, <A href="asimagexml.html#text">text</A> font, <A href="asimagexml.html#text">text</A> 3D style, widget's border <A href="asimagexml.html#bevel">bevel</A> colors.
+</P><P class="dense">
+All the GUI  elements are rendered using consistent approach in every module and every part of the AfterStep. 
+Interface is build from so called TBars. 
+TBar is rectangular area that may be focused(hilited) or unfocused and pressed or unpressed.
+</P>
+
+<A NAME="harmonious_colors"><UL><p class="refsect_header"><B>TBAR STRUCTURE</B></p></A>
+<P class="dense">
+Each TBar has the following structure :
+</P><P class="dense">
+- the <A href="asimagexml.html#background">background</A> of the TBar, which is defined by <A href="MyStyle.html#options.MyStyle">MyStyle</A> and state of the bar - there are two MyStyles assigned to each TBar - one
+for focused and one for unfocused state.
+</P><P class="dense">
+- tiles of the TBar. Tiles are smaller features that gets arranged inside the bar according to its size, alignment, position and order. 
+Tiles could be static icons ( cannot be pressed );
+blocks of buttons - each having two shapes - pressed and normal;
+Text labels; Empty space tiles.
+There could be upto 256 tiles, each residing on one of the cells in 8x8 grid. 
+Several tiles could reside in single cell, in  which case they get superimposed on top of each other.
+</P><P class="dense">               
+- <A href="asimagexml.html#bevel">bevel</A> of the TBar. When TBar is rendered all of its tiles are superimposed on top of its <A href="asimagexml.html#background">background</A>, and resulting image will have a 3D <A href="asimagexml.html#bevel">bevel</A> drawn on it, using colors from same <A href="MyStyle.html#options.MyStyle">MyStyle</A> as used for <A href="asimagexml.html#background">background</A>. 
+<A href="Wharf.html#options.Bevel">Bevel</A> could be switched off partially or entirely. 
+Respective configuration options has been added where appropriate. 
+When TBar is pressed - its <A href="asimagexml.html#bevel">bevel</A> is inverted.
+</P>
+</UL>
+
+<A NAME="harmonious_colors"><UL><p class="refsect_header"><B>TBAR RENDERING</B></p></A>
+<P class="dense">               
+When TBar is rendered all of its elements gets superimposed on top of each other using one of 13 blending methods supported by
+libAfterImage, with default being simple alphablending. 
+See <A href="MyFrame.html#options.MyFrame">MyFrame</A> configuration for more details. This is refrred to as &quot;Composition Method&quot;.
+</P>
+</UL>
+</LI>
+</UL>
+
+
+<p><A href="preface.html">Preface</A>&nbsp;&nbsp;<A href="visualselect.html">Introduction</A>&nbsp;&nbsp;<A href="index.html">Topic index</A>&nbsp;&nbsp;<A href="Glossary.html">Glossary</A>&nbsp;&nbsp;<A href="#page_top">Back to Top</A>
+<hr>
+<p><FONT face="Verdana, Arial, Helvetica, sans-serif" size="-2">AfterStep version 2.2.11</a></FONT>
+</body>
+</html>

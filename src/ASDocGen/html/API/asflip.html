@@ -1,0 +1,306 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head><meta http-equiv="content-type" content="text/html; charset=ISO-8859-1">
+<title>AFTERImage example 6: Image rotation</title>
+<style type="text/css">
+	<!--
+
+	body {
+        	margin-top: 5px;
+		background-repeat: repeat;
+	}
+
+	.copy {
+		margin-top: 10px;
+        	margin-left: 4%;
+        	margin-right: 4%;
+	}
+
+	.copy a:link, .copy a:visited {
+        	color:#0FF;
+        	text-decoration:none
+	}
+
+	.copy a:active, .copy a:hover {
+        	color:#FC3;
+        	text-decoration:underline
+	}
+
+	.copy2 {
+		margin-top: 10px;
+        	margin-left: 0;
+        	margin-right: 0;
+	}
+
+	.copy2 a:link, .copy a:visited {
+        	color:#0FF;
+        	text-decoration:none
+	}
+
+	.copy2 a:active, .copy a:hover {
+        	color:#FC3;
+        	text-decoration:underline
+	}
+
+	p.codeBlock {
+		background: #444444;
+		padding: 1em;
+		margin-left: 4em;
+		font-family:Tahoma, Arial, Verdana, Helvetica;
+		font-size:14px;
+	}
+	.container {
+		padding: -1em;
+		margin-left: 0em;
+		margin-right: 1em;
+		width: 100%;
+		background: #ccc;
+		border: 1px solid #000;
+		font-size:13px;
+	}
+	p.dense {
+		text-align: justify;
+		margin-top: 0em;
+		padding: 0em;
+		line-height: 110%;
+	}			       
+	p.sect_header
+	{
+    		background-color: #dddddd;
+    		color: #000000;
+    		text-align: right;
+    		font-size: 11pt;
+	}
+	p.refsect_header
+	{
+    		text-align: left;
+    		font-size: 14px;
+		line-height: 90%;
+	}
+	dl.dense {
+		padding: 0;
+		margin: 0;
+		font-size:14px;
+	}
+	ul.dense {
+	}
+	li.dense {
+		line-height: 110%;
+	}
+	dt.dense {
+		line-height: 110%;
+		text-align: bottom;
+	}
+	dd.dense {
+		font-size:14px;
+	}
+	-->
+</style>
+
+</head>
+<body>
+<A name="page_top"></A>
+<A href="../preface.html">Preface</A>&nbsp;&nbsp;<A href="../visualselect.html">Introduction</A>&nbsp;&nbsp;<A href="../index.html">Main index</A>&nbsp;&nbsp;<A href="index.html">API Topic index</A>&nbsp;&nbsp;<A href="Glossary.html">API Glossary</A><p>
+<h1>AFTERImage example 6: Image rotation</h1><font size=4>demonstrates flipping image in 90 degree increments</font><hr>
+
+<A NAME="libAfterImage/tutorials/ASFlip"><UL><p class="sect_header"><B>libAfterImage/tutorials/ASFlip</B></p></A><LI><p class="refsect_header"><B>NAME</B></p>
+<A NAME="ASFlip"></A><B>ASFlip</B><P class="dense"></P></LI><LI><p class="refsect_header"><B>SYNOPSIS</B></p><PRE><A href="afterimage.html#libAfterImage">libAfterImage</A> application for image rotation.
+</PRE></LI><LI><p class="refsect_header"><B>DESCRIPTION</B></p><PRE>New steps described in this tutorial are :
+<A href="asflip.html#ASFlip">ASFlip</A>.1. Flip <A href="blender.html#value_scanlines()">value</A>.
+<A href="asflip.html#ASFlip">ASFlip</A>.2. Rotating <A href="asimage.html#ASImage">ASImage</A>.
+</PRE></LI><LI><p class="refsect_header"><B>SEE ALSO</B></p><PRE>Tutorial 1: <A href="asview.html#ASView">ASView</A>  - explanation of basic steps needed to use
+                      <A href="afterimage.html#libAfterImage">libAfterImage</A> and some other simple things.
+Tutorial 2: <A href="asscale.html#ASScale">ASScale</A> - image scaling basics.
+Tutorial 3: <A href="astile.html#ASTile">ASTile</A>  - image tiling and tinting.
+Tutorial 4: <A href="asmerge.html#ASMerge">ASMerge</A> - scaling and blending of arbitrary number of
+                      images.
+Tutorial 5: <A href="asgrad.html#ASGrad">ASGrad</A>  - drawing multipoint linear gradients.
+</PRE></LI><LI><p class="refsect_header"><B>SOURCE</B></p><P class="dense"><div class="container"><PRE>
+
+#include &quot;../afterbase.h&quot;
+#include &quot;../afterimage.h&quot;
+#include &quot;common.h&quot;
+
+void usage()
+{
+    printf( &quot;Usage: asflip [-h]|[[-f <A href="asimage.html#flip_gradient()">flip</A>]|[-m vertical] &quot;
+            &quot;[-g geom] image]&quot;);
+    printf( &quot;\nWhere: image - is image filename\n&quot;);
+    printf( &quot;       <A href="asimage.html#flip_gradient()">flip</A>  - rotation angle in degrees. &quot;
+            &quot;90, 180 and 270 degrees supported\n&quot;);
+    printf( &quot;       geom  - source image is tiled using this geometry, &quot;
+            &quot;prior to rotation\n&quot;);
+    printf( &quot;       vertical - 1 - <A href="asimagexml.html#mirror">mirror</A> image in vertical direction, &quot;
+            &quot;0 - horizontal\n&quot;);
+}
+
+int main(int argc, char* argv[])
+{
+    Display *dpy = NULL;
+    <A href="asvisual.html#ASVisual">ASVisual</A> *asv ;
+    int <A href="blender.html#screen_scanlines()">screen</A> = 0 , depth = 0 ;
+    char *image_file = &quot;rose512.jpg&quot; ;
+    int <A href="asimage.html#flip_gradient()">flip</A> = FLIP_VERTICAL;
+    Bool vertical = False, <A href="asimagexml.html#mirror">mirror</A> = False ;
+    int tile_x, tile_y, geom_flags = 0;
+    unsigned int tile_width, tile_height ;
+    <A href="asimage.html#ASImage">ASImage</A> *im = NULL;
+    <A href="asimage.html#ASImage">ASImage</A> *flipped_im = NULL ;
+
+    /* see <A href="asview.html#ASView">ASView</A>.1 : */
+    set_application_name( argv[0] );
+
+    if( argc &gt; 1 )
+    {
+        int i = 1 ;
+        if( strcmp( argv[1], &quot;-h&quot; ) == 0 )
+        {
+            usage();
+            return 0;
+        }
+        for( i = 1 ; i &lt; argc ; i++ )
+        {
+            if( argv[i][0] == '-' &amp;&amp; i &lt; argc-1 )
+            {
+                switch(argv[i][1])
+                {
+                    case 'm' :
+                        <A href="asimagexml.html#mirror">mirror</A> = True;
+                        vertical = atoi(argv[i+1]) ;
+                        break ;
+                    case 'f' :          /* see <A href="asflip.html#ASFlip">ASFlip</A>.1 */
+                        <A href="asimagexml.html#mirror">mirror</A> = False;
+                        <A href="asimage.html#flip_gradient()">flip</A> = atoi(argv[i+1])/90 ;
+                        break ;
+                    case 'g' :          /* see <A href="astile.html#ASTile">ASTile</A>.2 : */
+                        geom_flags = XParseGeometry( argv[i+1],
+                                                     &amp;tile_x, &amp;tile_y,
+                                                     &amp;tile_width,
+                                                     &amp;tile_height );
+                        break ;
+                }
+                ++i ;
+            }else
+                image_file = argv[i] ;
+        }
+    }else
+        usage();
+
+#ifndef X_DISPLAY_MISSING
+    dpy = XOpenDisplay(NULL);
+    _XA_WM_DELETE_WINDOW = XInternAtom( dpy, &quot;WM_DELETE_WINDOW&quot;, False);
+    <A href="blender.html#screen_scanlines()">screen</A> = DefaultScreen(dpy);
+    depth = DefaultDepth( dpy, <A href="blender.html#screen_scanlines()">screen</A> );
+#endif
+    /* see <A href="asview.html#ASView">ASView</A>.2 : */
+    im = file2ASImage( image_file, 0xFFFFFFFF, SCREEN_GAMMA, 0, getenv(&quot;IMAGE_PATH&quot;), NULL );
+    if( im == NULL )
+        return 1;
+
+    /* Making sure tiling geometry is sane : */
+    if( !get_flags(geom_flags, XValue ) )
+        tile_x = 0 ;
+    if( !get_flags(geom_flags, YValue ) )
+        tile_y = 0 ;
+    if( !get_flags(geom_flags, WidthValue ) )
+    {
+        if( !<A href="asimagexml.html#mirror">mirror</A> )
+            tile_width = (get_flags(flip,FLIP_VERTICAL))?
+                            im-&gt;height:im-&gt;width ;
+        else
+            tile_width = im-&gt;width ;
+    }
+    if( !get_flags(geom_flags, HeightValue ) )
+    {
+        if( !<A href="asimagexml.html#mirror">mirror</A> )
+            tile_height = (get_flags(flip,FLIP_VERTICAL))?
+                            im-&gt;width:im-&gt;height;
+        else
+            tile_height = im-&gt;height ;
+    }
+    printf( &quot;%s: tiling image \&quot;%s\&quot; to %dx%d%+d%+d and then &quot;
+            &quot;flipping it by %d degrees\n&quot;,
+            get_application_name(), image_file,
+            tile_width, tile_height,tile_x, tile_y, <A href="asimage.html#flip_gradient()">flip</A>*90 );
+
+    /* see <A href="asview.html#ASView">ASView</A>.3 : */
+    asv = create_asvisual( dpy, <A href="blender.html#screen_scanlines()">screen</A>, depth, NULL );
+
+    /* see <A href="asflip.html#ASFlip">ASFlip</A>.2 : */
+    if( !<A href="asimagexml.html#mirror">mirror</A> )
+        flipped_im = flip_asimage(  asv, im,
+                                    tile_x, tile_y,
+                                    tile_width, tile_height,
+                                    <A href="asimage.html#flip_gradient()">flip</A>,
+                                    ASA_ASImage, 0, 
+                                    ASIMAGE_QUALITY_DEFAULT );
+    else
+        flipped_im = mirror_asimage(asv, im,
+                                    tile_x, tile_y,
+                                    tile_width, tile_height,
+                                    vertical,
+                                    ASA_ASImage, 0, 
+                                    ASIMAGE_QUALITY_DEFAULT );
+    destroy_asimage( &amp;im );
+
+    if( flipped_im )
+    {
+#ifndef X_DISPLAY_MISSING
+        /* see <A href="asview.html#ASView">ASView</A>.4 : */
+        Window w = create_top_level_window( asv, DefaultRootWindow(dpy), 
+                                            32, 32,
+                                            tile_width, tile_height, 
+                                            1, 0, NULL,
+                                            &quot;<A href="asflip.html#ASFlip">ASFlip</A>&quot;, image_file );
+        if( w != None )
+        {
+            Pixmap p ;
+
+            XMapRaised   (dpy, w);
+            /* see <A href="asview.html#ASView">ASView</A>.5 : */
+            p = asimage2pixmap( asv, DefaultRootWindow(dpy), flipped_im,
+                                NULL, True );
+            destroy_asimage( &amp;flipped_im );
+            /* see common.c: set_window_background_and_free() : */
+            p = set_window_background_and_free( w, p );
+            /* see common.c: wait_closedown() : */
+        }
+        wait_closedown(w);
+        dpy = NULL;
+#else
+        /* writing result into the file */
+        ASImage2file( flipped_im, NULL, &quot;asflip.jpg&quot;, ASIT_Jpeg, NULL );
+        destroy_asimage( &amp;flipped_im );
+#endif
+    }
+    return 0 ;
+}
+</PRE></div><br></p></LI>
+<A NAME="libAfterImage/tutorials/ASFlip.1 [6.1]"><UL><p class="sect_header"><B>libAfterImage/tutorials/ASFlip.1 [6.1]</B></p></A><LI><p class="refsect_header"><B>SYNOPSIS</B></p><PRE>Step 1. Flip <A href="blender.html#value_scanlines()">value</A>.
+</PRE></LI><LI><p class="refsect_header"><B>DESCRIPTION</B></p><PRE><A href="afterimage.html#libAfterImage">libAfterImage</A> provides facility for rotating images in 90 degree
+increments - flipping essentially. Accordingly <A href="asimage.html#flip_gradient()">flip</A> parameter could
+have 4 values - 0, -90, -180, -270 degrees.
+</PRE></LI><LI><p class="refsect_header"><B>EXAMPLE</B></p><PRE>    <A href="asimage.html#flip_gradient()">flip</A> = atoi(argv[2])/90;
+</PRE></LI><LI><p class="refsect_header"><B>SEE ALSO</B></p><PRE><A href="asimage.html#flip_gradient()">flip</A>
+</PRE></LI></UL>
+<A NAME="libAfterImage/tutorials/ASFlip.2 [6.2]"><UL><p class="sect_header"><B>libAfterImage/tutorials/ASFlip.2 [6.2]</B></p></A><LI><p class="refsect_header"><B>SYNOPSIS</B></p><PRE>Step 2. Flipping <A href="asimage.html#ASImage">ASImage</A>.
+</PRE></LI><LI><p class="refsect_header"><B>DESCRIPTION</B></p><PRE>Flipping can actually be combined with offset and tiling. Original
+image gets tiled to suplied rectangle, and then gets rotated to
+requested degree.
+</PRE></LI><LI><p class="refsect_header"><B>EXAMPLE</B></p><PRE>    flipped_im = flip_asimage(asv, im,
+                                  tile_x, tile_y,
+                                  tile_width, tile_height,
+                                  <A href="asimage.html#flip_gradient()">flip</A>,
+                                  ASA_XImage,0, 
+                                  ASIMAGE_QUALITY_DEFAULT );
+        destroy_asimage( &amp;im );
+</PRE></LI><LI><p class="refsect_header"><B>NOTES</B></p><PRE>As far as we need to render rotated image right away - we <A href="asimagexml.html#set">set</A> to_xim
+parameter to True, so that image will be rotated into XImage. Right
+after rotation is done - we can <A href="asvisual.html#destroy_asvisual()">destroy</A> original image.
+</PRE></LI><LI><p class="refsect_header"><B>SEE ALSO</B></p><PRE>flip_asimage()
+</PRE></LI></UL></UL>
+<p><A href="preface.html">Preface</A>&nbsp;&nbsp;<A href="visualselect.html">Introduction</A>&nbsp;&nbsp;<A href="index.html">Topic index</A>&nbsp;&nbsp;<A href="Glossary.html">Glossary</A>&nbsp;&nbsp;<A href="#page_top">Back to Top</A>
+<hr>
+<p><FONT face="Verdana, Arial, Helvetica, sans-serif" size="-2">AfterStep version 2.2.11</a></FONT>
+</body>
+</html>

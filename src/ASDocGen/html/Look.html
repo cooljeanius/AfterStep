@@ -1,0 +1,843 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head><meta http-equiv="content-type" content="text/html; charset=ISO-8859-1">
+<title>Look</title>
+<style type="text/css">
+	<!--
+
+	body {
+        	margin-top: 5px;
+		background-repeat: repeat;
+	}
+
+	.copy {
+		margin-top: 10px;
+        	margin-left: 4%;
+        	margin-right: 4%;
+	}
+
+	.copy a:link, .copy a:visited {
+        	color:#0FF;
+        	text-decoration:none
+	}
+
+	.copy a:active, .copy a:hover {
+        	color:#FC3;
+        	text-decoration:underline
+	}
+
+	.copy2 {
+		margin-top: 10px;
+        	margin-left: 0;
+        	margin-right: 0;
+	}
+
+	.copy2 a:link, .copy a:visited {
+        	color:#0FF;
+        	text-decoration:none
+	}
+
+	.copy2 a:active, .copy a:hover {
+        	color:#FC3;
+        	text-decoration:underline
+	}
+
+	p.codeBlock {
+		background: #444444;
+		padding: 1em;
+		margin-left: 4em;
+		font-family:Tahoma, Arial, Verdana, Helvetica;
+		font-size:14px;
+	}
+	.container {
+		padding: -1em;
+		margin-left: 0em;
+		margin-right: 1em;
+		width: 100%;
+		background: #ccc;
+		border: 1px solid #000;
+		font-size:13px;
+	}
+	p.dense {
+		text-align: justify;
+		margin-top: 0em;
+		padding: 0em;
+		line-height: 110%;
+	}			       
+	p.sect_header
+	{
+    		background-color: #dddddd;
+    		color: #000000;
+    		text-align: right;
+    		font-size: 11pt;
+	}
+	p.refsect_header
+	{
+    		text-align: left;
+    		font-size: 14px;
+		line-height: 90%;
+	}
+	dl.dense {
+		padding: 0;
+		margin: 0;
+		font-size:14px;
+	}
+	ul.dense {
+	}
+	li.dense {
+		line-height: 110%;
+	}
+	dt.dense {
+		line-height: 110%;
+		text-align: bottom;
+	}
+	dd.dense {
+		font-size:14px;
+	}
+	-->
+</style>
+
+</head>
+<body>
+<A name="page_top"></A>
+<A href="preface.html">Preface</A>&nbsp;&nbsp;<A href="visualselect.html">Introduction</A>&nbsp;&nbsp;<A href="index.html">Topic index</A>&nbsp;&nbsp;<A href="Glossary.html">Glossary</A><p>
+<h1>Look</h1><font size=4>AfterStep look</font><hr>
+
+<A NAME="related"><UL>
+ Look
+ </A>
+<A href="Align.html">Alignment flags</A>
+ 
+<A href="Bevel.html">Bevel flags</A>
+ 
+<A href="MyBackground.html">MyBackground</A>
+ 
+<A href="MyFrame.html">MyFrame</A>
+ 
+<A href="MyStyle.html">MyStyle</A>
+ 
+<A href="SupportedHints.html">Suported hints</A>
+ 
+<A href="TbarLayout.html">Titlebar layout</A>
+</UL>
+
+
+
+
+<UL><LI><A NAME="options"></A><h3>CONFIGURATION OPTIONS :</h3>
+<DL>
+
+<A NAME="options.ButtonAlign">
+	</A><DT class="dense"><B>ButtonAlign</B></DT>
+	<DD class="dense">
+		<P class="dense">FIXME: add proper description here.</P>
+		<P class="dense">See Also: 
+<A href="Align.html#synopsis">Look Alignment flags</A> for further details.</P>
+	</DD>
+
+
+<A NAME="options.ButtonBevel">
+	</A><DT class="dense"><B>ButtonBevel</B></DT>
+	<DD class="dense">
+		<P class="dense">Specifies the <A href="asimagexml.html#bevel">bevel</A> to be drawn around iconified windows.</P>
+		<P class="dense">See Also: 
+<A href="Bevel.html#synopsis">Look Bevel flags</A> for further details.</P>
+	</DD>
+
+
+
+<A NAME="options.ButtonIconSpacing">
+	</A><DT class="dense"><B>ButtonIconSpacing</B></DT>
+	<DD class="dense">
+		<P class="dense">FIXME: add proper description here.</P>
+	</DD>
+
+
+
+
+<A NAME="options.ButtonSize">
+</A><DT class="dense"><B><A href="Look.html#options.ButtonSize">ButtonSize</A> <I>width</I> <I>height</I></B></DT>
+	<DD class="dense">
+		<P class="dense">Specifies the size of iconified windows.  Every iconified window
+		button will be exactly width pixels wide and height pixels high.
+		This includes titles drawn at the  top,  but  not  the  separate
+		title window created by <A href="Look.html#options.SeparateButtonTitle">SeparateButtonTitle</A>.  If either width or
+		height is less than one, that dimension will not be fixed.   The
+		default is <A href="Look.html#options.ButtonSize">ButtonSize</A> 0 0</P>
+	</DD>
+
+
+
+
+<A NAME="options.CursorBack">
+	</A><DT class="dense"><B>CursorBack</B></DT>
+	<DD class="dense">
+		<P class="dense">use with <A href="Look.html#options.CursorFore">CursorFore</A> setting to adjust <A href="asimagexml.html#color">color</A> of the mouse
+		cursor.</P>
+	</DD>
+
+
+<A NAME="options.CursorFore">
+	</A><DT class="dense"><B>CursorFore</B></DT>
+	<DD class="dense">
+		<P class="dense">use with <A href="Look.html#options.CursorBack">CursorBack</A> setting to adjust <A href="asimagexml.html#color">color</A> of the mouse
+		cursor.</P>
+	</DD>
+
+
+<A NAME="options.DefaultFrame">
+	</A><DT class="dense"><B><A href="Look.html#options.DefaultFrame">DefaultFrame</A> <I>&quot;name&quot;</I></B></DT>
+	<DD class="dense">
+		<P class="dense"><A href="MyFrame.html#options.MyFrame">MyFrame</A> to use as default for all windows.
+		Note: <A href="asimagexml.html#if">if</A> you want a different framing for any window,
+		you need to specify it in the  database  file using the <A href="ASDatabaseEntry.html#options.Frame">Frame</A>
+		keyword.</P>
+	</DD>
+
+
+<A NAME="options.DefaultStyle">
+	</A><DT class="dense"><B><A href="Look.html#options.DefaultStyle">DefaultStyle</A> <I>&quot;style_name&quot;</I></B></DT>
+	<DD class="dense">
+		<P class="dense">Specifies the <A href="MyStyle.html#options.MyStyle">MyStyle</A> to use when no style has been specifically
+		defined for a given  situation. Note that <A href="asimagexml.html#if">if</A> a style named
+		&quot;default&quot; has been defined and <A href="Look.html#options.DefaultStyle">DefaultStyle</A> has not, the
+		&quot;default&quot; style will be used as the default.</P>
+	</DD>
+
+
+<A NAME="options.DeskBack">
+	</A><DT class="dense"><B><A href="Look.html#options.DeskBack">DeskBack</A> <I>desk# &quot;name&quot;</I></B></DT>
+	<DD class="dense">
+		<P class="dense">Specifies  what <A href="asimagexml.html#background">background</A> to use for desk#. &quot;name&quot;
+		can be either  image  filename  in  double-quotes,  or  the name
+		of <A href="asimagexml.html#background">background</A> definition (see <A href="MyBackground.html#options.MyBackground">MyBackground</A> definition for details).</P>
+	</DD>
+
+
+<A NAME="options.DontAnimateBackground">
+	</A><DT class="dense"><B>DontAnimateBackground</B></DT>
+	<DD class="dense">
+		<P class="dense">disables non-blocking root <A href="asimagexml.html#background">background</A> changing of
+		full-screen backgrounds, that looks like slow animation. This is recommended
+		for fast machines.</P>
+	</DD>
+
+
+<A NAME="options.DontDrawBackground">
+	</A><DT class="dense"><B>DontDrawBackground</B></DT>
+	<DD class="dense">
+	    <P class="dense">If specified, will not display <A href="asimagexml.html#background">background</A> image, use this with xearth or xfishtank.</P> 
+	</DD>
+
+
+<A NAME="options.DrawMenuBorders">
+	</A><DT class="dense"><B><A href="Look.html#options.DrawMenuBorders">DrawMenuBorders</A> <I>0|1|2</I></B></DT>
+	<DD class="dense">
+		<P class="dense">Specifies  the  look  of the (start)menu.  Using 0 will draw the
+		menu with no border on either the menu label or menu  item  por-
+		tions.   Using  1  will draw a border around each menu label and
+		around the menu item.  Using 2 will drawn a  border  around  the
+		menu label and the entire menu item list.  The border colors are
+		calculated from the <A href="MyStyle.html#options.BackColor">BackColor</A> under  <A href="MyStyle.html#options.MyStyle">MyStyle</A>  menu_item  of  the
+		look.name.  The &quot;hilight&quot; (top &amp; left) <A href="asimagexml.html#color">color</A> is one half lighter
+		than the <A href="MyStyle.html#options.BackColor">BackColor</A> <A href="asimagexml.html#color">color</A> and the &quot;shadow&quot; (bottom  &amp;  right)  is
+		one  half  darker  than  the  <A href="MyStyle.html#options.BackColor">BackColor</A> <A href="asimagexml.html#color">color</A>.  If the <A href="MyStyle.html#options.BackColor">BackColor</A>
+		<A href="asimagexml.html#color">color</A> is black, the <A href="asimagexml.html#color">color</A> grey is used.</P>
+	</DD>
+
+
+<A NAME="options.FWindowStyle">
+	</A><DT class="dense"><B><A href="Look.html#options.FWindowStyle">FWindowStyle</A> <I>&quot;style_name&quot;</I></B></DT>
+	<DD class="dense">
+		<P class="dense">Specifies the <A href="MyStyle.html#options.MyStyle">MyStyle</A> to use for the focused window decorations.</P>
+	</DD>
+
+
+
+
+
+<A NAME="options.IconBox">
+	</A><DT class="dense"><B><A href="Look.html#options.IconBox">IconBox</A> <I>left top right bottom</I></B></DT>
+	<DD class="dense">
+		<P class="dense">Specifies a region of the screen in  which  to  place  iconified
+		windows.  Up to four icon boxes can be defined. If an <A href="Look.html#options.IconBox">IconBox</A> is
+		provided, icons will automatically be placed in them, <A href="asimagexml.html#if">if</A>  possible.
+		Otherwise, they will be placed in the upper left corner of
+		the screen. Each time a window is  iconified,  a  new  place  is
+		found for it, unless the icon has been moved manually. An available
+		space is searched for from left to right, then top to  bottom.
+		Icons  will  not  be  automatically placed on top of other
+		icons, but they may be placed underneath application windows  <A href="asimagexml.html#if">if</A>
+		<A href="Feel.html#options.StubbornIconPlacement">StubbornIconPlacement</A>  has  not been specified. If left or right
+		is negative, then AfterStep will add the screen width to it.  If
+		top  or  bottom  is negative, then AfterStep will add the screen
+		height to it. Note that -0 is not parsed as the right or  bottom
+		pixel  on  the screen. <A href="MyBackground.html#options.Use">Use</A> -1 instead. The <A href="Look.html#options.IconBox">IconBox</A> will normally
+		be filled from left to right, then top to bottom.   However,  <A href="asimagexml.html#if">if</A>
+		the right edge of the <A href="Look.html#options.IconBox">IconBox</A> is closer to the right edge of the
+		screen than the left edge of the <A href="Look.html#options.IconBox">IconBox</A> is to the left edge  of
+		the  screen,  then  it will be filled from right to left.  Similarly
+		for top to bottom.  For example, &quot;2 2 -1 -1&quot;  will  result
+		in  an  <A href="Look.html#options.IconBox">IconBox</A>  which  fills from right to left, then bottom to
+		top.</P>
+	</DD>
+
+
+
+<A NAME="options.IconsGrowVertically">
+	</A><DT class="dense"><B>IconsGrowVertically</B></DT>
+	<DD class="dense">
+		<P class="dense">Specifies that the Iconbox(es) should be filled vertically first.</P>
+	</DD>
+
+
+<A NAME="options.KillBackgroundThreshold">
+	</A><DT class="dense"><B><A href="Look.html#options.KillBackgroundThreshold">KillBackgroundThreshold</A> <I>size</I></B></DT>
+	<DD class="dense">
+		<P class="dense">Here size is the maximum number of pixels in root
+		<A href="asimagexml.html#background">background</A> image. If image is bigger that this - it will be
+		unloaded from memory when desktop is switched and image is no
+		longer in use. <A href="MyBackground.html#options.Use">Use</A> it on systems with low memory.</P>
+	</DD>
+
+
+<A NAME="options.MArrowPixmap">
+	</A><DT class="dense"><B><A href="Look.html#options.MArrowPixmap">MArrowPixmap</A> <I>pixmap_name</I></B></DT>
+	<DD class="dense">
+		<P class="dense">Specifies a pixmap to use as  the  submenu  indicator  in  popup
+		menus.</P>
+	</DD>
+
+
+
+
+
+
+
+<A NAME="options.MenuBalloonBorderHilite">
+	</A><DT class="dense"><B>MenuBalloonBorderHilite</B></DT>
+	<DD class="dense">
+		<P class="dense">FIXME: add proper description here.</P>
+		<P class="dense">See Also: 
+<A href="Bevel.html#synopsis">Look Bevel flags</A> for further details.</P>
+	</DD>
+
+
+<A NAME="options.MenuBalloonCloseDelay">
+	</A><DT class="dense"><B>MenuBalloonCloseDelay</B></DT>
+	<DD class="dense">
+		<P class="dense">FIXME: add proper description here.</P>
+	</DD>
+
+
+<A NAME="options.MenuBalloonDelay">
+	</A><DT class="dense"><B>MenuBalloonDelay</B></DT>
+	<DD class="dense">
+		<P class="dense">FIXME: add proper description here.</P>
+	</DD>
+
+
+<A NAME="options.MenuBalloonStyle">
+	</A><DT class="dense"><B>MenuBalloonStyle</B></DT>
+	<DD class="dense">
+		<P class="dense">FIXME: add proper description here.</P>
+	</DD>
+
+
+<A NAME="options.MenuBalloonTextPaddingX">
+	</A><DT class="dense"><B>MenuBalloonTextPaddingX</B></DT>
+	<DD class="dense">
+		<P class="dense">FIXME: add proper description here.</P>
+	</DD>
+
+
+<A NAME="options.MenuBalloonTextPaddingY">
+	</A><DT class="dense"><B>MenuBalloonTextPaddingY</B></DT>
+	<DD class="dense">
+		<P class="dense">FIXME: add proper description here.</P>
+	</DD>
+
+
+<A NAME="options.MenuBalloonXOffset">
+	</A><DT class="dense"><B>MenuBalloonXOffset</B></DT>
+	<DD class="dense">
+		<P class="dense">FIXME: add proper description here.</P>
+	</DD>
+
+
+<A NAME="options.MenuBalloonYOffset">
+	</A><DT class="dense"><B>MenuBalloonYOffset</B></DT>
+	<DD class="dense">
+		<P class="dense">FIXME: add proper description here.</P>
+	</DD>
+
+
+<A NAME="options.MenuBalloons">
+	</A><DT class="dense"><B>MenuBalloons</B></DT>
+	<DD class="dense">
+		<P class="dense">FIXME: add proper description here.</P>
+	</DD>
+
+
+
+
+
+
+
+<A NAME="options.MenuHiTitleStyle">
+	</A><DT class="dense"><B><A href="Look.html#options.MenuHiTitleStyle">MenuHiTitleStyle</A> <I>&quot;style_name&quot;</I></B></DT>
+	<DD class="dense">
+		<P class="dense">AfterStep now allows you to specify a <A href="MyStyle.html#options.MyStyle">MyStyle</A> to be used
+		for the titlebar of the currently hilighted menu. AS soon as the menu goes out
+		of focus its titlebar will be rendered using <A href="Look.html#options.MenuTitleStyle">MenuTitleStyle</A>.</P>
+	</DD>
+
+
+<A NAME="options.MenuHiliteCompositionMethod">
+	</A><DT class="dense"><B><A href="Look.html#options.MenuHiliteCompositionMethod">MenuHiliteCompositionMethod</A> <I>130-145</I></B></DT>
+	<DD class="dense">
+		<P class="dense">This is a funny feature - try it and see how you like different
+                values :) If you use shades of grey for your item <A href="asimagexml.html#text">text</A> - you
+                may not see any difference for some of this values.</P>
+	</DD>
+
+
+<A NAME="options.MenuHiliteStyle">
+	</A><DT class="dense"><B><A href="Look.html#options.MenuHiliteStyle">MenuHiliteStyle</A> <I>&quot;style_name&quot;</I></B></DT>
+	<DD class="dense">
+		<P class="dense">Specifies the <A href="MyStyle.html#options.MyStyle">MyStyle</A> to use for hilighted menu items.</P>
+	</DD>
+
+
+<A NAME="options.MenuItemCompositionMethod">
+	</A><DT class="dense"><B><A href="Look.html#options.MenuItemCompositionMethod">MenuItemCompositionMethod</A> <I>130-145</I></B></DT>
+	<DD class="dense">
+		<P class="dense">This is a funny feature - try it and see how you like different
+                values :) If you use shades of grey for your item <A href="asimagexml.html#text">text</A> - you
+                may not see any difference for some of this values.</P>
+	</DD>
+
+
+<A NAME="options.MenuItemStyle">
+	</A><DT class="dense"><B><A href="Look.html#options.MenuItemStyle">MenuItemStyle</A> <I>&quot;style_name&quot;</I></B></DT>
+	<DD class="dense">
+		<P class="dense">Specifies the <A href="MyStyle.html#options.MyStyle">MyStyle</A> to use for menu items.</P>
+	</DD>
+
+
+<A NAME="options.MenuMiniPixmaps">
+	</A><DT class="dense"><B><A href="Look.html#options.MenuMiniPixmaps">MenuMiniPixmaps</A> <I>minis</I></B></DT>
+	<DD class="dense">
+		<P class="dense">Specifies  whether  mini pixmaps should be included in menus. If
+		minis is 0, mini pixmaps are not included. If minis is  1,  mini
+		pixmaps  are  included. Note that mini pixmaps will not be added
+		to menus until the next time menus are updated. Mini pixmaps can
+		cause AS to take much longer to load over a network.</P>
+	</DD>
+
+
+<A NAME="options.MenuNoBalloons">
+	</A><DT class="dense"><B>MenuNoBalloons</B></DT>
+	<DD class="dense">
+		<P class="dense">FIXME: add proper description here.</P>
+	</DD>
+
+
+<A NAME="options.MenuPinOn">
+	</A><DT class="dense"><B><A href="Look.html#options.MenuPinOn">MenuPinOn</A> <I>pixmap_name</I></B></DT>
+	<DD class="dense">
+		<P class="dense"><A href="Look.html#options.MenuPinOn">MenuPinOn</A> is deprecated and AfterStep will reinterpret
+                it, and it will create new <A href="Look.html#options.TitleButton">TitleButton</A> using last unused
+                <A href="Look.html#options.TitleButton">TitleButton</A> context. It will then assign <A href="Functions.html#options.PinMenu">PinMenu</A> function to
+                this button. This button will only be shown on titlebars
+                belonging to menu windows. This button behaves just like any
+                other <A href="Look.html#options.TitleButton">TitleButton</A> - for example you can use <A href="Look.html#options.TitleButtonOrder">TitleButtonOrder</A> to
+                specify where it should go. Problem is you may not know what
+                context AfterStep had choosen for it. The better way would be
+                to explicitely define <A href="Look.html#options.TitleButton">TitleButton</A>, and assign <A href="Functions.html#options.PinMenu">PinMenu</A> to it in
+                your feel.</P>
+	</DD>
+
+
+
+
+<A NAME="options.MenuStippleCompositionMethod">
+	</A><DT class="dense"><B><A href="Look.html#options.MenuStippleCompositionMethod">MenuStippleCompositionMethod</A> <I>130-145</I></B></DT>
+	<DD class="dense">
+		<P class="dense">This is a funny feature - try it and see how you like different
+                values :) If you use shades of grey for your item <A href="asimagexml.html#text">text</A> - you
+                may not see any difference for some of this values.</P>
+	</DD>
+
+
+<A NAME="options.MenuStippleStyle">
+	</A><DT class="dense"><B><A href="Look.html#options.MenuStippleStyle">MenuStippleStyle</A> <I>&quot;style_name&quot;</I></B></DT>
+	<DD class="dense">
+		<P class="dense">Specifies the <A href="MyStyle.html#options.MyStyle">MyStyle</A> to use for stippled menu items.</P>
+	</DD>
+
+
+<A NAME="options.MenuSubItemStyle">
+	</A><DT class="dense"><B><A href="Look.html#options.MenuSubItemStyle">MenuSubItemStyle</A> <I>&quot;style_name&quot;</I></B></DT>
+	<DD class="dense">
+		<P class="dense">AfterStep now includes this new feature: when you select
+		an item from the menu - this item will be marked as recently used,
+		and next time the menu is opened it will show all the recently used
+		items from its SUBMENU. For exmaple you do :
+</P><P class="dense">
+		Menu-&gt;Applications-&gt;rxvt
+</P><P class="dense">
+		Next time you <A href="WharfSounds.html#options.open_folder">open</A> the Main menu, it will display rxvt just under
+		the &quot;Applications&quot; item with some offset.
+</P><P class="dense">
+		It looks much better when this subitems are shown with
+		different (smaller ) font. To achive that - specify a <A href="MyStyle.html#options.MyStyle">MyStyle</A>
+		with asmaller font using the <A href="Look.html#options.MenuSubItemStyle">MenuSubItemStyle</A> option in your look
+		file.
+</P><P class="dense">
+		This feature could be turned off or altered by using the
+		<A href="Feel.html#options.RecentSubmenuItems">RecentSubmenuItems</A> option in your feel file: <A href="asimagexml.html#set">set</A> it to 0 to
+		disable this feature.</P>
+	</DD>
+
+
+
+<A NAME="options.MenuTitleStyle">
+	</A><DT class="dense"><B><A href="Look.html#options.MenuTitleStyle">MenuTitleStyle</A> <I>&quot;style_name&quot;</I></B></DT>
+	<DD class="dense">
+		<P class="dense">Specifies the <A href="MyStyle.html#options.MyStyle">MyStyle</A> to use for menu titles.</P>
+	</DD>
+
+
+<A NAME="options.MinipixmapSize">
+	</A><DT class="dense"><B><A href="Look.html#options.MinipixmapSize">MinipixmapSize</A> <I>x y</I></B></DT>
+	<DD class="dense">
+		<P class="dense">Changes the default maximum <A href="Functions.html#options.MiniPixmap">MiniPixmap</A> size (24x24) to a user-specified value.</P>
+		<P class="dense">See Also: <A href="Functions.html#options.MiniPixmap">MiniPixmap</A>, <A href="Look.html#options.MenuMiniPixmaps">MenuMiniPixmaps</A>.</P>
+	</DD>
+
+
+<A NAME="options.MyBackground">
+	</A><DT class="dense"><B><A href="MyBackground.html#options.MyBackground">MyBackground</A> <I>&quot;background_name&quot;</I></B></DT>
+	<DD class="dense">
+		<P class="dense">Specifies a <A href="asimagexml.html#background">background</A> definition. Please note that only desktops can have different backgrounds
+		- the viewports inside of a desktop are limited to the same <A href="asimagexml.html#background">background</A>.</P>
+		<P class="dense">See Also: 
+<A href="MyBackground.html#synopsis">MyBackground definition</A> for further details.</P>
+	</DD>
+
+
+<A NAME="options.MyFrame">
+	</A><DT class="dense"><B><A href="MyFrame.html#options.MyFrame">MyFrame</A> <I>&quot;frame_name&quot;</I></B></DT>
+	<DD class="dense">
+		<P class="dense">Specifies a frame definition (window decor in general)  and is covered in the <A href="MyFrame.html#options.MyFrame">MyFrame</A> section of the documentation.
+		Please also note that window decor can be defined on a per window basis <A href="asimagexml.html#if">if</A> needed in the database.</P>
+		<P class="dense">See Also: 
+<A href="MyFrame.html#synopsis">MyFrame definition</A> for further details.</P>
+	</DD>
+
+
+<A NAME="options.MyStyle">
+	</A><DT class="dense"><B><A href="MyStyle.html#options.MyStyle">MyStyle</A> <I>&quot;style_name&quot;</I></B></DT>
+	<DD class="dense">
+		<P class="dense">Specifies a <A href="MyStyle.html#options.MyStyle">MyStyle</A> definition (which covers <A href="asimagexml.html#text">text</A> and/or gradients and/or <A href="asimagexml.html#background">background</A> pixmaps),
+		which can later be reused and is covered in the <A href="MyStyle.html#options.MyStyle">MyStyle</A> section of the documentation.</P>
+		<P class="dense">See Also: 
+<A href="MyStyle.html#synopsis">MyStyle definition</A> for further details.</P>
+	</DD>
+
+
+<A NAME="options.ResizeMoveGeometry">
+	</A><DT class="dense"><B><A href="Look.html#options.ResizeMoveGeometry">ResizeMoveGeometry</A> <I>geom</I></B></DT>
+	<DD class="dense">
+		<P class="dense">Specifies the location of the resize/move window. If this option
+		is not specified, the move/resize window will be centered on the
+		screen.  geom may be any one of the following:</P>
+		<PRE>
+		++: upper-left corner
+		-+: upper-right corner
+		+-: lower-left corner
+		--: lower-right corner
+		</PRE>
+	</DD>
+
+
+<A NAME="options.RubberBand">
+	</A><DT class="dense"><B>RubberBand</B></DT>
+	<DD class="dense">
+		<P class="dense">Specifies the <A href="Look.html#options.RubberBand">RubberBand</A> type to use  when  moving  or  resizing
+		non-opaque windows.  There are 3 styles:
+
+		0: the window is represented as a number of rectangles
+		1: one rectangle the size of the window
+		2: one crossed-out rectangle the size of the window.</P>
+	</DD>
+
+
+
+
+<A NAME="options.SWindowStyle">
+	</A><DT class="dense"><B><A href="Look.html#options.SWindowStyle">SWindowStyle</A> <I>&quot;style_name&quot;</I></B></DT>
+	<DD class="dense">
+		<P class="dense">Specifies the <A href="MyStyle.html#options.MyStyle">MyStyle</A> to use for the sticky window  decorations.</P>
+	</DD>
+
+
+<A NAME="options.SeparateButtonTitle">
+	</A><DT class="dense"><B><A href="Look.html#options.SeparateButtonTitle">SeparateButtonTitle</A> <I>0|1</I></B></DT>
+	<DD class="dense">
+		<P class="dense">Specifies  where  iconified  window  titles should be drawn.  If
+              it is 0, the title will be drawn at the top of the icon.   If
+              it  is 1, the title will be drawn in a separate window at the
+              below the icon.  The default value  is 1.</P>
+	</DD>
+
+
+<A NAME="options.StartMenuSortMode">
+	</A><DT class="dense"><B><A href="Look.html#options.StartMenuSortMode">StartMenuSortMode</A> <I>number</I></B></DT>
+	<DD class="dense">
+		<P class="dense">Sort start menu entries by...
+		1=alphabetical order, 0=date</P>
+	</DD>
+
+
+
+
+
+
+<A NAME="options.SupportedHints">
+	</A><DT class="dense"><B>SupportedHints</B></DT>
+	<DD class="dense">
+		<P class="dense">FIXME: add proper description here.</P>
+		<P class="dense">See Also: 
+<A href="SupportedHints.html#synopsis">Supported hints list</A> for further details.</P>
+	</DD>
+
+
+
+
+<A NAME="options.TitleButton">
+  </A><DT class="dense"><B><A href="Look.html#options.TitleButton">TitleButton</A> <I>button unclicked_image clicked_image</I></B></DT>
+  <DD class="dense">
+<P class="dense"><I>button</I> defines the button location number from 1 to 10 in the following
+layout: [1] [3] [5] [7] [9] (title) [10] [8] [6] [4] [2].</P>
+
+<P class="dense"><I>unclicked_image</I> is the bitmap or pixmap to be used during the static
+state of the associated buton location.</P>
+
+<P class="dense"><I>clicked_image</I> is the bitmap or pixmap to be used during a clicked
+state of the associated button location.</P>
+	</DD>
+
+
+<A NAME="options.TitleButtonBalloonBorderHilite">
+	</A><DT class="dense"><B><A href="Look.html#options.TitleButtonBalloonBorderHilite">TitleButtonBalloonBorderHilite</A> <I><A href="Align.html#options.None">None</A>|[<A href="Align.html#options.Left">Left</A>,<A href="Align.html#options.Top">Top</A>,<A href="Align.html#options.Right">Right</A>,<A href="Align.html#options.Bottom">Bottom</A>,<A href="Bevel.html#options.Extra">Extra</A>,NoOutline</I></B></DT>
+	<DD class="dense">
+		<P class="dense">Defines <A href="asimagexml.html#bevel">bevel</A> to be drawn around balloons - replaces <A href="ASDatabaseEntry.html#options.BorderWidth">BorderWidth</A> setting.</P>
+		<P class="dense">See Also: 
+<A href="Bevel.html#synopsis">Bevel flags</A> for further details.</P>
+	</DD>
+
+
+<A NAME="options.TitleButtonBalloonCloseDelay">
+	</A><DT class="dense"><B><A href="Look.html#options.TitleButtonBalloonCloseDelay">TitleButtonBalloonCloseDelay</A> <I>milliseconds</I></B></DT>
+	<DD class="dense">
+		<P class="dense">FIXME: add proper description here.</P>
+	</DD>
+
+
+<A NAME="options.TitleButtonBalloonDelay">
+	</A><DT class="dense"><B><A href="Look.html#options.TitleButtonBalloonDelay">TitleButtonBalloonDelay</A> <I>milliseconds</I></B></DT>
+	<DD class="dense">
+		<P class="dense">Determines delay between when balloon is shown and before it disapears.</P>
+	</DD>
+
+
+<A NAME="options.TitleButtonBalloonStyle">
+	</A><DT class="dense"><B><A href="Look.html#options.TitleButtonBalloonStyle">TitleButtonBalloonStyle</A> <I>&quot;mystyle_name&quot;</I></B></DT>
+	<DD class="dense">
+		<P class="dense"><A href="MyStyle.html#options.MyStyle">MyStyle</A> to be used to draw balloon. Note that balloons could be
+             shaped (BackPixmap 125 and 126 ).</P>
+	</DD>
+
+
+<A NAME="options.TitleButtonBalloonTextPaddingX">
+	</A><DT class="dense"><B>TitleButtonBalloonTextPaddingX</B></DT>
+	<DD class="dense">
+		<P class="dense">FIXME: add proper description here.</P>
+	</DD>
+
+
+<A NAME="options.TitleButtonBalloonTextPaddingY">
+	</A><DT class="dense"><B>TitleButtonBalloonTextPaddingY</B></DT>
+	<DD class="dense">
+		<P class="dense">FIXME: add proper description here.</P>
+	</DD>
+
+
+<A NAME="options.TitleButtonBalloonXOffset">
+	</A><DT class="dense"><B><A href="Look.html#options.TitleButtonBalloonXOffset">TitleButtonBalloonXOffset</A> <I>offset</I></B></DT>
+	<DD class="dense">
+		<P class="dense">Specifies the horizontal offset (in pixels) to use when displaying balloons.</P>
+	</DD>
+
+
+<A NAME="options.TitleButtonBalloonYOffset">
+	</A><DT class="dense"><B><A href="Look.html#options.TitleButtonBalloonYOffset">TitleButtonBalloonYOffset</A> <I>offset</I></B></DT>
+	<DD class="dense">
+		<P class="dense">Specifies the horizontal offset (in pixels) to use when displaying balloons.</P>
+	</DD>
+
+
+<A NAME="options.TitleButtonBalloons">
+	</A><DT class="dense"><B>TitleButtonBalloons</B></DT>
+	<DD class="dense">
+		<P class="dense">Turns on displaying of balloons for buttons in the titlebar.</P>
+	</DD>
+
+
+<A NAME="options.TitleButtonNoBalloons">
+	</A><DT class="dense"><B>TitleButtonNoBalloons</B></DT>
+	<DD class="dense">
+		<P class="dense">FIXME: add proper description here.</P>
+	</DD>
+
+
+<A NAME="options.TitleButtonOrder">
+	</A><DT class="dense"><B><A href="Look.html#options.TitleButtonOrder">TitleButtonOrder</A> <I>context_sequence</I></B></DT>
+	<DD class="dense">
+		<P class="dense">Determines layout of the titlebar. Default is 13579t08642.</P>
+	</DD>
+
+
+<A NAME="options.TitleButtonSpacing">
+	</A><DT class="dense"><B><A href="Look.html#options.TitleButtonSpacing">TitleButtonSpacing</A> <I>number</I></B></DT>
+	<DD class="dense">
+		<P class="dense">Specifies  how  much  space  (in pixels) to put between each button of the titlebar.</P>
+	</DD>
+
+
+<A NAME="options.TitleButtonSpacingLeft">
+	</A><DT class="dense"><B><A href="Look.html#options.TitleButtonSpacingLeft">TitleButtonSpacingLeft</A> <I>number</I></B></DT>
+	<DD class="dense">
+		<P class="dense"> Specifies  how  much  space  (in pixels) to put between left buttons and titlebar.</P>
+	</DD>
+
+
+<A NAME="options.TitleButtonSpacingRight">
+	</A><DT class="dense"><B><A href="Look.html#options.TitleButtonSpacingRight">TitleButtonSpacingRight</A> <I>number</I></B></DT>
+	<DD class="dense">
+		<P class="dense"> Specifies  how  much  space  (in pixels) to put between titlebar and right buttons.</P>
+	</DD>
+
+
+<A NAME="options.TitleButtonStyle">
+	</A><DT class="dense"><B><A href="Look.html#options.TitleButtonStyle">TitleButtonStyle</A> <I>num</I></B></DT>
+	<DD class="dense">
+		<P class="dense"> Specifies how much space is put between leftmost  and  rightmost
+              titlebar  buttons,  and  the edges of the titlebar. If num is 0,
+              there is a two pixel buffer the buttons and the edge. If num  is
+              1, there is no space between the buttons and the edge. If num is 2 , then
+                distance between titlebar edge and titlebuttons is determined
+                by <A href="Look.html#options.TitleButtonXOffset">TitleButtonXOffset</A> and <A href="Look.html#options.TitleButtonYOffset">TitleButtonYOffset</A>.</P>
+	</DD>
+
+
+<A NAME="options.TitleButtonXOffset">
+	</A><DT class="dense"><B><A href="Look.html#options.TitleButtonXOffset">TitleButtonXOffset</A> <I>x_offset_val</I></B></DT>
+	<DD class="dense">
+		<P class="dense">Determines the distance of the titlebar buttons from the edge of the titlebar.</P>
+	</DD>
+
+
+<A NAME="options.TitleButtonXOffsetLeft">
+	</A><DT class="dense"><B><A href="Look.html#options.TitleButtonXOffsetLeft">TitleButtonXOffsetLeft</A> <I>x_offset_val</I></B></DT>
+	<DD class="dense">
+		<P class="dense">Determines the distance of the left block of titlebar buttons from the side of the titlebar.</P>
+	</DD>
+
+
+<A NAME="options.TitleButtonXOffsetRight">
+	</A><DT class="dense"><B><A href="Look.html#options.TitleButtonXOffsetRight">TitleButtonXOffsetRight</A> <I>x_offset_val</I></B></DT>
+	<DD class="dense">
+		<P class="dense">Determines the distance of the right block of titlebar buttons from the side of the titlebar.</P>
+	</DD>
+
+
+<A NAME="options.TitleButtonYOffset">
+	</A><DT class="dense"><B><A href="Look.html#options.TitleButtonYOffset">TitleButtonYOffset</A> <I>y_offset_val</I></B></DT>
+	<DD class="dense">
+		<P class="dense">Determines the distance of the titlebar buttons from the top/bottom of the titlebar</P>
+	</DD>
+
+
+<A NAME="options.TitleButtonYOffsetLeft">
+	</A><DT class="dense"><B><A href="Look.html#options.TitleButtonYOffsetLeft">TitleButtonYOffsetLeft</A> <I>y_offset_val</I></B></DT>
+	<DD class="dense">
+		<P class="dense">Determines the distance of the left block of titlebar buttons from the top/bottom of the titlebar</P>
+	</DD>
+
+
+<A NAME="options.TitleButtonYOffsetRight">
+	</A><DT class="dense"><B><A href="Look.html#options.TitleButtonYOffsetRight">TitleButtonYOffsetRight</A> <I>y_offset_val</I></B></DT>
+	<DD class="dense">
+		<P class="dense">Determines the distance of the right block of titlebar buttons from the top/bottom of the titlebar</P>
+	</DD>
+
+
+
+<A NAME="options.TitleTextAlign">
+	</A><DT class="dense"><B><A href="Look.html#options.TitleTextAlign">TitleTextAlign</A> <I>align</I></B></DT>
+	<DD class="dense">
+		<P class="dense">Defines how titlebar <A href="asimagexml.html#text">text</A> should be aligned - <A href="Align.html#options.Left">Left</A>, <A href="Align.html#options.Right">Right</A> or <A href="Align.html#options.Center">Center</A>.</P>
+	</DD>
+
+
+
+
+<A NAME="options.TitlebarNoPush">
+	</A><DT class="dense"><B>TitlebarNoPush</B></DT>
+	<DD class="dense">
+		<P class="dense">Specifies  that  the titlebar should not to appear to be &quot;pushed
+		in&quot; when clicked with a mouse button. This is useful  to  reduce
+		video  strain  or  <A href="asimagexml.html#if">if</A>  textured  pixmaps  that  do not look good
+		&quot;pushed in&quot; are used.</P>
+	</DD>
+
+
+
+
+<A NAME="options.UWindowStyle">
+	</A><DT class="dense"><B>UWindowStyle</B></DT>
+	<DD class="dense">
+		<P class="dense">Specifies  the  <A href="MyStyle.html#options.MyStyle">MyStyle</A>  to use for the unfocused window decorations.</P>
+	</DD>
+
+
+
+</DL></P></LI>
+</UL>
+
+<A NAME="overview"><UL>
+</A><P class="dense">   <A href="ASDatabaseEntry.html#options.Frame">Frame</A> decoration settings have been greately enhanced. It is now
+             fashioned after <A href="MyStyle.html#options.MyStyle">MyStyle</A> option and is called <A href="MyFrame.html#options.MyFrame">MyFrame</A>. It allows
+             for several named structures, with inheritance and ability to
+             assign different structure to different apps using the database.</P>
+            <P class="dense">As mentioned above root <A href="asimagexml.html#background">background</A> settings has been moved into
+             look - hence <A href="MyBackground.html#options.MyBackground">MyBackground</A> and <A href="Functions.html#options.Desk">Desk</A> back as look options.</P>
+            <P class="dense"><A href="MyStyle.html#options.MyStyle">MyStyle</A> has far greater number of <A href="MyStyle.html#options.BackPixmap">BackPixmap</A> types reflecting
+             new functionality in libAfterImage.</P>
+            <P class="dense"><A href="Wharf.html#options.CompositionMethod">CompositionMethod</A> setting has been added to different aspects
+             of look.</P>
+            <P class="dense">New options for more flexible placing of titlebar buttons has
+             been added.</P>
+            <P class="dense"><A href="Pager.html#options.Balloons">Balloons</A> now support both X and Y offset as well as <A href="MyStyle.html#options.MyStyle">MyStyle</A>
+             instead of simple back and fore colors.</P>
+</UL>
+
+
+<p><A href="preface.html">Preface</A>&nbsp;&nbsp;<A href="visualselect.html">Introduction</A>&nbsp;&nbsp;<A href="index.html">Topic index</A>&nbsp;&nbsp;<A href="Glossary.html">Glossary</A>&nbsp;&nbsp;<A href="#page_top">Back to Top</A>
+<hr>
+<p><FONT face="Verdana, Arial, Helvetica, sans-serif" size="-2">AfterStep version 2.2.11</a></FONT>
+</body>
+</html>

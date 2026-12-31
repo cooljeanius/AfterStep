@@ -1,0 +1,163 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head><meta http-equiv="content-type" content="text/html; charset=ISO-8859-1">
+<title>Window Placement types</title>
+<style type="text/css">
+	<!--
+
+	body {
+        	margin-top: 5px;
+		background-repeat: repeat;
+	}
+
+	.copy {
+		margin-top: 10px;
+        	margin-left: 4%;
+        	margin-right: 4%;
+	}
+
+	.copy a:link, .copy a:visited {
+        	color:#0FF;
+        	text-decoration:none
+	}
+
+	.copy a:active, .copy a:hover {
+        	color:#FC3;
+        	text-decoration:underline
+	}
+
+	.copy2 {
+		margin-top: 10px;
+        	margin-left: 0;
+        	margin-right: 0;
+	}
+
+	.copy2 a:link, .copy a:visited {
+        	color:#0FF;
+        	text-decoration:none
+	}
+
+	.copy2 a:active, .copy a:hover {
+        	color:#FC3;
+        	text-decoration:underline
+	}
+
+	p.codeBlock {
+		background: #444444;
+		padding: 1em;
+		margin-left: 4em;
+		font-family:Tahoma, Arial, Verdana, Helvetica;
+		font-size:14px;
+	}
+	.container {
+		padding: -1em;
+		margin-left: 0em;
+		margin-right: 1em;
+		width: 100%;
+		background: #ccc;
+		border: 1px solid #000;
+		font-size:13px;
+	}
+	p.dense {
+		text-align: justify;
+		margin-top: 0em;
+		padding: 0em;
+		line-height: 110%;
+	}			       
+	p.sect_header
+	{
+    		background-color: #dddddd;
+    		color: #000000;
+    		text-align: right;
+    		font-size: 11pt;
+	}
+	p.refsect_header
+	{
+    		text-align: left;
+    		font-size: 14px;
+		line-height: 90%;
+	}
+	dl.dense {
+		padding: 0;
+		margin: 0;
+		font-size:14px;
+	}
+	ul.dense {
+	}
+	li.dense {
+		line-height: 110%;
+	}
+	dt.dense {
+		line-height: 110%;
+		text-align: bottom;
+	}
+	dd.dense {
+		font-size:14px;
+	}
+	-->
+</style>
+
+</head>
+<body>
+<A name="page_top"></A>
+<A href="preface.html">Preface</A>&nbsp;&nbsp;<A href="visualselect.html">Introduction</A>&nbsp;&nbsp;<A href="index.html">Topic index</A>&nbsp;&nbsp;<A href="Glossary.html">Glossary</A><p>
+<h1>Window Placement types</h1><font size=4>AfterStep supports several different window placement policies. Some of them designed to fill free space, and some allowing for windows to be placed on top of others.</font><hr>
+
+
+
+
+
+<UL><LI><A NAME="options"></A><h3>CONFIGURATION OPTIONS :</h3>
+<DL>
+
+<A NAME="options.Cascade">
+	</A><DT class="dense"><B>Cascade</B></DT>
+	<DD class="dense">
+		<P class="dense">Windows will be placed in cascading order.</P>
+	</DD>
+
+
+<A NAME="options.Manual">
+	</A><DT class="dense"><B>Manual</B></DT>
+	<DD class="dense">
+		<P class="dense">Windows must be placed manually.</P>
+	</DD>
+
+
+<A NAME="options.RandomPlacement">
+	</A><DT class="dense"><B>RandomPlacement</B></DT>
+	<DD class="dense">
+		<P class="dense">Windows will be placed randomply, in space unobstructed by windows that have AvoidCover attribute <A href="asimagexml.html#set">set</A>.</P>
+	</DD>
+
+
+<A NAME="options.SmartPlacement">
+	</A><DT class="dense"><B>SmartPlacement</B></DT>
+	<DD class="dense">
+		<P class="dense">Most suitable free space area will be chosen to place window in. 
+If no such area is found of sufficient size - window will be placed using secondary placement strategy, or manually, 
+<A href="asimagexml.html#if">if</A> no secondary strategy is specified.</P>
+	</DD>
+
+
+<A NAME="options.Tile">
+	</A><DT class="dense"><B>Tile</B></DT>
+	<DD class="dense">
+		<P class="dense">Windows will be tiled in free space. If no space of suitable size is found, 
+then secondary placement strategy is engaged, or window will have to be placed manually. 
+This is similar to <A href="Feel.html#options.SmartPlacement">SmartPlacement</A>, except that suitable space is chosen following direction left-to-right, top-to-bottom, 
+instead of looking for space, most fitting the window size (the way <A href="Feel.html#options.SmartPlacement">SmartPlacement</A> works).</P>
+	</DD>
+
+
+
+</DL></P></LI>
+</UL>
+
+
+
+<p><A href="preface.html">Preface</A>&nbsp;&nbsp;<A href="visualselect.html">Introduction</A>&nbsp;&nbsp;<A href="index.html">Topic index</A>&nbsp;&nbsp;<A href="Glossary.html">Glossary</A>&nbsp;&nbsp;<A href="#page_top">Back to Top</A>
+<hr>
+<p><FONT face="Verdana, Arial, Helvetica, sans-serif" size="-2">AfterStep version 2.2.11</a></FONT>
+</body>
+</html>

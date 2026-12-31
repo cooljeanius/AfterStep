@@ -1,0 +1,390 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head><meta http-equiv="content-type" content="text/html; charset=ISO-8859-1">
+<title>AFTERImage example 4: Image blending</title>
+<style type="text/css">
+	<!--
+
+	body {
+        	margin-top: 5px;
+		background-repeat: repeat;
+	}
+
+	.copy {
+		margin-top: 10px;
+        	margin-left: 4%;
+        	margin-right: 4%;
+	}
+
+	.copy a:link, .copy a:visited {
+        	color:#0FF;
+        	text-decoration:none
+	}
+
+	.copy a:active, .copy a:hover {
+        	color:#FC3;
+        	text-decoration:underline
+	}
+
+	.copy2 {
+		margin-top: 10px;
+        	margin-left: 0;
+        	margin-right: 0;
+	}
+
+	.copy2 a:link, .copy a:visited {
+        	color:#0FF;
+        	text-decoration:none
+	}
+
+	.copy2 a:active, .copy a:hover {
+        	color:#FC3;
+        	text-decoration:underline
+	}
+
+	p.codeBlock {
+		background: #444444;
+		padding: 1em;
+		margin-left: 4em;
+		font-family:Tahoma, Arial, Verdana, Helvetica;
+		font-size:14px;
+	}
+	.container {
+		padding: -1em;
+		margin-left: 0em;
+		margin-right: 1em;
+		width: 100%;
+		background: #ccc;
+		border: 1px solid #000;
+		font-size:13px;
+	}
+	p.dense {
+		text-align: justify;
+		margin-top: 0em;
+		padding: 0em;
+		line-height: 110%;
+	}			       
+	p.sect_header
+	{
+    		background-color: #dddddd;
+    		color: #000000;
+    		text-align: right;
+    		font-size: 11pt;
+	}
+	p.refsect_header
+	{
+    		text-align: left;
+    		font-size: 14px;
+		line-height: 90%;
+	}
+	dl.dense {
+		padding: 0;
+		margin: 0;
+		font-size:14px;
+	}
+	ul.dense {
+	}
+	li.dense {
+		line-height: 110%;
+	}
+	dt.dense {
+		line-height: 110%;
+		text-align: bottom;
+	}
+	dd.dense {
+		font-size:14px;
+	}
+	-->
+</style>
+
+</head>
+<body>
+<A name="page_top"></A>
+<A href="../preface.html">Preface</A>&nbsp;&nbsp;<A href="../visualselect.html">Introduction</A>&nbsp;&nbsp;<A href="../index.html">Main index</A>&nbsp;&nbsp;<A href="index.html">API Topic index</A>&nbsp;&nbsp;<A href="Glossary.html">API Glossary</A><p>
+<h1>AFTERImage example 4: Image blending</h1><font size=4>demonstrates blending of multiple image using different algorithms</font><hr>
+
+<A NAME="libAfterImage/tutorials/ASMerge"><UL><p class="sect_header"><B>libAfterImage/tutorials/ASMerge</B></p></A><LI><p class="refsect_header"><B>NAME</B></p>
+<A NAME="ASMerge"></A><B>ASMerge</B><P class="dense"></P></LI><LI><p class="refsect_header"><B>SYNOPSIS</B></p><PRE>Scaling and blending of arbitrary number of images
+using <A href="afterimage.html#libAfterImage">libAfterImage</A>.
+</PRE></LI><LI><p class="refsect_header"><B>DESCRIPTION</B></p><PRE>We will attempt to interpret command line arguments as sequence of
+image filenames, geometries and blending types. We'll then try and
+load all the images, scaling first one to requested size, and
+blending others at specifyed locations of the first image.
+We then display the result in simple window.
+After that we would want to <A href="common.html#wait_closedown()">wait</A>, until user closes our window.
+
+New steps described in this tutorial are :
+Step 1. Layers.
+Step 2. Merging methods.
+Step 3. Layer parameters.
+Step 4. Actual blending of the <A href="asimagexml.html#set">set</A> of images.
+</PRE></LI><LI><p class="refsect_header"><B>SEE ALSO</B></p><PRE>Tutorial 1: <A href="asview.html#ASView">ASView</A>  - explanation of basic steps needed to use
+                      <A href="afterimage.html#libAfterImage">libAfterImage</A> and some other simple things.
+Tutorial 2: <A href="asscale.html#ASScale">ASScale</A> - image scaling basics.
+Tutorial 3: <A href="astile.html#ASTile">ASTile</A>  - image tiling and tinting
+</PRE></LI><LI><p class="refsect_header"><B>SOURCE</B></p><P class="dense"><div class="container"><PRE>
+
+#include &quot;../afterbase.h&quot;
+#include &quot;../afterimage.h&quot;
+#include &quot;common.h&quot;
+
+char *burning_rose[] =
+{
+    &quot;asmerge&quot;,
+    &quot;rose512.jpg&quot;,
+    &quot;<A href="blender.html#add_scanlines()">add</A>&quot;,
+    &quot;back.xpm:512x386&quot;,
+    &quot;<A href="blender.html#hue_scanlines()">hue</A>&quot;,
+    &quot;fore.xpm:512x386&quot;
+};
+
+void usage()
+{
+    printf( &quot;Usage: asmerge [-h]|[image op1 image1 [op2 image2 [...]]]\n&quot;);
+    printf( &quot;Where: image  - is <A href="asimagexml.html#background">background</A> image filename\n&quot;);
+    printf( &quot;       image1 - is first <A href="blender.html#overlay_scanlines()">overlay</A>'s filename\n&quot;);
+    printf( &quot;       op1,op2,... - <A href="blender.html#overlay_scanlines()">overlay</A> operation.&quot;
+            &quot; Supported operations are :\n&quot;);
+    list_scanline_merging( stdout,
+            &quot;         %-15.15s- %s\n&quot;);
+}
+
+int main(int argc, char* argv[])
+{
+    Display *dpy = NULL;
+    <A href="asvisual.html#ASVisual">ASVisual</A> *asv ;
+    int <A href="blender.html#screen_scanlines()">screen</A> = 0, depth = 0;
+    int to_width = 1, to_height = 1;
+    <A href="asimage.html#ASImageLayer">ASImageLayer</A> *layers ;
+    int layers_num = 0, i;
+    <A href="asimage.html#ASImage">ASImage</A> *merged_im ;
+
+    /* see <A href="asview.html#ASView">ASView</A>.1 : */
+    set_application_name( argv[0] );
+#<A href="asimagexml.html#if">if</A> (HAVE_AFTERBASE_FLAG==1)
+    set_output_threshold(OUTPUT_LEVEL_DEBUG);
+#endif
+    if( argc == 2 &amp;&amp; strncmp(argv[1],&quot;-h&quot;, 2) == 0 )
+    {
+        usage();
+        return 0;
+    }
+    if( argc &lt;= 3 )
+    {
+        show_error( &quot;not enough arguments, please see usage:%s&quot;, &quot; &quot;);
+        usage() ;
+        printf( &quot;Using the default, \&quot;The Burning Rose\&quot;, composition :\n&quot;);
+        printf( &quot;\n\trose512.jpg <A href="blender.html#add_scanlines()">add</A> back.xpm:512x386 <A href="blender.html#hue_scanlines()">hue</A> &quot;
+                &quot;fore.xpm:512x386\n&quot;);
+        argv = &amp;(burning_rose[0]) ;
+        argc = 6;
+    }
+
+#ifndef X_DISPLAY_MISSING
+    dpy = XOpenDisplay(NULL);
+    _XA_WM_DELETE_WINDOW = XInternAtom( dpy, &quot;WM_DELETE_WINDOW&quot;, False);
+    <A href="blender.html#screen_scanlines()">screen</A> = DefaultScreen(dpy);
+    depth = DefaultDepth( dpy, <A href="blender.html#screen_scanlines()">screen</A> );
+#endif
+    /* see <A href="asview.html#ASView">ASView</A>.3 : */
+    asv = create_asvisual( dpy, <A href="blender.html#screen_scanlines()">screen</A>, depth, NULL );
+
+    /* see <A href="asmerge.html#ASMerge">ASMerge</A>.1 : */
+    layers = safecalloc( argc/2, sizeof(ASImageLayer) );
+
+    for( i = 1 ; i &lt; argc ; i++ )
+    {
+        int x = 0, y = 0;
+        unsigned int width, height ;
+        int geom_flags = 0 ;
+        char *separator;
+        char *filename ;
+        /* see <A href="asmerge.html#ASMerge">ASMerge</A>.2 */
+        if( i &gt; 1 )
+        {
+            /* see blend_scanlines_name2func() : */
+            if((layers[layers_num].merge_scanlines =
+                 blend_scanlines_name2func( argv[i] )) == NULL )
+                continue ;
+            if( ++i &gt;= argc )
+                break;
+        }
+        if( (separator = strchr( argv[i], ':' )) != NULL )
+        {   /* see <A href="astile.html#ASTile">ASTile</A>.1 : */
+            geom_flags = XParseGeometry( separator+1, 
+                                         &amp;x, &amp;y, &amp;width, &amp;height);
+            filename = mystrndup( argv[i], separator-argv[i] );
+        }else
+            filename = argv[i] ;
+        layers[layers_num].im = file2ASImage( filename, 0xFFFFFFFF,
+                                              SCREEN_GAMMA, 100, getenv(&quot;IMAGE_PATH&quot;), NULL );
+        if( filename != argv[i] )
+            free( filename );
+        if( layers[layers_num].im != NULL )
+        {
+            if( !get_flags(geom_flags, WidthValue) )
+                width = layers[layers_num].im-&gt;width  ;
+            if( !get_flags(geom_flags, HeightValue) )
+                height = layers[layers_num].im-&gt;height ;
+            /* see <A href="asmerge.html#ASMerge">ASMerge</A>.3 : */
+            if( layers[layers_num].merge_scanlines == NULL )
+                layers[layers_num].merge_scanlines =
+                    alphablend_scanlines ;
+            layers[layers_num].clip_width = width ;
+            layers[layers_num].clip_height = height ;
+            if( layers_num &gt; 0 )
+            {
+                layers[layers_num].dst_x = x ;
+                layers[layers_num].dst_y = y ;
+            }else
+            {
+                to_width = width ;
+                to_height = height ;
+                if( width != layers[layers_num].im-&gt;width ||
+                    height != layers[layers_num].im-&gt;height )
+                {
+                    <A href="asimage.html#ASImage">ASImage</A> *scaled_bottom ;
+                    /* see <A href="asscale.html#ASScale">ASScale</A>.2 : */
+                    scaled_bottom = scale_asimage( asv, 
+                                                   layers[layers_num].im,
+                                                   width, height, 
+                                                   False, 100,
+                                                ASIMAGE_QUALITY_DEFAULT );
+                    destroy_asimage( &amp;(layers[layers_num].im) );
+                    layers[layers_num].im = scaled_bottom ;
+                }
+            }
+            ++layers_num ;
+        }
+    }
+
+    if( layers_num &lt;= 0 )
+    {
+        show_error( &quot;there is no images to <A href="transform.html#merge_layers()">merge</A>. Aborting&quot;);
+        return 2;
+    }
+
+    /* see <A href="asmerge.html#ASMerge">ASMerge</A>.4 */
+    merged_im = merge_layers( asv, layers, layers_num,
+                              to_width, to_height,
+#ifndef X_DISPLAY_MISSING
+                              ASA_XImage,
+#else
+                              ASA_ASImage,
+#endif
+                              0, ASIMAGE_QUALITY_DEFAULT );
+    while( --layers_num &gt;= 0 )
+        destroy_asimage( &amp;(layers[layers_num].im) );
+    free( layers );
+
+    if( merged_im )
+    {
+#ifndef X_DISPLAY_MISSING
+    /* see <A href="asview.html#ASView">ASView</A>.4 : */
+        Window w = create_top_level_window( asv, DefaultRootWindow(dpy), 
+                                            32, 32,
+                                            to_width, to_height, 
+                                            1, 0, NULL,
+                                            &quot;<A href="asmerge.html#ASMerge">ASMerge</A>&quot;, NULL );
+        if( w != None )
+        {
+            Pixmap p ;
+
+            XMapRaised   (dpy, w);
+            /* see <A href="asview.html#ASView">ASView</A>.5 : */
+            p = asimage2pixmap( asv, DefaultRootWindow(dpy), merged_im,
+                            NULL, True );
+
+            destroy_asimage( &amp;merged_im );
+            /* see common.c: set_window_background_and_free() : */
+            p = set_window_background_and_free( w, p );
+            /* see common.c: wait_closedown() : */
+        }
+        wait_closedown(w);
+        dpy = NULL;
+#else
+        /* writing result into the file */
+        ASImage2file( merged_im, NULL, &quot;asmerge.jpg&quot;, ASIT_Jpeg, NULL );
+        destroy_asimage( &amp;merged_im );
+#endif
+    }
+#ifdef DEBUG_ALLOCS
+    build_xpm_colormap(NULL);
+    print_unfreed_mem();
+#endif
+    return 0 ;
+}
+</PRE></div><br></p></LI>
+<A NAME="libAfterImage/tutorials/ASMerge.1 [4.1]"><UL><p class="sect_header"><B>libAfterImage/tutorials/ASMerge.1 [4.1]</B></p></A><LI><p class="refsect_header"><B>SYNOPSIS</B></p><PRE>Step 1. Layers.
+</PRE></LI><LI><p class="refsect_header"><B>DESCRIPTION</B></p><PRE><A href="afterimage.html#libAfterImage">libAfterImage</A> performs blending/merging of different images, using
+arrays of <A href="asimage.html#ASImageLayer">ASImageLayer</A> structures, with first element representing
+the bottommost image. Each structure specifies exact position on
+resulting image where <A href="blender.html#overlay_scanlines()">overlay</A> should be blended to, <A href="blender.html#tint_scanlines()">tint</A> of the
+<A href="blender.html#overlay_scanlines()">overlay</A>, size, to which <A href="blender.html#overlay_scanlines()">overlay</A> should be tiled, <A href="blender.html#overlay_scanlines()">overlay</A>'s origin,
+and <A href="blender.html#overlay_scanlines()">overlay</A>'s <A href="asimagexml.html#background">background</A> <A href="asimagexml.html#color">color</A>. Arbitrary number of layers can be
+merged whithin single run.
+
+Accordingly all that is needed to <A href="transform.html#merge_layers()">merge</A> bunch of images is to <A href="asvisual.html#create_asvisual_for_id()">create</A>
+array of <A href="asimage.html#ASImageLayer">ASImageLayer</A> structures and <A href="transform.html#fill_asimage()">fill</A> it up appropriately.
+</PRE></LI><LI><p class="refsect_header"><B>EXAMPLE</B></p><PRE>    layers = safecalloc( argc/2, sizeof(ASImageLayer) );
+</PRE></LI></UL>
+<A NAME="libAfterImage/tutorials/ASMerge.2 [4.2]"><UL><p class="sect_header"><B>libAfterImage/tutorials/ASMerge.2 [4.2]</B></p></A><LI><p class="refsect_header"><B>SYNOPSIS</B></p><PRE>Step 2. Merging methods.
+</PRE></LI><LI><p class="refsect_header"><B>DESCRIPTION</B></p><PRE>Each layer can be merged in using its own method. There are about 15
+different methods implemented in <A href="afterimage.html#libAfterImage">libAfterImage</A>, and user app can
+implement other methods of its own. To specify method all that is
+needed is to <A href="asimagexml.html#set">set</A> merge_scanlines member of <A href="asimage.html#ASImageLayer">ASImageLayer</A> to pointer
+to the function, implementing specific method.
+
+<A href="afterimage.html#libAfterImage">libAfterImage</A> provides facility to parse method name strings into
+actuall function pointers. That could be used to simplifi scripting,
+etc.
+</PRE></LI><LI><p class="refsect_header"><B>EXAMPLE</B></p><PRE>       if((layers[layers_num].merge_scanlines =
+           blend_scanlines_name2func( argv[i] )) == NULL )
+           continue ;
+NOTE
+All layers MUST have valid merge_scanlines pointer, even the
+bottommost layer, despite the fact that it has nothing to be merged
+with. If merge_scanlines is <A href="asimagexml.html#set">set</A> to NULL - this layer will be ignored.
+That could be used to turn on/off particular layers.
+</PRE></LI></UL>
+<A NAME="libAfterImage/tutorials/ASMerge.3 [4.3]"><UL><p class="sect_header"><B>libAfterImage/tutorials/ASMerge.3 [4.3]</B></p></A><LI><p class="refsect_header"><B>SYNOPSIS</B></p><PRE>Step 3. Layer parameters.
+</PRE></LI><LI><p class="refsect_header"><B>DESCRIPTION</B></p><PRE>Several <A href="asimage.html#ASImageLayer">ASImageLayer</A> members are mandatory and cannot be <A href="asimagexml.html#set">set</A> to 0.
+Such as : im - image to be merged; clip_width, clip_height - this will
+be used to <A href="asimagexml.html#tile">tile</A> the image; merge_scanlines - must be <A href="asimagexml.html#set">set</A> to a pointer
+to the function implementing merging method. If any of this is <A href="asimagexml.html#set">set</A>
+to 0  - then layer will be ignored. The rest of the parameters are
+optional. Note thou that <A href="blender.html#tint_scanlines()">tint</A> parameter will <A href="blender.html#tint_scanlines()">tint</A> <A href="blender.html#overlay_scanlines()">overlay</A>'s RGB
+components and alpha component, as the result it could be used to
+<A href="transform.html#make_gradient()">make</A> opaque images - semitransparent.
+</PRE></LI><LI><p class="refsect_header"><B>EXAMPLE</B></p><PRE>    if( layers[layers_num].merge_scanlines == NULL )
+        layers[layers_num].merge_scanlines =
+            alphablend_scanlines ;
+    layers[layers_num].clip_width = width ;
+    layers[layers_num].clip_height = height ;
+    if( layers_num &gt; 0 )
+    {
+        layers[layers_num].dst_x = x ;
+        layers[layers_num].dst_y = y ;
+    }
+</PRE></LI></UL>
+<A NAME="libAfterImage/tutorials/ASMerge.4 [4.4]"><UL><p class="sect_header"><B>libAfterImage/tutorials/ASMerge.4 [4.4]</B></p></A><LI><p class="refsect_header"><B>SYNOPSIS</B></p><PRE>Step 4. Actual blending of the <A href="asimagexml.html#set">set</A> of images.
+</PRE></LI><LI><p class="refsect_header"><B>DESCRIPTION</B></p><PRE>After <A href="asimagexml.html#set">set</A> of layers has been prepared - it can be passed to
+merge_layers() function, that will <A href="asvisual.html#create_asvisual_for_id()">create</A> new <A href="asimage.html#ASImage">ASImage</A> of specifyed
+size, and then <A href="blender.html#blend_scanlines_name2func()">blend</A> all the layers together to <A href="transform.html#fill_asimage()">fill</A> this image.
+</PRE></LI><LI><p class="refsect_header"><B>EXAMPLE</B></p><PRE>        merged_im = merge_layers( asv, layers, layers_num,
+                                  to_width, to_height,
+                                  ASA_ASImage, 0, 
+                                  ASIMAGE_QUALITY_DEFAULT );
+        while( --layers_num &gt;= 0 )
+            destroy_asimage( &amp;(layers[layers_num].im) );
+        free( layers );
+</PRE></LI><LI><p class="refsect_header"><B>NOTES</B></p><PRE>After we've blended layers - we no longer need <A href="asimage.html#ASImageLayer">ASImageLayer</A> array.
+So proceeding to clean it up, by destroying <A href="blender.html#overlay_scanlines()">overlay</A> AsImages first,
+and then freeing array itself.
+</PRE></LI><LI><p class="refsect_header"><B>SEE ALSO</B></p><PRE>merge_asimage().
+</PRE></LI></UL></UL>
+<p><A href="preface.html">Preface</A>&nbsp;&nbsp;<A href="visualselect.html">Introduction</A>&nbsp;&nbsp;<A href="index.html">Topic index</A>&nbsp;&nbsp;<A href="Glossary.html">Glossary</A>&nbsp;&nbsp;<A href="#page_top">Back to Top</A>
+<hr>
+<p><FONT face="Verdana, Arial, Helvetica, sans-serif" size="-2">AfterStep version 2.2.11</a></FONT>
+</body>
+</html>

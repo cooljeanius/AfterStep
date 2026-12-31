@@ -1,0 +1,455 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head><meta http-equiv="content-type" content="text/html; charset=ISO-8859-1">
+<title>Module:WinTabs</title>
+<style type="text/css">
+	<!--
+
+	body {
+        	margin-top: 5px;
+		background-repeat: repeat;
+	}
+
+	.copy {
+		margin-top: 10px;
+        	margin-left: 4%;
+        	margin-right: 4%;
+	}
+
+	.copy a:link, .copy a:visited {
+        	color:#0FF;
+        	text-decoration:none
+	}
+
+	.copy a:active, .copy a:hover {
+        	color:#FC3;
+        	text-decoration:underline
+	}
+
+	.copy2 {
+		margin-top: 10px;
+        	margin-left: 0;
+        	margin-right: 0;
+	}
+
+	.copy2 a:link, .copy a:visited {
+        	color:#0FF;
+        	text-decoration:none
+	}
+
+	.copy2 a:active, .copy a:hover {
+        	color:#FC3;
+        	text-decoration:underline
+	}
+
+	p.codeBlock {
+		background: #444444;
+		padding: 1em;
+		margin-left: 4em;
+		font-family:Tahoma, Arial, Verdana, Helvetica;
+		font-size:14px;
+	}
+	.container {
+		padding: -1em;
+		margin-left: 0em;
+		margin-right: 1em;
+		width: 100%;
+		background: #ccc;
+		border: 1px solid #000;
+		font-size:13px;
+	}
+	p.dense {
+		text-align: justify;
+		margin-top: 0em;
+		padding: 0em;
+		line-height: 110%;
+	}			       
+	p.sect_header
+	{
+    		background-color: #dddddd;
+    		color: #000000;
+    		text-align: right;
+    		font-size: 11pt;
+	}
+	p.refsect_header
+	{
+    		text-align: left;
+    		font-size: 14px;
+		line-height: 90%;
+	}
+	dl.dense {
+		padding: 0;
+		margin: 0;
+		font-size:14px;
+	}
+	ul.dense {
+	}
+	li.dense {
+		line-height: 110%;
+	}
+	dt.dense {
+		line-height: 110%;
+		text-align: bottom;
+	}
+	dd.dense {
+		font-size:14px;
+	}
+	-->
+</style>
+
+</head>
+<body>
+<A name="page_top"></A>
+<A href="preface.html">Preface</A>&nbsp;&nbsp;<A href="visualselect.html">Introduction</A>&nbsp;&nbsp;<A href="index.html">Topic index</A>&nbsp;&nbsp;<A href="Glossary.html">Glossary</A><p>
+<h1>Module:WinTabs</h1><font size=4>AfterStep module for arranging windows using tabs</font><hr>
+
+
+<A NAME="synopsis"><UL>
+<LI><h3>SYNOPSIS</h3></A>
+<B>WinTabs</B> [
+<A href="AfterStep.html#standard_options_list">standard options</A>] 
+</LI>
+</UL>
+
+
+
+<UL><LI><A NAME="options"></A><h3>CONFIGURATION OPTIONS :</h3>
+<DL>
+
+<A NAME="options.Align">
+	</A><DT class="dense"><B>Align</B></DT>
+	<DD class="dense">
+		<P class="dense">FIXME: add proper description here.</P>
+		<P class="dense">See Also: 
+<A href="Align.html#synopsis">Alignment flags</A> for further details.</P>
+	</DD>
+
+
+<A NAME="options.AllDesks">
+	</A><DT class="dense"><B>AllDesks</B></DT>
+	<DD class="dense">
+		<P class="dense">FIXME: add proper description here.</P>
+	</DD>
+
+
+<A NAME="options.BalloonBorderHilite">
+	</A><DT class="dense"><B>BalloonBorderHilite</B></DT>
+	<DD class="dense">
+		<P class="dense">Defines the <A href="asimagexml.html#bevel">bevel</A> to be drawn around balloons - replaces the
+		<A href="ASDatabaseEntry.html#options.BorderWidth">BorderWidth</A> setting.</P>
+		<P class="dense">See Also: 
+<A href="Bevel.html#synopsis">Bevel flags</A> for further details.</P>
+	</DD>
+
+
+<A NAME="options.BalloonCloseDelay">
+	</A><DT class="dense"><B><A href="Pager.html#options.BalloonCloseDelay">BalloonCloseDelay</A> <I>number</I></B></DT>
+	<DD class="dense">
+		<P class="dense">Specifies the period in milliseconds to delay the disappearance of the balloon when leaving  window with the mouse.</P>
+	</DD>
+
+
+<A NAME="options.BalloonDelay">
+	</A><DT class="dense"><B><A href="Pager.html#options.BalloonDelay">BalloonDelay</A> <I>number</I></B></DT>
+	<DD class="dense">
+		<P class="dense">Specifies the period in milliseconds to delay the appearance of the balloon.</P>
+	</DD>
+
+
+<A NAME="options.BalloonStyle">
+	</A><DT class="dense"><B><A href="Pager.html#options.BalloonStyle">BalloonStyle</A> <I>MyStyle</I></B></DT>
+	<DD class="dense">
+		<P class="dense"><A href="MyStyle.html#options.MyStyle">MyStyle</A> to be used to draw balloon. Note that balloons could be
+		shaped (BackPixmap 125 and 126).</P>
+	</DD>
+
+
+<A NAME="options.BalloonTextPaddingX">
+	</A><DT class="dense"><B><A href="Pager.html#options.BalloonTextPaddingX">BalloonTextPaddingX</A> size</B></DT>
+	<DD class="dense">
+		<P class="dense">width of the border around the <A href="asimagexml.html#text">text</A> in balloons.</P>
+	</DD>
+
+
+<A NAME="options.BalloonTextPaddingY">
+	</A><DT class="dense"><B><A href="Pager.html#options.BalloonTextPaddingY">BalloonTextPaddingY</A> size</B></DT>
+	<DD class="dense">
+		<P class="dense">height of the border around the <A href="asimagexml.html#text">text</A> in balloons.</P>
+	</DD>
+
+
+<A NAME="options.BalloonXOffset">
+	</A><DT class="dense"><B><A href="Pager.html#options.BalloonXOffset">BalloonXOffset</A> <I>offset</I></B></DT>
+	<DD class="dense">
+		<P class="dense">Specifies the horizontal offset (in pixels) to use when displaying balloons.</P>
+	</DD>
+
+
+<A NAME="options.BalloonYOffset">
+	</A><DT class="dense"><B><A href="Pager.html#options.BalloonYOffset">BalloonYOffset</A> <I>offset</I></B></DT>
+	<DD class="dense">
+		<P class="dense">Specifies the vertical offset (in pixels) to use when
+		displaying balloons.</P>
+	</DD>
+
+
+<A NAME="options.Balloons">
+	</A><DT class="dense"><B>Balloons</B></DT>
+	<DD class="dense">
+		<P class="dense">Turns  on  the balloon feature. A &quot;balloon&quot; is displayed
+		showing the name of the button the pointer is resting on in the
+		WinTabs.</P>
+	</DD>
+
+
+<A NAME="options.Bevel">
+	</A><DT class="dense"><B>Bevel</B></DT>
+	<DD class="dense">
+		<P class="dense">FIXME: add proper description here.</P>
+		<P class="dense">See Also: 
+<A href="Bevel.html#synopsis">Bevel flags</A> for further details.</P>
+	</DD>
+
+
+<A NAME="options.CompositionMethod">
+	</A><DT class="dense"><B>CompositionMethod</B></DT>
+	<DD class="dense">
+		<P class="dense">FIXME: add proper description here.</P>
+	</DD>
+
+
+<A NAME="options.ExcludePattern">
+	</A><DT class="dense"><B>ExcludePattern</B></DT>
+	<DD class="dense">
+		<P class="dense">FIXME: add proper description here.</P>
+	</DD>
+
+
+<A NAME="options.FBevel">
+	</A><DT class="dense"><B>FBevel</B></DT>
+	<DD class="dense">
+		<P class="dense">FIXME: add proper description here.</P>
+		<P class="dense">See Also: 
+<A href="Bevel.html#synopsis">Bevel flags</A> for further details.</P>
+	</DD>
+
+
+<A NAME="options.FCompositionMethod">
+	</A><DT class="dense"><B>FCompositionMethod</B></DT>
+	<DD class="dense">
+		<P class="dense">FIXME: add proper description here.</P>
+	</DD>
+
+
+<A NAME="options.FocusedBevel">
+	</A><DT class="dense"><B>FocusedBevel</B></DT>
+	<DD class="dense">
+		<P class="dense">FIXME: add proper description here.</P>
+		<P class="dense">See Also: 
+<A href="Bevel.html#synopsis">Bevel flags</A> for further details.</P>
+	</DD>
+
+
+<A NAME="options.FocusedStyle">
+	</A><DT class="dense"><B>FocusedStyle</B></DT>
+	<DD class="dense">
+		<P class="dense">FIXME: add proper description here.</P>
+	</DD>
+
+
+<A NAME="options.Geometry">
+	</A><DT class="dense"><B>Geometry</B></DT>
+	<DD class="dense">
+		<P class="dense">FIXME: add proper description here.</P>
+	</DD>
+
+
+<A NAME="options.GroupNameSeparator">
+	</A><DT class="dense"><B>GroupNameSeparator</B></DT>
+	<DD class="dense">
+		<P class="dense">When <A href="asimagexml.html#set">set</A> a substring which separates group name from the rest of the name, while doing tab grouping.
+		See also <A href="WinTabs.html#options.GroupTabs">GroupTabs</A> option.</P>
+	</DD>
+
+
+<A NAME="options.GroupTabs">
+	</A><DT class="dense"><B>GroupTabs</B></DT>
+	<DD class="dense">
+		<P class="dense">When <A href="asimagexml.html#set">set</A> it will make WinTabs attempt to group tabs together <A href="asimagexml.html#if">if</A> their beginning or end of the name is the same. See also <A href="WinTabs.html#options.GroupNameSeparator">GroupNameSeparator</A>.</P>
+	</DD>
+
+
+<A NAME="options.HSpacing">
+	</A><DT class="dense"><B>HSpacing</B></DT>
+	<DD class="dense">
+		<P class="dense">FIXME: add proper description here.</P>
+	</DD>
+
+
+<A NAME="options.IconTitle">
+	</A><DT class="dense"><B>IconTitle</B></DT>
+	<DD class="dense">
+		<P class="dense">FIXME: add proper description here.</P>
+	</DD>
+
+
+<A NAME="options.MaxColumns">
+	</A><DT class="dense"><B>MaxColumns</B></DT>
+	<DD class="dense">
+		<P class="dense">FIXME: add proper description here.</P>
+	</DD>
+
+
+<A NAME="options.MaxRows">
+	</A><DT class="dense"><B>MaxRows</B></DT>
+	<DD class="dense">
+		<P class="dense">FIXME: add proper description here.</P>
+	</DD>
+
+
+<A NAME="options.MaxTabWidth">
+	</A><DT class="dense"><B>MaxTabWidth</B></DT>
+	<DD class="dense">
+		<P class="dense">FIXME: add proper description here.</P>
+	</DD>
+
+
+<A NAME="options.MinTabWidth">
+	</A><DT class="dense"><B>MinTabWidth</B></DT>
+	<DD class="dense">
+		<P class="dense">FIXME: add proper description here.</P>
+	</DD>
+
+
+<A NAME="options.MyStyle">
+	</A><DT class="dense"><B>MyStyle</B></DT>
+	<DD class="dense">
+		<P class="dense">FIXME: add proper description here.</P>
+		<P class="dense">See Also: 
+<A href="MyStyle.html#synopsis">MyStyle definition</A> for further details.</P>
+	</DD>
+
+
+<A NAME="options.NoBalloons">
+	</A><DT class="dense"><B>NoBalloons</B></DT>
+	<DD class="dense">
+		<P class="dense">FIXME: add proper description here.</P>
+	</DD>
+
+
+<A NAME="options.Pattern">
+	</A><DT class="dense"><B>Pattern</B></DT>
+	<DD class="dense">
+		<P class="dense">FIXME: add proper description here.</P>
+	</DD>
+
+
+<A NAME="options.SBevel">
+	</A><DT class="dense"><B>SBevel</B></DT>
+	<DD class="dense">
+		<P class="dense">FIXME: add proper description here.</P>
+		<P class="dense">See Also: 
+<A href="Bevel.html#synopsis">Bevel flags</A> for further details.</P>
+	</DD>
+
+
+<A NAME="options.SCompositionMethod">
+	</A><DT class="dense"><B>SCompositionMethod</B></DT>
+	<DD class="dense">
+		<P class="dense">FIXME: add proper description here.</P>
+	</DD>
+
+
+<A NAME="options.SkipTransients">
+	</A><DT class="dense"><B>SkipTransients</B></DT>
+	<DD class="dense">
+		<P class="dense">FIXME: add proper description here.</P>
+	</DD>
+
+
+<A NAME="options.Spacing">
+	</A><DT class="dense"><B>Spacing</B></DT>
+	<DD class="dense">
+		<P class="dense">FIXME: add proper description here.</P>
+	</DD>
+
+
+<A NAME="options.StickyBevel">
+	</A><DT class="dense"><B>StickyBevel</B></DT>
+	<DD class="dense">
+		<P class="dense">FIXME: add proper description here.</P>
+		<P class="dense">See Also: 
+<A href="Bevel.html#synopsis">Bevel flags</A> for further details.</P>
+	</DD>
+
+
+<A NAME="options.StickyStyle">
+	</A><DT class="dense"><B>StickyStyle</B></DT>
+	<DD class="dense">
+		<P class="dense">FIXME: add proper description here.</P>
+	</DD>
+
+
+<A NAME="options.Title">
+	</A><DT class="dense"><B>Title</B></DT>
+	<DD class="dense">
+		<P class="dense">FIXME: add proper description here.</P>
+	</DD>
+
+
+<A NAME="options.UBevel">
+	</A><DT class="dense"><B>UBevel</B></DT>
+	<DD class="dense">
+		<P class="dense">FIXME: add proper description here.</P>
+		<P class="dense">See Also: 
+<A href="Bevel.html#synopsis">Bevel flags</A> for further details.</P>
+	</DD>
+
+
+<A NAME="options.UCompositionMethod">
+	</A><DT class="dense"><B>UCompositionMethod</B></DT>
+	<DD class="dense">
+		<P class="dense">FIXME: add proper description here.</P>
+	</DD>
+
+
+<A NAME="options.UnfocusedBevel">
+	</A><DT class="dense"><B>UnfocusedBevel</B></DT>
+	<DD class="dense">
+		<P class="dense">FIXME: add proper description here.</P>
+		<P class="dense">See Also: 
+<A href="Bevel.html#synopsis">Bevel flags</A> for further details.</P>
+	</DD>
+
+
+<A NAME="options.UnfocusedStyle">
+	</A><DT class="dense"><B>UnfocusedStyle</B></DT>
+	<DD class="dense">
+		<P class="dense">FIXME: add proper description here.</P>
+	</DD>
+
+
+<A NAME="options.UseSkipList">
+	</A><DT class="dense"><B>UseSkipList</B></DT>
+	<DD class="dense">
+		<P class="dense">FIXME: add proper description here.</P>
+	</DD>
+
+
+<A NAME="options.VSpacing">
+	</A><DT class="dense"><B>VSpacing</B></DT>
+	<DD class="dense">
+		<P class="dense">FIXME FOR GOOD: add proper description here.</P>
+	</DD>
+
+
+</DL></P></LI>
+</UL>
+
+
+
+<p><A href="preface.html">Preface</A>&nbsp;&nbsp;<A href="visualselect.html">Introduction</A>&nbsp;&nbsp;<A href="index.html">Topic index</A>&nbsp;&nbsp;<A href="Glossary.html">Glossary</A>&nbsp;&nbsp;<A href="#page_top">Back to Top</A>
+<hr>
+<p><FONT face="Verdana, Arial, Helvetica, sans-serif" size="-2">AfterStep version 2.2.11</a></FONT>
+</body>
+</html>

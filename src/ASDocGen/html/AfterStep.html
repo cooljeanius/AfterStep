@@ -1,0 +1,355 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head><meta http-equiv="content-type" content="text/html; charset=ISO-8859-1">
+<title>AfterStep</title>
+<style type="text/css">
+	<!--
+
+	body {
+        	margin-top: 5px;
+		background-repeat: repeat;
+	}
+
+	.copy {
+		margin-top: 10px;
+        	margin-left: 4%;
+        	margin-right: 4%;
+	}
+
+	.copy a:link, .copy a:visited {
+        	color:#0FF;
+        	text-decoration:none
+	}
+
+	.copy a:active, .copy a:hover {
+        	color:#FC3;
+        	text-decoration:underline
+	}
+
+	.copy2 {
+		margin-top: 10px;
+        	margin-left: 0;
+        	margin-right: 0;
+	}
+
+	.copy2 a:link, .copy a:visited {
+        	color:#0FF;
+        	text-decoration:none
+	}
+
+	.copy2 a:active, .copy a:hover {
+        	color:#FC3;
+        	text-decoration:underline
+	}
+
+	p.codeBlock {
+		background: #444444;
+		padding: 1em;
+		margin-left: 4em;
+		font-family:Tahoma, Arial, Verdana, Helvetica;
+		font-size:14px;
+	}
+	.container {
+		padding: -1em;
+		margin-left: 0em;
+		margin-right: 1em;
+		width: 100%;
+		background: #ccc;
+		border: 1px solid #000;
+		font-size:13px;
+	}
+	p.dense {
+		text-align: justify;
+		margin-top: 0em;
+		padding: 0em;
+		line-height: 110%;
+	}			       
+	p.sect_header
+	{
+    		background-color: #dddddd;
+    		color: #000000;
+    		text-align: right;
+    		font-size: 11pt;
+	}
+	p.refsect_header
+	{
+    		text-align: left;
+    		font-size: 14px;
+		line-height: 90%;
+	}
+	dl.dense {
+		padding: 0;
+		margin: 0;
+		font-size:14px;
+	}
+	ul.dense {
+	}
+	li.dense {
+		line-height: 110%;
+	}
+	dt.dense {
+		line-height: 110%;
+		text-align: bottom;
+	}
+	dd.dense {
+		font-size:14px;
+	}
+	-->
+</style>
+
+</head>
+<body>
+<A name="page_top"></A>
+<A href="preface.html">Preface</A>&nbsp;&nbsp;<A href="visualselect.html">Introduction</A>&nbsp;&nbsp;<A href="index.html">Topic index</A>&nbsp;&nbsp;<A href="Glossary.html">Glossary</A><p>
+<h1>AfterStep</h1><font size=4>X11 window manager</font><hr>
+
+<A NAME="related"><UL>
+ AfterStep
+ </A>
+<A href="AutoExec.html">AutoExec</A>
+ 
+<A href="Base.html">Base Configuration</A>
+ 
+<A href="Functions.html">Function</A>
+</UL>
+
+<A NAME="standard_options"><UL>
+</A>
+<A NAME="standard_options_list"></A>
+<LI>
+<p class="refsect_header"><B>STANDARD OPTIONS</B></p>
+<P class="dense">The following is the list of command line options supported by all AfterStep modules and applications.</P><DL class="dense">
+	
+	<DT class="dense"><B>-v | --version</B></DT>
+	<DD class="dense">
+   <P class="dense">Display version information and stop.    </P>
+   </DD>
+	
+	
+	<DT class="dense"><B>-c | --config</B></DT>
+	<DD class="dense">
+   <P class="dense">Display Config information and stop.    </P>
+   </DD>
+	
+	
+	<DT class="dense"><B>-h | --help</B></DT>
+	<DD class="dense">
+   <P class="dense">Display uasge information and stop.    </P>
+   </DD>
+	
+	
+	<DT class="dense"><B>     --debug</B></DT>
+	<DD class="dense">
+   <P class="dense">Debugging: Run in Synchronous mode.    </P>
+   </DD>
+	
+	
+	<DT class="dense"><B>-s | --single</B></DT>
+	<DD class="dense">
+   <P class="dense">Run on single screen only.    </P>
+   </DD>
+	
+	
+	<DT class="dense"><B>-r | --restart</B></DT>
+	<DD class="dense">
+   <P class="dense">Run as <A href="asimagexml.html#if">if</A> it was restarted.  same as regular startup, only 
+runs RestartFunctioninstead of InitFunction.   </P>
+   </DD>
+	
+	
+	<DT class="dense"><B>-d | --display <I>val</I></B></DT>
+	<DD class="dense">
+   <P class="dense">Specify what X display we should connect to.  Overrides $DISPLAY environment variable.   </P>
+   </DD>
+	
+	
+	<DT class="dense"><B>-f | --config-file <I>val</I></B></DT>
+	<DD class="dense">
+   <P class="dense">Read all config from requested file.  <A href="MyBackground.html#options.Use">Use</A> it <A href="asimagexml.html#if">if</A> you want to use .steprc
+instead of standard config files.   </P>
+   </DD>
+	
+	
+	<DT class="dense"><B>-p | --user-dir <I>val</I></B></DT>
+	<DD class="dense">
+   <P class="dense">Read all the config from requested dir.  <A href="MyBackground.html#options.Use">Use</A> it to override config location
+requested in compile time.   </P>
+   </DD>
+	
+	
+	<DT class="dense"><B>-g | --global-dir <I>val</I></B></DT>
+	<DD class="dense">
+   <P class="dense"><A href="MyBackground.html#options.Use">Use</A> requested dir as a shared config dir.  <A href="MyBackground.html#options.Use">Use</A> it to override shared config location
+requested in compile time.   </P>
+   </DD>
+	
+	
+	<DT class="dense"><B>-V | --verbosity-level <I>val</I></B></DT>
+	<DD class="dense">
+   <P class="dense">Change verbosity of the AfterStep output.  0 - will disable any output;
+1 - will allow only error messages;
+5 - both errors and warnings(default).   </P>
+   </DD>
+	
+	
+	<DT class="dense"><B>     --window <I>val</I></B></DT>
+	<DD class="dense">
+   <P class="dense">Internal <A href="MyBackground.html#options.Use">Use</A>: <A href="MyFrame.html#overview">Window</A> in which action occured.  interface part which has triggered our startup.   </P>
+   </DD>
+	
+	
+	<DT class="dense"><B>     --context <I>val</I></B></DT>
+	<DD class="dense">
+   <P class="dense">Internal <A href="MyBackground.html#options.Use">Use</A>: Context in which action occured.  interface part which has triggered our startup.   </P>
+   </DD>
+	
+	
+	<DT class="dense"><B>     --look <I>val</I></B></DT>
+	<DD class="dense">
+   <P class="dense">Read look config from requested file.  <A href="MyBackground.html#options.Use">Use</A> it <A href="asimagexml.html#if">if</A> you want to use different look
+instead of what was selected from the menu.   </P>
+   </DD>
+	
+	
+	<DT class="dense"><B>     --feel <I>val</I></B></DT>
+	<DD class="dense">
+   <P class="dense">Read feel config from requested file.  <A href="MyBackground.html#options.Use">Use</A> it <A href="asimagexml.html#if">if</A> you want to use different feel
+instead of what was selected from the menu.   </P>
+   </DD>
+	
+	
+	<DT class="dense"><B>     --theme <I>val</I></B></DT>
+	<DD class="dense">
+   <P class="dense">Read theme config from requested file.  <A href="MyBackground.html#options.Use">Use</A> it <A href="asimagexml.html#if">if</A> you want to use different theme
+instead of what was selected from the menu.   </P>
+   </DD>
+	
+	
+	<DT class="dense"><B>-l | --log <I>val</I></B></DT>
+	<DD class="dense">
+   <P class="dense">Save all output into the file.  (instead of printing it to console).   </P>
+   </DD>
+	
+	
+	<DT class="dense"><B>-L | --locale <I>val</I></B></DT>
+	<DD class="dense">
+   <P class="dense"><A href="Functions.html#options.Set">Set</A> language locale.  to be used while displaying <A href="asimagexml.html#text">text</A>.   </P>
+   </DD>
+	
+	
+	<DT class="dense"><B>     --myname <I>val</I></B></DT>
+	<DD class="dense">
+   <P class="dense">Overrides module name.  will be used while parsing config files
+and reporting to AfterStep.   </P>
+   </DD>
+	
+	
+	<DT class="dense"><B>     --geometry <I>val</I></B></DT>
+	<DD class="dense">
+   <P class="dense">Overrides module's geometry.    </P>
+   </DD>
+	
+	
+	<DT class="dense"><B>     --gravity <I>val</I></B></DT>
+	<DD class="dense">
+   <P class="dense">Overrides module's gravity.    </P>
+   </DD>
+	
+</DL>
+</LI>
+</UL>
+
+<A NAME="synopsis"><UL>
+<LI><h3>SYNOPSIS</h3></A>
+<B>afterstep</B> [
+<A href="AfterStep.html#standard_options_list">standard options</A>] 
+</LI>
+</UL>
+
+<A NAME="overview"><UL>
+</A><P class="dense">AfterStep has been almost entirely rewritten in this new incarnation.
+        Here is the short list of new architectural changes:</P>
+<P class="dense">        1.1. New high performance and high quality image handling engine has
+             been developed to fulfill GUI needs. It includes different image
+             transformations, such as scaling, tiling, cropping, blurring,
+             blending of arbitrary number of layers, in-memory image compression,
+             support for 12 different file formats, including its own parser/writer
+             of XPM files, capable of achieving much better performance then
+             default libXpm. Supported image formats are :</P>
+<P class="dense">        XPM, PNG, JPEG, XCF(GIMP image format), PPM, PNM, BMP, ICO,
+             CUR, GIF, TIFF, and XML scripts. Where XML scripts allow for user to
+             create script of transformations to be performed on the image at the
+             time when it gets loaded./para&gt;
+<P class="dense">             libAfterImage also provides support for TTF fonts ( using libfreetype )
+             and smoothed standard X raster fonts.</P>
+<P class="dense">        1.2. <A href="MyFrame.html#overview">Window</A> hints handling has been rewriten and reorganized, and most of the
+             Extended WM specs has been incorporated, as well, as better support for
+             <A href="SupportedHints.html#options.Motif">Motif</A>, <A href="SupportedHints.html#options.ICCCM">ICCCM</A> and old GNOME hints has been implemented.</P>
+<P class="dense">        1.3. All the GUI rendering code has been aggregated into libAfterStep
+             and now all the GUI elements are rendered using consistent approach
+             in every module and every part of the AfterStep proper. From now on
+             interface is build from so called TBars. TBar is rectangular area
+             that may be focused(hilited) or unfocused and pressed or unpressed.
+             Each TBar has the following structure :</P>
+<P class="dense">                - the <A href="asimagexml.html#background">background</A> of the TBar, which is defined by <A href="MyStyle.html#options.MyStyle">MyStyle</A> and state
+                  of the bar - there are two MyStyles assigned to each TBar - one
+                  for focused and one for unfocused state.</P>
+<P class="dense">                - tiles of the TBar. Tiles are smaller features that gets arranged
+                  inside the bar according to its size, alignment, position and
+                  order. Tiles could be static icons ( cannot be pressed );
+                  blocks of buttons - each having two shapes - pressed and normal;
+                  Text labels; Empty space tiles.</P>
+<P class="dense">                  There could be upto 256 tiles, each residing on one of the cells
+                  in 16x16 grid. Several tiles could reside in single cell, in
+                  which case they get superimposed on top of each other.</P>
+<P class="dense">          - <A href="asimagexml.html#bevel">bevel</A> of the TBar. When TBar is rendered all of its tiles are
+                  superimposed on top of its <A href="asimagexml.html#background">background</A>, and resulting image
+                  will have a 3D <A href="asimagexml.html#bevel">bevel</A> drawn on it, using colors from same
+                  <A href="MyStyle.html#options.MyStyle">MyStyle</A> as used for <A href="asimagexml.html#background">background</A>. <A href="Wharf.html#options.Bevel">Bevel</A> could be switched off
+                  partially or entirely. Respective configuration options has
+                  been added  where appropriate. When TBar is pressed - its
+                  <A href="asimagexml.html#bevel">bevel</A> is inverted.</P>
+
+<P class="dense">       When TBar is rendered all of its elements gets superimposed on top
+             of each other using one of 13 blending methods supported by
+             libAfterImage, with default being simple alphablending. See
+             <A href="MyFrame.html#options.MyFrame">MyFrame</A> configuration for more details. This is refrred to as
+             &quot;Composition Method&quot;.</P>
+<P class="dense">       1.4. Due to the fact that AfterStep is using compression to store
+             images in memory - there is no need to have separate root
+             <A href="asimagexml.html#background">background</A> handler, and so asetroot has been discontinued and
+             afterstep proper now does all the root <A href="asimagexml.html#background">background</A> loading.
+             You could simply copy-and-paste your asteroot config into your
+             look file. This has an added advantage of simplifing theme support
+             for root backgrounds.</P>
+<P class="dense">        1.5. Significant work has been done to create libAfterConf which
+             provides easy means for reading configuration options, and
+             facilitates implementation of any configuration tool.</P>
+<P class="dense">       1.6. Some work has been done to improve support for themes. AfterStep
+             proper and modules now load configuration files is this order :</P>
+<P class="dense">       #1 - base config;
+             #2 - look, feel, menu, database, autoexec and module specific config;
+             #3 - theme file;
+             #4 - theme override file;</P>
+<P class="dense">       Theme override file is needed so that user may have a list of
+             critical options that he/she does not want to be changed by any
+             theme. What is missing here is a comprehensive theme building tool.</P>
+<P class="dense">       1.7. AfterStep now make extensive use of X shaped extensions ( where
+             available ) Everything could be shaped now - titlebars, Pager,
+             Wharf, etc. To make some element shaped - <A href="MyStyle.html#options.MyStyle">MyStyle</A> with <A href="MyStyle.html#options.BackPixmap">BackPixmap</A>
+             type 125 or 126 should be used.</P>
+<P class="dense">       1.8. Menus are now treated same as regular windows. They could be
+             configured in database file using preset <A href="ASDatabase.html#options.Style">Style</A> &quot;ASMenu&quot; to have
+             different titlebar buttons, frame decorations, stickiness, etc.
+             <A href="Look.html#options.MenuPinOn">MenuPinOn</A> has been changed to be just another titlebar button,
+             with <A href="Functions.html#options.PinMenu">PinMenu</A> function assigned to it.</P>
+<P class="dense">       1.9. AfterStep no longer uses fixed scheme of 5 titlebar buttons on
+             each side, and order of buttons could be configured in look. There
+             is still limitation to have no more then 10 buttons total.</P></P></UL>
+
+
+<p><A href="preface.html">Preface</A>&nbsp;&nbsp;<A href="visualselect.html">Introduction</A>&nbsp;&nbsp;<A href="index.html">Topic index</A>&nbsp;&nbsp;<A href="Glossary.html">Glossary</A>&nbsp;&nbsp;<A href="#page_top">Back to Top</A>
+<hr>
+<p><FONT face="Verdana, Arial, Helvetica, sans-serif" size="-2">AfterStep version 2.2.11</a></FONT>
+</body>
+</html>

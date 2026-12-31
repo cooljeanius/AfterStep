@@ -1,0 +1,263 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head><meta http-equiv="content-type" content="text/html; charset=ISO-8859-1">
+<title>AfterStep Base configuration</title>
+<style type="text/css">
+	<!--
+
+	body {
+        	margin-top: 5px;
+		background-repeat: repeat;
+	}
+
+	.copy {
+		margin-top: 10px;
+        	margin-left: 4%;
+        	margin-right: 4%;
+	}
+
+	.copy a:link, .copy a:visited {
+        	color:#0FF;
+        	text-decoration:none
+	}
+
+	.copy a:active, .copy a:hover {
+        	color:#FC3;
+        	text-decoration:underline
+	}
+
+	.copy2 {
+		margin-top: 10px;
+        	margin-left: 0;
+        	margin-right: 0;
+	}
+
+	.copy2 a:link, .copy a:visited {
+        	color:#0FF;
+        	text-decoration:none
+	}
+
+	.copy2 a:active, .copy a:hover {
+        	color:#FC3;
+        	text-decoration:underline
+	}
+
+	p.codeBlock {
+		background: #444444;
+		padding: 1em;
+		margin-left: 4em;
+		font-family:Tahoma, Arial, Verdana, Helvetica;
+		font-size:14px;
+	}
+	.container {
+		padding: -1em;
+		margin-left: 0em;
+		margin-right: 1em;
+		width: 100%;
+		background: #ccc;
+		border: 1px solid #000;
+		font-size:13px;
+	}
+	p.dense {
+		text-align: justify;
+		margin-top: 0em;
+		padding: 0em;
+		line-height: 110%;
+	}			       
+	p.sect_header
+	{
+    		background-color: #dddddd;
+    		color: #000000;
+    		text-align: right;
+    		font-size: 11pt;
+	}
+	p.refsect_header
+	{
+    		text-align: left;
+    		font-size: 14px;
+		line-height: 90%;
+	}
+	dl.dense {
+		padding: 0;
+		margin: 0;
+		font-size:14px;
+	}
+	ul.dense {
+	}
+	li.dense {
+		line-height: 110%;
+	}
+	dt.dense {
+		line-height: 110%;
+		text-align: bottom;
+	}
+	dd.dense {
+		font-size:14px;
+	}
+	-->
+</style>
+
+</head>
+<body>
+<A name="page_top"></A>
+<A href="preface.html">Preface</A>&nbsp;&nbsp;<A href="visualselect.html">Introduction</A>&nbsp;&nbsp;<A href="index.html">Topic index</A>&nbsp;&nbsp;<A href="Glossary.html">Glossary</A><p>
+<h1>AfterStep Base configuration</h1><font size=4>essential AfterStep configuration options</font><hr>
+
+<A NAME="related"><UL>
+ </A>
+<A href="AfterStep.html">AfterStep</A>
+ 
+<A href="AutoExec.html">AutoExec</A>
+ <A href="ColorScheme.html#options.Base">Base</A> Configuration
+ 
+<A href="Functions.html">Function</A>
+</UL>
+
+<A NAME="synopsis"><UL>
+</A><P class="dense"> base config file contains most important AfterStep configuration options - Paths to diferent files, virtual screen size, etc. It is loaded prior to any other configuration files.
+</P>
+</UL>
+
+
+
+<UL><LI><A NAME="options"></A><h3>CONFIGURATION OPTIONS :</h3>
+<DL>
+
+<A NAME="options.BrowserCommand">
+	</A><DT class="dense"><B>BrowserCommand<I>number command</I></B></DT>
+     <DD class="dense">
+	<P class="dense">Selects web browser to be used by AfterStep when using the
+	<A href="Functions.html#options.ExecBrowser">ExecBrowser</A> command. Out of supplied list - all possibilities are checked to be present on the system,
+	and first available one will be used.</P>
+	<P class="dense">The default number/command combination is: 0 - $BROWSER, 1 - firefox,2 - x-www-browser, 3 - mozilla-firefox, 4 - mozilla, 5 - opera</P></DD>
+
+<A NAME="options.CursorPath">
+	</A><DT class="dense"><B><A href="Base.html#options.CursorPath">CursorPath</A> <I>path[:path]</I></B></DT>
+	<DD class="dense">
+		<P class="dense">Specifies the paths to locate the cursor files in.</P>
+	</DD>
+
+
+<A NAME="options.DeskTopScale">
+	</A><DT class="dense"><B><A href="Base.html#options.DeskTopScale">DeskTopScale</A> <I>number</I></B></DT>
+	<DD class="dense">
+		<P class="dense">If the geometry is not specified, then a desktop reduction factor
+		is used to calculate the pager's size. Things in the pager
+		window are shown at 1/number of the actual size.</P>
+	</DD>
+
+
+<A NAME="options.DeskTopSize">
+	</A><DT class="dense"><B><A href="Base.html#options.DeskTopSize">DeskTopSize</A> <I>W x H</I></B></DT>
+	<DD class="dense">
+		<P class="dense">If <I>W</I> or <I>H</I> 
+		are less or equal to 100 - they define number of rows and columns in virtual desktop,
+		each sized same as the screen. Otherwise <I>W</I> and 
+		<I>H</I> define the exact size of the virtual desktop in pixels, 
+		but to be no less then the size of the screen.</P>
+	</DD>
+
+
+<A NAME="options.DisableKDEGlobalsTheming">
+	</A><DT class="dense"><B>DisableKDEGlobalsTheming</B></DT>
+	<DD class="dense">
+		<P class="dense">If <A href="asimagexml.html#set">set</A> will prevent AfterStep from updating private kdeglobals file when colorscheme is changed.
+		kdeglobals needs to be updated in order to <A href="asimagexml.html#set">set</A> colors for <A href="SupportedHints.html#options.KDE">KDE</A> apps to match that of the selected colorscheme.</P>
+	</DD>
+
+
+<A NAME="options.DisableSharedMemory">
+	</A><DT class="dense"><B>DisableSharedMemory</B></DT>
+	<DD class="dense">
+		<P class="dense">Disables shared memory support in afterstep. <A href="MyBackground.html#options.Use">Use</A> this
+		<A href="asimagexml.html#if">if</A> you run X remotely, or have issues with shared memory in general.</P>
+	</DD>
+
+
+<A NAME="options.EditorCommand">
+    </A><DT class="dense"><B><A href="Base.html#options.EditorCommand">EditorCommand</A> <I>number command</I></B></DT>
+     <DD class="dense">
+	<P class="dense">Selects editor to be used by AfterStep when using the
+	<A href="Functions.html#options.ExecEditor">ExecEditor</A> command. Out of supplied list - all possibilities are checked to be present on the system,
+	and first available one will be used.</P>
+	<P class="dense">The default number/command combination is: 0- $EDITOR, 1-nedit, 2-xemacs, 3-gedit, 4-kedit, 5-kate</P>
+	</DD>
+
+
+<A NAME="options.FontPath">
+	</A><DT class="dense"><B><A href="Base.html#options.FontPath">FontPath</A> <I>path[:path]</I></B></DT>
+	<DD class="dense">
+		<P class="dense">Specifies the paths to locate the font files in.</P>
+		<P class="dense">Suported are standard X11 fonts and Truetype fonts through
+		the FreeType library.<P class="dense"></P></P></DD>
+
+<A NAME="options.IconPath">
+	</A><DT class="dense"><B><A href="Base.html#options.IconPath">IconPath</A> <I>path[:path]</I></B></DT>
+	<DD class="dense">
+		<P class="dense">Specifies the paths to locate the  bitmaps  in,  typically  used
+		only <A href="asimagexml.html#if">if</A> XPM, JPEG, or PNG images aren't available. Valid bitmaps
+		are standard X11 XBM's.</P>
+	</DD>
+
+
+<A NAME="options.ModulePath">
+	</A><DT class="dense"><B><A href="Base.html#options.ModulePath">ModulePath</A> <I>path[:path]</I></B></DT>
+	<DD class="dense">
+		<P class="dense">Specifies the paths to locate the Modules in.</P>
+	</DD>
+
+
+
+<A NAME="options.Path">
+	</A><DT class="dense"><B><A href="Base.html#options.Path">Path</A> <I>path:path:path</I></B></DT>
+	<DD class="dense">
+		<P class="dense">Specifies the search paths for icons (IconPath), fonts (FontPath), pixmaps (PixmapPath), cursors (CursorPath) and scripts (ScriptPath). Multiple entries for a given search path are separated by a colon.</P>
+	</DD>
+
+
+<A NAME="options.PixmapPath">
+	</A><DT class="dense"><B><A href="Base.html#options.PixmapPath">PixmapPath</A> <I>path[:path]</I></B></DT>
+	<DD class="dense">
+		<P class="dense">Specifies the paths to locate the pixmaps in.  Valid pixmaps are
+		currently XCF, XPM, PPM/PNM, ICO, GIF, XML Images, JPEG, PNG and TIFF.</P>
+	</DD>
+
+
+
+<A NAME="options.TermCommand">
+    </A><DT class="dense"><B><A href="Base.html#options.TermCommand">TermCommand</A> <I>number command</I></B></DT>
+     <DD class="dense">
+	<P class="dense">Selects terminal emulator to be used by AfterStep when using the
+	<A href="Functions.html#options.ExecInTerm">ExecInTerm</A> command, where the first matching one will be used.</P>
+	<P class="dense">The default number/command combination is: 0-aterm, 1-rxvt, 2-xterm</P>
+     </DD>
+
+
+<A NAME="options.gtkrc20Path">
+	</A><DT class="dense"><B><A href="Base.html#options.gtkrc20Path">gtkrc20Path</A> <I>path</I></B></DT>
+	<DD class="dense">
+		<P class="dense"><A href="asimagexml.html#set">set</A> fullfilename for gtkrc file to be generated by AfterStep from gtkrc-20_template
+		on colorscheme changes. Default is ~/.gtkrc-2.0. Change to prevent mangling of your own gtkrc.
+		More sensible approach is to edit the template.</P>
+	</DD>
+
+
+<A NAME="options.gtkrcPath">
+	</A><DT class="dense"><B><A href="Base.html#options.gtkrcPath">gtkrcPath</A> <I>path</I></B></DT>
+	<DD class="dense">
+		<P class="dense"><A href="asimagexml.html#set">set</A> fullfilename for gtkrc file to be generated by AfterStep from gtkrc_template
+		on colorscheme changes for GTK 1.x apps. Default is ~/.gtkrc. Change to prevent mangling of your own gtkrc.
+		More sensible approach is to edit the template.</P>
+	</DD>
+
+
+</DL></P></LI>
+</UL>
+
+
+
+<p><A href="preface.html">Preface</A>&nbsp;&nbsp;<A href="visualselect.html">Introduction</A>&nbsp;&nbsp;<A href="index.html">Topic index</A>&nbsp;&nbsp;<A href="Glossary.html">Glossary</A>&nbsp;&nbsp;<A href="#page_top">Back to Top</A>
+<hr>
+<p><FONT face="Verdana, Arial, Helvetica, sans-serif" size="-2">AfterStep version 2.2.11</a></FONT>
+</body>
+</html>

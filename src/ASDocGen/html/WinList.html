@@ -1,0 +1,571 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head><meta http-equiv="content-type" content="text/html; charset=ISO-8859-1">
+<title>Module:WinList_defaults</title>
+<style type="text/css">
+	<!--
+
+	body {
+        	margin-top: 5px;
+		background-repeat: repeat;
+	}
+
+	.copy {
+		margin-top: 10px;
+        	margin-left: 4%;
+        	margin-right: 4%;
+	}
+
+	.copy a:link, .copy a:visited {
+        	color:#0FF;
+        	text-decoration:none
+	}
+
+	.copy a:active, .copy a:hover {
+        	color:#FC3;
+        	text-decoration:underline
+	}
+
+	.copy2 {
+		margin-top: 10px;
+        	margin-left: 0;
+        	margin-right: 0;
+	}
+
+	.copy2 a:link, .copy a:visited {
+        	color:#0FF;
+        	text-decoration:none
+	}
+
+	.copy2 a:active, .copy a:hover {
+        	color:#FC3;
+        	text-decoration:underline
+	}
+
+	p.codeBlock {
+		background: #444444;
+		padding: 1em;
+		margin-left: 4em;
+		font-family:Tahoma, Arial, Verdana, Helvetica;
+		font-size:14px;
+	}
+	.container {
+		padding: -1em;
+		margin-left: 0em;
+		margin-right: 1em;
+		width: 100%;
+		background: #ccc;
+		border: 1px solid #000;
+		font-size:13px;
+	}
+	p.dense {
+		text-align: justify;
+		margin-top: 0em;
+		padding: 0em;
+		line-height: 110%;
+	}			       
+	p.sect_header
+	{
+    		background-color: #dddddd;
+    		color: #000000;
+    		text-align: right;
+    		font-size: 11pt;
+	}
+	p.refsect_header
+	{
+    		text-align: left;
+    		font-size: 14px;
+		line-height: 90%;
+	}
+	dl.dense {
+		padding: 0;
+		margin: 0;
+		font-size:14px;
+	}
+	ul.dense {
+	}
+	li.dense {
+		line-height: 110%;
+	}
+	dt.dense {
+		line-height: 110%;
+		text-align: bottom;
+	}
+	dd.dense {
+		font-size:14px;
+	}
+	-->
+</style>
+
+</head>
+<body>
+<A name="page_top"></A>
+<A href="preface.html">Preface</A>&nbsp;&nbsp;<A href="visualselect.html">Introduction</A>&nbsp;&nbsp;<A href="index.html">Topic index</A>&nbsp;&nbsp;<A href="Glossary.html">Glossary</A><p>
+<h1>Module:WinList_defaults</h1><font size=4>AfterStep module displaying list of opened windows</font><hr>
+
+
+<A NAME="synopsis"><UL>
+<LI><h3>SYNOPSIS</h3></A>
+<B>WinList</B> [
+<A href="AfterStep.html#standard_options_list">standard options</A>] 
+</LI>
+</UL>
+
+
+
+<UL><LI><A NAME="options"></A><h3>CONFIGURATION OPTIONS :</h3>
+<DL>
+
+<A NAME="options.Action">
+	</A><DT class="dense"><B><A href="WinList.html#options.Action">Action</A> <I>1|2|3|4|5  action</I></B></DT>
+	<DD class="dense">
+		<P class="dense">Defines what function should be executed on the window
+		when specific mouse button is clicked over window's button.
+		</P>
+	</DD>
+
+
+<A NAME="options.Align">
+	</A><DT class="dense"><B><A href="MyBackground.html#options.Align">Align</A> <I><A href="Align.html#options.Left">Left</A>,<A href="Align.html#options.Right">Right</A>,<A href="Align.html#options.Top">Top</A>,Bottom</I></B></DT>
+	<DD class="dense">
+		<P class="dense">Sets align of the <A href="asimagexml.html#text">text</A> label in WinList buttons.</P>
+		<P class="dense">See Also: 
+<A href="Align.html#synopsis">Alignment flags</A> for further details.</P>
+	</DD>
+
+
+<A NAME="options.AllowCollides">
+	</A><DT class="dense"><B>AllowCollides</B></DT>
+	<DD class="dense">
+		<P class="dense">FIXME: add proper description here.</P>
+	</DD>
+
+
+<A NAME="options.BalloonBorderHilite">
+	</A><DT class="dense"><B>BalloonBorderHilite</B></DT>
+	<DD class="dense">
+		<P class="dense">Defines the <A href="asimagexml.html#bevel">bevel</A> to be drawn around balloons - replaces the
+		<A href="ASDatabaseEntry.html#options.BorderWidth">BorderWidth</A> setting.</P>
+		<P class="dense">See Also: 
+<A href="Bevel.html#synopsis">Bevel flags</A> for further details.</P>
+	</DD>
+
+
+<A NAME="options.BalloonCloseDelay">
+	</A><DT class="dense"><B><A href="Pager.html#options.BalloonCloseDelay">BalloonCloseDelay</A> <I>number</I></B></DT>
+	<DD class="dense">
+		<P class="dense">Determines the delay in ms between when balloon is shown and
+		before it disapears.</P>
+	</DD>
+
+
+<A NAME="options.BalloonDelay">
+	</A><DT class="dense"><B><A href="Pager.html#options.BalloonDelay">BalloonDelay</A> <I>number</I></B></DT>
+	<DD class="dense">
+		<P class="dense">Specifies the pers to delay the appearance of the balloon.</P>
+	</DD>
+
+
+<A NAME="options.BalloonStyle">
+	</A><DT class="dense"><B><A href="Pager.html#options.BalloonStyle">BalloonStyle</A> <I>MyStyle</I></B></DT>
+	<DD class="dense">
+		<P class="dense"><A href="MyStyle.html#options.MyStyle">MyStyle</A> to be used to draw balloon. Note that balloons could be
+		shaped (BackPixmap 125 and 126).</P>
+	</DD>
+
+
+<A NAME="options.BalloonTextPaddingX">
+	</A><DT class="dense"><B><A href="Pager.html#options.BalloonTextPaddingX">BalloonTextPaddingX</A> size</B></DT>
+	<DD class="dense">
+		<P class="dense">width of the border around the <A href="asimagexml.html#text">text</A> in balloons.</P>
+	</DD>
+
+
+<A NAME="options.BalloonTextPaddingY">
+	</A><DT class="dense"><B><A href="Pager.html#options.BalloonTextPaddingY">BalloonTextPaddingY</A> size</B></DT>
+	<DD class="dense">
+		<P class="dense">height of the border around the <A href="asimagexml.html#text">text</A> in balloons.</P>
+	</DD>
+
+
+<A NAME="options.BalloonXOffset">
+	</A><DT class="dense"><B><A href="Pager.html#options.BalloonXOffset">BalloonXOffset</A> <I>offset</I></B></DT>
+	<DD class="dense">
+		<P class="dense">Specifies the horizontal offset (in pixels) to use when displaying balloons.</P>
+	</DD>
+
+
+<A NAME="options.BalloonYOffset">
+	</A><DT class="dense"><B><A href="Pager.html#options.BalloonYOffset">BalloonYOffset</A> <I>offset</I></B></DT>
+	<DD class="dense">
+		<P class="dense">Specifies the vertical offset (in pixels) to use when displaying balloons.</P>
+	</DD>
+
+
+<A NAME="options.Balloons">
+	</A><DT class="dense"><B>Balloons</B></DT>
+	<DD class="dense">
+		<P class="dense">Turns  on  the balloon feature. A &quot;balloon&quot; is displayed showing
+		the name of the button the pointer is resting on in the WinList.
+		The  balloon <A href="asimagexml.html#background">background</A> and <A href="asimagexml.html#text">text</A> are configured with the <A href="MyStyle.html#options.MyStyle">MyStyle</A>
+		&quot;*WinListBalloon&quot;</P>
+	</DD>
+
+
+<A NAME="options.Bevel">
+	</A><DT class="dense"><B><A href="Wharf.html#options.Bevel">Bevel</A> <I><A href="Align.html#options.None">None</A>,<A href="Align.html#options.Left">Left</A>,<A href="Align.html#options.Right">Right</A>,<A href="Align.html#options.Top">Top</A>, <A href="Align.html#options.Bottom">Bottom</A>, NoOutline</I></B></DT>
+	<DD class="dense">
+		<P class="dense">Defines 3D <A href="asimagexml.html#bevel">bevel</A> of WinList buttons.</P>
+		<P class="dense">See Also: 
+<A href="Bevel.html#synopsis">Bevel flags</A> for further details.</P>
+	</DD>
+
+
+<A NAME="options.CompositionMethod">
+	</A><DT class="dense"><B>CompositionMethod</B></DT>
+	<DD class="dense">
+		<P class="dense">Sets composition method to be used to draw WinList buttons. Default is
+		<A href="ColorScheme.html#color_values.alpha">alpha</A>-blending. Valid values are in range 130-145.</P>
+	</DD>
+
+
+
+<A NAME="options.FBevel">
+	</A><DT class="dense"><B><A href="WinList.html#options.FBevel">FBevel</A> <I><A href="Align.html#options.None">None</A>,<A href="Align.html#options.Left">Left</A>,<A href="Align.html#options.Right">Right</A>,<A href="Align.html#options.Top">Top</A>, <A href="Align.html#options.Bottom">Bottom</A>, NoOutline</I></B></DT>
+	<DD class="dense">
+		<P class="dense">Defines 3D <A href="asimagexml.html#bevel">bevel</A> of WinList buttons for windows that are in
+        	focused state.</P>
+		<P class="dense">See Also: 
+<A href="Bevel.html#synopsis">Bevel flags</A> for further details.</P>
+	</DD>
+
+
+<A NAME="options.FCompositionMethod">
+	</A><DT class="dense"><B>FCompositionMethod</B></DT>
+	<DD class="dense">
+		<P class="dense"><A href="Wharf.html#options.CompositionMethod">CompositionMethod</A> for WinList buttons representing
+		focused windows.</P>
+	</DD>
+
+
+<A NAME="options.FillRowsFirst">
+	</A><DT class="dense"><B>FillRowsFirst</B></DT>
+	<DD class="dense">
+		<P class="dense">Flag, indicating that WinList should should add new row
+		when new button	is added, and only <A href="asimagexml.html#if">if</A> <A href="WinList.html#options.MaxRows">MaxRows</A> or max height
+		is reached - add new column. By Default WinLIst adds columns
+		first.</P>
+	</DD>
+
+
+<A NAME="options.FocusedBevel">
+	</A><DT class="dense"><B>FocusedBevel</B></DT>
+	<DD class="dense">
+		<P class="dense"><A href="ASDatabase.html#options.Style">Style</A> used when defining the <A href="Wharf.html#options.Bevel">Bevel</A> appearance for the active window.</P>
+		<P class="dense">See Also: 
+<A href="Bevel.html#synopsis">Bevel flags</A> for further details.</P>
+	</DD>
+
+
+<A NAME="options.FocusedStyle">
+	</A><DT class="dense"><B><A href="WinList.html#options.FocusedStyle">FocusedStyle</A> <I>&quot;style&quot;</I></B></DT>
+	<DD class="dense">
+		<P class="dense"><A href="MyStyle.html#options.MyStyle">MyStyle</A> to be used for rendering of window buttons for windows thar are
+        in focused state.</P>
+	</DD>
+
+
+<A NAME="options.Geometry">
+	</A><DT class="dense"><B><A href="Pager.html#options.Geometry">Geometry</A> <I>+x+y</I></B></DT>
+	<DD class="dense">
+		<P class="dense">Specifies the location of the  WinList  window.
+		Note that only position can be specified - size is defined by
+		other parameters and number of buttons.</P>
+	</DD>
+
+
+<A NAME="options.HSpacing">
+	</A><DT class="dense"><B>HSpacing</B></DT>
+	<DD class="dense">
+		<P class="dense">FIXME: add proper description here.</P>
+	</DD>
+
+
+<A NAME="options.IconAlign">
+	</A><DT class="dense"><B><A href="WinList.html#options.IconAlign">IconAlign</A> align[,align[,...]]</B></DT>
+	<DD class="dense">
+		<P class="dense">Alignment of the icon</P>
+		<P class="dense">See Also: 
+<A href="Align.html#synopsis">Look Alignment flags</A> for further details.</P>
+	</DD>
+
+
+<A NAME="options.IconLocation">
+	</A><DT class="dense"><B><A href="WinList.html#options.IconLocation">IconLocation</A> location</B></DT>
+	<DD class="dense">
+		<P class="dense">Determines where icon is placed in relation to <A href="asimagexml.html#text">text</A> label. Numbers from 1 to 9. 
+		On keypad 5 represent the <A href="asimagexml.html#text">text</A> label, so other numbers represent location of the icon 
+		to be the same as location of the key in relation to 5. Say location 6 is to the right of the <A href="asimagexml.html#text">text</A> label.</P>
+	</DD>
+
+
+<A NAME="options.IconSize">
+	</A><DT class="dense"><B><A href="WinList.html#options.IconSize">IconSize</A> WxH</B></DT>
+	<DD class="dense">
+		<P class="dense">Setxs the size icon should be scaled to.</P>
+	</DD>
+
+
+<A NAME="options.MaxColWidth">
+	</A><DT class="dense"><B><A href="WinList.html#options.MaxColWidth">MaxColWidth</A> <I>width</I></B></DT>
+	<DD class="dense">
+		<P class="dense">Maximum width of the column.
+		Older *WinListMaxWidth is still supported for compatibility, but
+		depreciated.</P>
+	</DD>
+
+
+<A NAME="options.MaxColumns">
+	</A><DT class="dense"><B><A href="WinList.html#options.MaxColumns">MaxColumns</A> <I>count</I></B></DT>
+	<DD class="dense">
+		<P class="dense">Maximum number of columns in WinList.</P>
+	</DD>
+
+
+<A NAME="options.MaxRows">
+	</A><DT class="dense"><B><A href="WinList.html#options.MaxRows">MaxRows</A> <I>count</I></B></DT>
+	<DD class="dense">
+		<P class="dense">Maximum number of rows in WinList.</P>
+	</DD>
+
+
+<A NAME="options.MaxSize">
+	</A><DT class="dense"><B><A href="WinList.html#options.MaxSize">MaxSize</A> <I>WxH</I></B></DT>
+	<DD class="dense">
+		<P class="dense">Maximum size of the WinList. WinList will not grow larger then
+		this size, when number of buttons increase, but instead it will shrink
+		buttons to fit in allowed space. You can <A href="asimagexml.html#set">set</A> only Width, only
+		Height or both. extra rows/columns could be added when max size is
+		reached in one direction.</P>
+	</DD>
+
+
+<A NAME="options.MaxWidth">
+	</A><DT class="dense"><B>MaxWidth</B></DT>
+	<DD class="dense">
+		<P class="dense">This is depreciated and just there for compatibility.
+		Please use <A href="WinList.html#options.MaxSize">MaxSize</A>/<A href="WinList.html#options.MinSize">MinSize</A> instead.</P>
+	</DD>
+
+
+<A NAME="options.MinColWidth">
+	</A><DT class="dense"><B><A href="WinList.html#options.MinColWidth">MinColWidth</A> <I>width</I></B></DT>
+	<DD class="dense">
+		<P class="dense">Minimum width of the column</P>
+	</DD>
+
+
+<A NAME="options.MinColWidth">
+	</A><DT class="dense"><B><A href="WinList.html#options.MinColWidth">MinColWidth</A> <I>width</I></B></DT>
+	<DD class="dense">
+		<P class="dense">Minimum width of the column</P>
+	</DD>
+
+
+<A NAME="options.MinSize">
+	</A><DT class="dense"><B><A href="WinList.html#options.MinSize">MinSize</A> <I>WxH</I></B></DT>
+	<DD class="dense">
+		<P class="dense">Minimum size of the WinList. WinList will not shrink smaller then this
+		size, when number of buttons is small, but instead it will enlarge
+		buttons to fill extra space. You can <A href="asimagexml.html#set">set</A> only Width, only Height or
+		both.</P>
+	</DD>
+
+
+<A NAME="options.MyStyle">
+	</A><DT class="dense"><B>MyStyle</B></DT>
+	<DD class="dense">
+		<P class="dense">Styles for different WinList properties are called from the file &quot;winlist&quot;, and the associated <A href="MyStyle.html#options.MyStyle">MyStyle</A> definitions are located in a selected Look file. Fonts, foreground and <A href="asimagexml.html#background">background</A> colors, gradients, pixmaps, and <A href="asimagexml.html#text">text</A> styles can be specified for WinList's components.</P>
+		<P class="dense">See Also: 
+<A href="MyStyle.html#synopsis">MyStyle definition</A> for further details.</P>
+	</DD>
+
+
+<A NAME="options.NoBalloons">
+	</A><DT class="dense"><B>NoBalloons</B></DT>
+	<DD class="dense">
+		<P class="dense">FIXME: add proper description here.</P>
+	</DD>
+
+
+<A NAME="options.NoCollides">
+	</A><DT class="dense"><B>NoCollides</B></DT>
+	<DD class="dense">
+		<P class="dense">FIXME: add proper description here.</P>
+	</DD>
+
+
+<A NAME="options.NoCollidesSpacing">
+	</A><DT class="dense"><B>NoCollidesSpacing</B></DT>
+	<DD class="dense">
+		<P class="dense">FIXME: add proper description here.</P>
+	</DD>
+
+
+
+<A NAME="options.SBevel">
+	</A><DT class="dense"><B><A href="WinList.html#options.SBevel">SBevel</A> <I><A href="Align.html#options.None">None</A>,<A href="Align.html#options.Left">Left</A>,<A href="Align.html#options.Right">Right</A>,<A href="Align.html#options.Top">Top</A>, <A href="Align.html#options.Bottom">Bottom</A>, NoOutline</I></B></DT>
+	<DD class="dense">
+		<P class="dense">Defines 3D <A href="asimagexml.html#bevel">bevel</A> of WinList buttons for windows that are in
+        	sticky state.</P>
+		<P class="dense">See Also: 
+<A href="Bevel.html#synopsis">Bevel flags</A> for further details.</P>
+	</DD>
+
+
+<A NAME="options.SCompositionMethod">
+	</A><DT class="dense"><B>SCompositionMethod</B></DT>
+	<DD class="dense">
+		<P class="dense"><A href="Wharf.html#options.CompositionMethod">CompositionMethod</A> for WinList buttons representing sticky
+		windows.</P>
+	</DD>
+
+
+<A NAME="options.ScaleIconToTextHeight">
+	</A><DT class="dense"><B>ScaleIconToTextHeight</B></DT>
+	<DD class="dense">
+		<P class="dense">If <A href="asimagexml.html#set">set</A> will cause icon to be scaled to the height of the <A href="asimagexml.html#text">text</A> label.</P>
+	</DD>
+
+
+<A NAME="options.ShapeToContents">
+	</A><DT class="dense"><B>ShapeToContents</B></DT>
+	<DD class="dense">
+		<P class="dense">When Shaped extensions are available - it will cause
+		WinList to have non-rectangular shape to wrap around
+		columns/rows of buttons.</P>
+	</DD>
+
+
+<A NAME="options.ShowHints">
+	</A><DT class="dense"><B>ShowHints</B></DT>
+	<DD class="dense">
+		<P class="dense">FIXME: add proper description here.</P>
+		<P class="dense">See Also: 
+<A href="Balloon Contents.html#synopsis">Balloon Contents flags</A> for further details.</P>
+	</DD>
+
+
+<A NAME="options.ShowIcon">
+	</A><DT class="dense"><B>ShowIcon</B></DT>
+	<DD class="dense">
+		<P class="dense">Will make WinList show an icon next to the window name.</P>
+	</DD>
+
+
+<A NAME="options.Spacing">
+	</A><DT class="dense"><B><A href="WinList.html#options.Spacing">Spacing</A> <I>pixels</I></B></DT>
+	<DD class="dense">
+		<P class="dense">Based-on the WinList font height, this function adds the specified number of pixels above and below the displayed <A href="asimagexml.html#text">text</A>. Note that this function will also increase the size of the icon images in WinList.</P>
+	</DD>
+
+
+<A NAME="options.StickyBevel">
+	</A><DT class="dense"><B>StickyBevel</B></DT>
+	<DD class="dense">
+		<P class="dense"><A href="ASDatabase.html#options.Style">Style</A> used when defining the <A href="Wharf.html#options.Bevel">Bevel</A> appearance for Sticky windows (those windows tagged as Sticky that appear on all views and desktops).</P>
+		<P class="dense">See Also: 
+<A href="Bevel.html#synopsis">Bevel flags</A> for further details.</P>
+	</DD>
+
+
+<A NAME="options.StickyStyle">
+	</A><DT class="dense"><B><A href="ASDatabaseEntry.html#options.StickyStyle">StickyStyle</A> <I></I></B></DT>
+	<DD class="dense">
+		<P class="dense"><A href="MyStyle.html#options.MyStyle">MyStyle</A> to be used for rendering of window buttons for windows thar are
+        in sticky state.</P>
+	</DD>
+
+
+<A NAME="options.UBevel">
+	</A><DT class="dense"><B><A href="WinList.html#options.UBevel">UBevel</A> <I><A href="Align.html#options.None">None</A>,<A href="Align.html#options.Left">Left</A>,<A href="Align.html#options.Right">Right</A>,<A href="Align.html#options.Top">Top</A>, <A href="Align.html#options.Bottom">Bottom</A>, NoOutline</I></B></DT>
+	<DD class="dense">
+		<P class="dense">Defines 3D <A href="asimagexml.html#bevel">bevel</A> of WinList buttons for windows that are in
+        	unfocused state.</P>
+		<P class="dense">See Also: 
+<A href="Bevel.html#synopsis">Bevel flags</A> for further details.</P>
+	</DD>
+
+
+<A NAME="options.UCompositionMethod">
+	</A><DT class="dense"><B>UCompositionMethod</B></DT>
+	<DD class="dense">
+		<P class="dense"><A href="Wharf.html#options.CompositionMethod">CompositionMethod</A> for WinList buttons representing
+		unfocused windows.</P>
+	</DD>
+
+
+<A NAME="options.UnfocusedBevel">
+	</A><DT class="dense"><B>UnfocusedBevel</B></DT>
+	<DD class="dense">
+		<P class="dense"><A href="ASDatabase.html#options.Style">Style</A> used when defining the <A href="Wharf.html#options.Bevel">Bevel</A> appearance inactive active windows.</P>
+		<P class="dense">See Also: 
+<A href="Bevel.html#synopsis">Bevel flags</A> for further details.</P>
+	</DD>
+
+
+<A NAME="options.UnfocusedStyle">
+	</A><DT class="dense"><B><A href="WinList.html#options.UnfocusedStyle">UnfocusedStyle</A> <I>&quot;style&quot;</I></B></DT>
+	<DD class="dense">
+		<P class="dense"><A href="MyStyle.html#options.MyStyle">MyStyle</A> to be used for rendering of window buttons for windows thar are
+        in focused state.</P>
+	</DD>
+
+
+<A NAME="options.UrgentStyle">
+	</A><DT class="dense"><B>UrgentStyle</B></DT>
+	<DD class="dense">
+		<P class="dense">FIXME: add proper description here.</P>
+	</DD>
+
+
+<A NAME="options.UseName">
+	</A><DT class="dense"><B><A href="WinList.html#options.UseName">UseName</A> <I>0|1|2|3|5</I></B></DT>
+	<DD class="dense">
+		<P class="dense">Tells WinList what type of name to use for displaying in
+		WinList label.</P>
+		<P class="dense"># 0 - Name, 1 - icon, 2 - res_name, 3 - res_class, 5 - display only icon but no <A href="asimagexml.html#text">text</A> in winlist
+		</P>
+	</DD>
+
+
+<A NAME="options.UseSkipList">
+	</A><DT class="dense"><B>UseSkipList</B></DT>
+	<DD class="dense">
+		<P class="dense">Obey SkipWinList flags <A href="asimagexml.html#set">set</A> by applications or database config.</P>
+	</DD>
+
+
+<A NAME="options.VSpacing">
+	</A><DT class="dense"><B>VSpacing</B></DT>
+	<DD class="dense">
+		<P class="dense">FIXME: add proper description here.</P>
+	</DD>
+
+
+</DL></P></LI>
+</UL>
+
+<A NAME="overview"><UL>
+</A><P class="dense">The <B>WinList</B> module provides a window list made up of buttons, each
+corresponding to a window that AfterStep is managing.  Clicking on the
+buttons with any of the three mouse buttons will either do a default
+action or can be user configured by editing the <I>winlist</I> file.</P>
+</UL>
+
+
+<p><A href="preface.html">Preface</A>&nbsp;&nbsp;<A href="visualselect.html">Introduction</A>&nbsp;&nbsp;<A href="index.html">Topic index</A>&nbsp;&nbsp;<A href="Glossary.html">Glossary</A>&nbsp;&nbsp;<A href="#page_top">Back to Top</A>
+<hr>
+<p><FONT face="Verdana, Arial, Helvetica, sans-serif" size="-2">AfterStep version 2.2.11</a></FONT>
+</body>
+</html>
