@@ -3,7 +3,9 @@
 *.o
 *~
 Makefile
+confdefs.h
 config.h
+conftest.*
 Makefile.defines
 Makefile.common
 Makefile.common.lib
@@ -18,3 +20,5 @@ Makefile.common.lib
 *.so
 *.dll
 *.dylib
+base
+configure.h

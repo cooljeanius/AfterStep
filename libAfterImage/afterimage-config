@@ -1,9 +1,9 @@
 #! /bin/sh
 
-prefix=/opt/local
-exec_prefix=/opt/local
-AFTERIMAGE_LIBS="-L/opt/local/lib -lAfterImage  -lAfterBase -lfreetype -lz -lbz2 -lrsvg-2 -lm -lgio-2.0 -lgdk_pixbuf-2.0 -lcairo -lgobject-2.0 -lglib-2.0 -lintl -ltiff -lX11 -lSM -lICE -lXext -ljpeg -lpng -lz -lm"
-AFTERIMAGE_LIBS_EXTERNAL="-L/opt/local/lib -lfreetype -lz -lbz2 -L/opt/local/lib -lrsvg-2 -lm -lgio-2.0 -lgdk_pixbuf-2.0 -lcairo -lgobject-2.0 -lglib-2.0 -lintl   -ltiff -lX11  -L/opt/local/lib   -lSM -lICE -lXext -ljpeg -lpng -lz -lm"
+prefix=/usr/local
+exec_prefix=/usr/local
+AFTERIMAGE_LIBS="-L/usr/local/lib -lAfterImage  -lAfterBase -L/opt/local/lib -lfreetype -L/opt/local/lib -lrsvg-2 -lm -lgio-2.0 -lgdk_pixbuf-2.0 -lgobject-2.0 -lglib-2.0 -lintl -lcairo -lX11 -L/opt/local/lib -lSM -lICE -lXext -lz -lm"
+AFTERIMAGE_LIBS_EXTERNAL="-L/opt/local/lib -lfreetype -L/opt/local/lib -lrsvg-2 -lm -lgio-2.0 -lgdk_pixbuf-2.0 -lgobject-2.0 -lglib-2.0 -lintl -lcairo -lX11  -L/opt/local/lib   -lSM -lICE -lXext -lz -lm"
 HAVE_AFTERBASE="yes"
 AFTERIMAGE_PREF_FORMAT="png"
 AFTERIMAGE_X_SUPPORT="yes"
@@ -100,9 +100,9 @@ if test "$echo_exec_prefix" = "yes" ; then
 fi
 
 if test "$echo_cflags" = "yes" ; then
- cflags="-I/opt/local/include/libAfterImage"
- if test "/opt/local/include" != "/usr/include" ; then
-  echo $cflags -I/opt/local/include
+ cflags="-I/usr/local/include/libAfterImage"
+ if test "/usr/local/include" != "/usr/include" ; then
+  echo $cflags -I/usr/local/include
  else
   echo $cflags
  fi
@@ -115,8 +115,8 @@ if test "$echo_libs" = "yes" ; then
         	libs="-lAfterBase $libs"
  	fi
  	libs="-lAfterImage $libs" 
-	if test "/opt/local/lib" != "/usr/lib" ; then
-  		echo -L/opt/local/lib $libs
+	if test "/usr/local/lib" != "/usr/lib" ; then
+  		echo -L/usr/local/lib $libs
  	else
   		echo $libs
  	fi
@@ -127,7 +127,7 @@ fi
 
 if test "$echo_libtool" = "yes" ; then
  convlib="libAfterImage.la"
- echo /opt/local/lib/$convlib
+ echo /usr/local/lib/$convlib
 fi
 
 if test "$echo_have_afterbase" = "yes" ; then
