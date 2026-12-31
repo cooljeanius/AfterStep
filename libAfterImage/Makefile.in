@@ -319,6 +319,7 @@ deps:
 		  fi; \
 		  buf="./"`echo "$$file " | sed "s/.c /.o /g"`: ; \
 		  for d in `grep "#include \"" < $$file | awk -F \" '{print $$2}'`; do \
+		      case "$$d" in win32/*|../win32/*) test -f "$$d" || continue ;; esac; \
 		      if test "x$$buf" != "x"; then \
 		         echo $$buf \\ >>.depend ; \
 		      fi; \
