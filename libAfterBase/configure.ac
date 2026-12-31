@@ -9,6 +9,7 @@ dnl#Copyright (c) 1997 1998 Guylhem AZNAR <guylhem@oeil.qc.ca>
 AC_PREREQ([2.69])
 AC_INIT([libAfterBase],[1.14],[as-bugs@afterstep.org],[libAfterBase.tar])
 AC_CONFIG_SRCDIR([afterbase_config.h.in])
+AC_CONFIG_AUX_DIR([../autoconf])
 
 version=$PACKAGE_VERSION
 version_major="1"
