@@ -8,7 +8,8 @@ CCFLAGS         = @CFLAGS@
 EXTRA_DEFINES	= @DEFINE_XLOCALE@
 
 RANLIB		= @RANLIB@
-AR		= ar clq
+AR		= @AR@
+ARFLAGS		= rcs
 CP		= @CP@
 MV		= @MV@
 MKDIR		= @MKDIR@

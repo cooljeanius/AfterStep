@@ -680,6 +680,7 @@ MKDIR
 CP
 MV
 RANLIB
+AR
 INSTALL_LIB
 INSTALL_DATA
 INSTALL_PROGRAM
@@ -4865,6 +4866,12 @@ esac
   fi
 else
   RANLIB="$ac_cv_prog_RANLIB"
+fi
+
+if test -n "$AR"; then
+  ac_cv_prog_AR="$AR"
+else
+  AR=ar
 fi
 
 	for ac_prog in 'bison -y' byacc

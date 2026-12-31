@@ -52,7 +52,8 @@ CCFLAGS         = @CFLAGS@
 EXTRA_DEFINES	= @DEFINE_XLOCALE@
 
 RANLIB		= @RANLIB@
-AR		= ar clq
+AR		= @AR@
+ARFLAGS		= rcs
 CP		= @CP@
 MV		= @MV@
 MKDIR		= @MKDIR@
@@ -291,7 +292,7 @@ deps:
 
 $(LIB_STATIC):	$(LIB_OBJS) $(LIB_INCS)
 		/bin/rm -rf $(LIB_STATIC)
-		$(AR) $(LIB_STATIC) $(LIB_OBJS)
+		$(AR) $(ARFLAGS) $(LIB_STATIC) $(LIB_OBJS)
 		$(RANLIB) $(LIB_STATIC)
 
 .c.o:

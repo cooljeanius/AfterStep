@@ -213,6 +213,9 @@ export INSTALL_LIB
 
 AC_PROG_RANLIB
 export RANLIB
+AC_CHECK_TOOL([AR], [ar])
+AC_SUBST([AR])
+export AR
 
 AC_PATH_PROG([MV], [mv], [mv])
 export MV

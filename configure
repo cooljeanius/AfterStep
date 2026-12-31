@@ -731,6 +731,7 @@ MKDIR
 CP
 MV
 RANLIB
+AR
 INSTALL_DATA
 INSTALL_SCRIPT
 INSTALL_PROGRAM
@@ -4918,6 +4919,13 @@ else
 fi
 
 export RANLIB
+
+if test -n "$AR"; then
+  ac_cv_prog_AR="$AR"
+else
+  AR=ar
+fi
+export AR
 
 # Extract the first word of "mv", so it can be a program name with args.
 set dummy mv; ac_word=$2

@@ -78,7 +78,8 @@ CCFLAGS         = @CFLAGS@  @MMX_CFLAGS@
 EXTRA_DEFINES	= @DEFINE_XLOCALE@
 
 RANLIB		= @RANLIB@
-AR		= ar clq
+AR		= @AR@
+ARFLAGS		= rcs
 CP		= @CP@
 MV		= @MV@
 MKDIR		= @MKDIR@
@@ -344,7 +345,7 @@ apps: 	@APPSDEPS@
 
 $(LIB_STATIC):	$(LIB_OBJS) $(LIB_INCS) config.h
 		/bin/rm -rf $(LIB_STATIC)
-		$(AR) $(LIB_STATIC) $(LIB_OBJS)
+		$(AR) $(ARFLAGS) $(LIB_STATIC) $(LIB_OBJS)
 		$(RANLIB) $(LIB_STATIC)
 
 test_asstorage.o: asstorage.c
