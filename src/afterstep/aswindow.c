@@ -1296,7 +1296,7 @@ If a sibling and a stack_mode are specified, the window is restacked
 #define OCCLUSION_BELOW		 1
 
 /* Checks if rectangle above is at least partially obscuring client below */
-inline Bool
+Bool
 is_rect_overlaping (ASRectangle * above, ASRectangle *below)
 {
 	if (above == NULL)
@@ -1308,7 +1308,7 @@ is_rect_overlaping (ASRectangle * above, ASRectangle *below)
 			above->y < below->y + below->height && above->y + above->height > below->y);
 }
 
-inline Bool
+Bool
 is_status_overlaping (ASStatusHints * above, ASStatusHints *below)
 {
 	if (above == NULL)
@@ -1320,7 +1320,7 @@ is_status_overlaping (ASStatusHints * above, ASStatusHints *below)
 			above->y < below->y + below->height && above->y + above->height > below->y);
 }
 
-inline Bool
+Bool
 is_canvas_overlaping (ASCanvas * above, ASCanvas *below)
 {
 	if (above == NULL)

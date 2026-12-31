@@ -122,7 +122,7 @@ compare_color_lightness( ARGB32 c1, ARGB32 c2 )
 	return ASCS_BLACK_O_WHITE_CRITERIA16_VAL( red1, green1, blue1 )-ASCS_BLACK_O_WHITE_CRITERIA16_VAL( red2, green2, blue2 );
 }
 
-inline void
+void
 make_grad_argb( ASColorScheme *cs, int id,  ARGB32 base_alpha16, int hue360, int sat100, int val100, Bool base )
 {
 	int dark_val = val100-ASCS_GRADIENT_BRIGHTNESS_OFFSET ;
@@ -153,7 +153,7 @@ static inline ARGB32 MAKE_ARGB32_SHADE100(CARD32 a,int s100)
     return MAKE_ARGB32_GREY8(a,s8);
 }
 
-inline void
+void
 make_mono_grad_argb( ARGB32 *grad, ARGB32 base_alpha16, int shade100, int *val_ret )
 {
 	int dark_val = shade100 - ASCS_MONO_GRADIENT_OFFSET ;
@@ -176,7 +176,7 @@ make_mono_grad_argb( ARGB32 *grad, ARGB32 base_alpha16, int shade100, int *val_r
 	}
 }
 
-inline int
+int
 offset_shade( int shade, int offset, Bool rollover )
 {
 	shade += offset ;

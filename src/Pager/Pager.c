@@ -1028,7 +1028,7 @@ update_pager_shape()
 }
 
 
-inline unsigned int
+unsigned int
 calculate_desk_width( ASPagerDesk *d )
 {
     unsigned int width = PagerState.desk_width;
@@ -1067,7 +1067,7 @@ void place_desk( ASPagerDesk *d, int x, int y, unsigned int width, unsigned int 
         moveresize_canvas( d->desk_canvas, x, y, width, height );
 }
 
-inline ASPagerDesk *
+ASPagerDesk *
 get_pager_desk( INT32 desk )
 {
 	if( IsValidDesk(desk) )

@@ -213,7 +213,7 @@ deps:
 
 $(LIB_STATIC):	$(LIB_OBJS) $(LIB_INCS)
 		/bin/rm -rf $(LIB_STATIC)
-		$(AR) $(LIB_STATIC) $(LIB_OBJS)
+		$(AR) $(ARFLAGS) $(LIB_STATIC) $(LIB_OBJS)
 		$(RANLIB) $(LIB_STATIC)
 
 .c.o:
