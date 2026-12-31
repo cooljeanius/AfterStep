@@ -481,7 +481,7 @@ store_asimage( ASImageManager* imageman, ASImage *im, const char *name )
 	return res ;
 }
 
-inline ASImage *
+ASImage *
 query_asimage( ASImageManager* imageman, const char *name )
 {
 	ASImage *im = NULL ;
@@ -532,7 +532,7 @@ dup_asimage( ASImage* im )
 	return NULL ;
 }
 
-inline int
+int
 release_asimage( ASImage *im )
 {
 	int res = -1 ;
@@ -605,7 +605,7 @@ forget_asimage_name( ASImageManager *imman, const char *name )
     }
 }
 
-inline int
+int
 safe_asimage_destroy( ASImage *im )
 {
 	int res = -1 ;

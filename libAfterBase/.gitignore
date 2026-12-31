@@ -4,3 +4,5 @@ config.cache
 Makefile
 config.status
 .cvsignore
+libAfterBase.a
+afterbase_config.h

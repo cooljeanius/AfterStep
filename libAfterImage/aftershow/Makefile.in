@@ -11,7 +11,8 @@ CCFLAGS         = @CFLAGS@
 EXTRA_DEFINES	= @DEFINE_XLOCALE@
 
 RANLIB		= @RANLIB@
-AR		= ar clq
+AR		= @AR@
+ARFLAGS		= rcs
 CP		= @CP@
 MV		= @MV@
 MKDIR		= @MKDIR@
@@ -100,6 +101,7 @@ deps:
 		  fi; \
 		  buf="$$f:"; \
 		  for d in `grep "#include \"" <$$f | awk -F \" '{print $$2}'`; do \
+		      case "$$d" in win32/*|../win32/*) test -f "$$d" || continue ;; esac; \
 		      if test "x$$buf" != "x"; then \
 		         echo $$buf \\ >>.depend ; \
 		      fi; \
@@ -119,6 +121,7 @@ deps:
 		  fi; \
 		  buf="."`echo $$file | awk -F . '{print $$2}'`".o:" ; \
 		  for d in `grep "#include \"" < $$file | awk -F \" '{print $$2}'`; do \
+		      case "$$d" in win32/*|../win32/*) test -f "$$d" || continue ;; esac; \
 		      if test "x$$buf" != "x"; then \
 		         echo $$buf \\ >>.depend ; \
 		      fi; \

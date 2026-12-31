@@ -42,10 +42,10 @@ ASDocGen:	do_compile doc_man doc_html
 		@echo "All Done"
 
 module.clean:
-		$(RMF) do_compile doc_man doc_html doc_xml doc_text
-		$(RMF) -r man html xml text php
-		$(RMF) ASDocGen_php.tar ASDocGen_php.tar.gz
-		$(RMF) log.*
+		/bin/rm -f do_compile doc_man doc_html doc_xml doc_text
+		/bin/rm -rf man html xml text php
+		/bin/rm -f ASDocGen_php.tar ASDocGen_php.tar.gz
+		/bin/rm -f log.*
 
 install.man:	$(PROG)
 		@cd man; echo "Installing application man pages using command - " ; \

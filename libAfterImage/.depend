@@ -1,5 +1,4 @@
 ./asimage.o : \
-		win32/config.h \
 		config.h \
 		asvisual.h \
 		blender.h \
@@ -7,7 +6,6 @@
 		ascmap.h
 
 ./ascmap.o : \
-		win32/config.h \
 		config.h \
 		asimage.h \
 		import.h \
@@ -16,33 +14,28 @@
 		ascmap.h
 
 ./asfont.o : \
-		win32/config.h \
 		config.h \
 		asfont.h \
 		asimage.h \
 		asvisual.h
 
 ./asimagexml.o : \
-		win32/config.h \
 		config.h \
 		afterimage.h \
 		imencdec.h \
 		pixmap.h
 
 ./asstorage.o : \
-		win32/config.h \
 		config.h \
 		zlib/zlib.h \
 		asstorage.h \
 		afterimage.h
 
 ./asvisual.o : \
-		win32/config.h \
 		config.h \
 		asvisual.h
 
 ./blender.o : \
-		win32/config.h \
 		config.h \
 		asvisual.h \
 		blender.h
@@ -53,12 +46,10 @@
 		bmp.h
 
 ./char2uni.o : \
-		win32/config.h \
 		config.h \
 		char2uni.h
 
 ./draw.o : \
-		win32/config.h \
 		config.h \
 		asvisual.h \
 		asimage.h \
@@ -66,7 +57,6 @@
 		afterimage.h
 
 ./export.o : \
-		win32/config.h \
 		config.h \
 		asimage.h \
 		imencdec.h \
@@ -79,7 +69,6 @@
 		bmp.h
 
 ./imencdec.o : \
-		win32/config.h \
 		config.h \
 		asvisual.h \
 		blender.h \
@@ -87,7 +76,6 @@
 		imencdec.h
 
 ./import.o : \
-		win32/config.h \
 		config.h \
 		asimage.h \
 		imencdec.h \
@@ -101,7 +89,6 @@
 		transform.h
 
 ./pixmap.o : \
-		win32/config.h \
 		config.h \
 		asvisual.h \
 		blender.h \
@@ -112,7 +99,6 @@
 		pixmap.h
 
 ./transform.o : \
-		win32/config.h \
 		config.h \
 		asvisual.h \
 		blender.h \
@@ -121,20 +107,17 @@
 		transform.h
 
 ./ungif.o : \
-		win32/config.h \
 		config.h \
 		asimage.h \
 		ascmap.h \
 		ungif.h
 
 ./xcf.o : \
-		win32/config.h \
 		config.h \
 		asimage.h \
 		xcf.h
 
 ./ximage.o : \
-		win32/config.h \
 		config.h \
 		asvisual.h \
 		blender.h \
@@ -143,7 +126,6 @@
 		ximage.h
 
 ./xpm.o : \
-		win32/config.h \
 		config.h \
 		asimage.h \
 		ascmap.h \

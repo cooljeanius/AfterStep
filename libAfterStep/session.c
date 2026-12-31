@@ -1095,7 +1095,7 @@ set_session_override(ASSession * session, const char *overriding_file, int funct
     }
 }
 
-inline const char *
+const char *
 get_session_override(ASSession * session, int function )
 {
 	if( session )

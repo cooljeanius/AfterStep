@@ -15,6 +15,9 @@ Both libraries can be built and installed by simply executing :
 
 in respective directory.
 
+The libraries' configure scripts require the shared ../autoconf directory
+from the AfterStep source tree.
+
 libAfterImage will install itself into /usr/local/lib on most
 systems. In addition it will install afterimage-libs script to
 /usr/local/bin. This script can be used to query what libraries

@@ -85,7 +85,7 @@ make_component_hilite (int cmp)
 }
 
 /* This routine computes the hilite color from the background color */
-inline        ARGB32
+ARGB32
 GetHilite (ARGB32 background)
 {
 	CARD32 a = make_component_hilite (ARGB32_ALPHA8 (background));
@@ -97,7 +97,7 @@ GetHilite (ARGB32 background)
 }
 
 /* This routine computes the shadow color from the background color */
-inline        ARGB32
+ARGB32
 GetShadow (ARGB32 background)
 {
 	CARD16        a, r, g, b;
@@ -110,7 +110,7 @@ GetShadow (ARGB32 background)
 	return MAKE_ARGB32 (a, r, g, b);
 }
 
-inline        ARGB32
+ARGB32
 GetAverage (ARGB32 foreground, ARGB32 background)
 {
 	CARD16        a, r, g, b;
